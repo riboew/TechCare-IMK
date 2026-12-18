@@ -56,7 +56,7 @@ function klikAntrean(target, ev) {
       state.filterKategori = null;
       state.pageF2 = 1;
       render();
-      toast('Filter kategori disetel ulang.', 'info');
+      toast('Filter kategori dihapus.', 'info');
       return true;
     }
 
@@ -66,7 +66,7 @@ function klikAntrean(target, ev) {
       state.cari = '';
       state.pageF2 = 1;
       render();
-      toast('Semua filter disetel ulang.', 'info');
+      toast('Semua filter dihapus.', 'info');
       return true;
     }
 

@@ -46,7 +46,7 @@ function gambarModalFilterKategori(box, layer) {
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn--ghost" data-reset-kategori-modal type="button">Reset</button>
+        <button class="btn btn--ghost" data-reset-kategori-modal type="button">Atur Ulang</button>
         <button class="btn" data-modal-tutup type="button">Batal</button>
         <button class="btn btn--primary" data-terapkan-kategori-modal type="button">Terapkan Kategori</button>
       </div>`;
@@ -123,7 +123,7 @@ function gambarModalFilterRiwayat(box, layer) {
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn--ghost" data-reset-filter-modal type="button">Reset</button>
+        <button class="btn btn--ghost" data-reset-filter-modal type="button">Atur Ulang</button>
         <button class="btn" data-modal-tutup type="button">Batal</button>
         <button class="btn btn--primary" data-terapkan-filter-modal type="button">Terapkan Periode</button>
       </div>`;

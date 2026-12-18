@@ -9,6 +9,8 @@ const BATAS = {
      Batas atas 8 karakter justru MELEMAHKAN akun. 64 dipakai sebagai
      pengaman teknis saja (bukan aturan bisnis). */
   password: 64,
+  /* Kata sandi baru wajib sedikit lebih panjang daripada batas minimum Supabase. */
+  sandiBaruMin: 8,
   nama: 40,
   wa: 15,
   seri: 10,

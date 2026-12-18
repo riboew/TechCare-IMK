@@ -36,7 +36,7 @@ function renderF4() {
             <div class="card-head">
               <h2 id="lbl-identitas">Informasi Unit &amp; Pelanggan</h2>
               ${bisaEdit
-                ? `<button class="btn btn--sm" data-edit-tiket data-testid="btn-edit-data-2">Edit Data</button>`
+                ? `<button class="btn btn--sm" data-edit-tiket data-testid="btn-edit-data-2">Ubah Data</button>`
                 : `<span class="locked-bar" data-testid="locked-bar">${esc(TEKS.terkunci)}</span>`}
             </div>
             <div class="card-body">${identitasGrid(t)}</div>
@@ -157,4 +157,3 @@ function alurStatus(t) {
       </div>` : ''}
   </div>`;
 }
-
