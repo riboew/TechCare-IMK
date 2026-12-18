@@ -1,0 +1,74 @@
+/* =====================================================================
+   06-layar-f3-form.css - Layar F3 - Catat Pesanan Baru
+   ===================================================================== */
+
+/* =====================================================================
+   6. F3 — CATAT PESANAN BARU
+   ===================================================================== */
+.form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-5); align-items: start; }
+.form-layout aside { position: sticky; top: calc(var(--header-h) + var(--sp-4)); }
+.form-group { overflow: hidden; }
+.form-group .card-head { background: var(--w-surface); }
+.form-group .card-body { display: flex; flex-direction: column; gap: var(--sp-4); }
+.form-actions {
+  display: flex; justify-content: flex-end; gap: var(--sp-3);
+  padding-top: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+/* Nomor kelompok: bulatan bernomor, bukan emoji. */
+.section-num {
+  display: inline-grid; place-items: center;
+  width: 24px; height: 24px; flex: 0 0 24px;
+  border-radius: var(--r-full);
+  background: var(--w-brand); color: var(--w-text-inv);
+  font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  margin-right: var(--sp-2);
+  vertical-align: middle;
+}
+.card-head h2 { display: flex; align-items: center; }
+
+/* Kategori perangkat: balok horizontal menyamping 4 kolom */
+.radio-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--w-surface-3);
+  padding: 4px;
+  border-radius: var(--r-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Panel samping: panduan kerja, bukan catatan dokumen (§17.3). */
+.side-note { font-size: var(--fs-sm); color: var(--w-text-2); line-height: var(--lh-body); }
+.side-note ul { padding-left: var(--sp-4); margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.side-note strong { color: var(--w-text); }
+
+/* Panduan langkah F3 — angka biasa, bukan lingkaran.
+   Lingkaran bernomor di samping 3-4 langkah adalah pola "cara kerja" yang
+   muncul di hampir semua halaman buatan mesin. Isinya tetap berguna, jadi
+   angkanya dipertahankan, bentuk lingkarannya yang dibuang. */
+.guide-steps { display: flex; flex-direction: column; gap: var(--sp-3); }
+.guide-step { display: flex; gap: var(--sp-2); }
+.guide-num {
+  flex: 0 0 auto;
+  color: var(--w-brand);
+  font-size: var(--fs-sm); font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-body);
+}
+.guide-num::after { content: "."; }
+.guide-step strong { display: block; font-size: var(--fs-sm); color: var(--w-text); }
+.guide-step small { display: block; font-size: var(--fs-xs); color: var(--w-text-3); line-height: var(--lh-body); margin-top: 2px; }
+
+.f3-price-note {
+  background: var(--w-surface);
+  border: 1px solid var(--w-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+  box-shadow: var(--shadow-sm);
+}
+.f3-price-note strong { display: block; font-size: var(--fs-sm); color: var(--w-brand); margin-bottom: var(--sp-1); }
+.f3-price-note p { font-size: var(--fs-sm); color: var(--w-text-2); line-height: var(--lh-body); }
+

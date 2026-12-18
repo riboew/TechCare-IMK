@@ -1,0 +1,242 @@
+/* =====================================================================
+   07-layar-f4-f5-detail.css - Layar F4 dan F5 - Pemeriksaan serta Rincian Biaya
+   ===================================================================== */
+
+/* =====================================================================
+   7. F4 / F5 / F6 — HALAMAN DETAIL
+   ===================================================================== */
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-5); align-items: start; }
+
+/* Kepala tiket */
+.ticket-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--sp-4); flex-wrap: wrap;
+  background: var(--w-brand);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5) var(--sp-6);
+  box-shadow: var(--shadow-sm);
+}
+.ticket-head .back {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; padding: 0;
+  color: rgba(255, 255, 255, .82); font-size: var(--fs-sm); font-weight: var(--fw-semi);
+  margin-bottom: var(--sp-2);
+}
+.ticket-head .back:hover { color: var(--w-text-inv); text-decoration: underline; text-underline-offset: 3px; }
+.ticket-head .back:focus-visible { outline: none; box-shadow: var(--focus-ring-inv); border-radius: var(--r-sm); }
+.ticket-head-title { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.ticket-head-title-text {
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-bold);
+  color: var(--w-text-inv);
+  margin: 0;
+  line-height: var(--lh-tight);
+}
+.ticket-head-no {
+  font-family: var(--font-mono); font-size: var(--fs-xl);
+  font-weight: var(--fw-bold); color: var(--w-text-inv); letter-spacing: .01em;
+}
+.ticket-head-meta { font-size: var(--fs-sm); color: rgba(255, 255, 255, .78); margin-top: var(--sp-1); }
+.ticket-head-aksi { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+
+/* Identitas unit: beberapa kolom label-di-atas, cepat dipindai. */
+.identitas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3) var(--sp-4); }
+.id-item {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  background: var(--w-cream); border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3);
+}
+.id-k { font-size: var(--fs-xs); color: var(--w-text-3); letter-spacing: 0; }
+.id-v { font-size: var(--fs-sm); font-weight: var(--fw-semi); color: var(--w-text); overflow-wrap: anywhere; }
+.id-v--brand { color: var(--w-brand); font-weight: var(--fw-bold); }
+.id-v--mono { font-family: var(--font-mono); font-weight: var(--fw-regular); }
+.id-item--wide { grid-column: 1 / -1; }
+
+/* KOTAK CATATAN — mencolok (§4 F4).
+   Berisi password & kondisi bodi, dibutuhkan saat unit dibongkar.
+   Kalau terselip di tabel, teknisi harus mencari. */
+.note-box {
+  border: 1px solid var(--w-amber-bright);
+  border-left: 5px solid var(--w-amber-bright);
+  background: var(--w-amber-soft);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4) var(--sp-5);
+}
+.note-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-head);
+  font-weight: var(--fw-bold);
+  color: var(--w-amber-text);
+  margin-bottom: var(--sp-3);
+  letter-spacing: .01em;
+}
+.note-box-head h2 {
+  font-size: var(--fs-head);
+  font-weight: var(--fw-bold);
+  color: var(--w-amber-text);
+  margin: 0;
+}
+.note-box-head .btn--ghost {
+  height: auto;
+  min-height: auto;
+  padding: 4px var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semi);
+  color: var(--w-brand);
+  background: transparent;
+  border: 1px solid transparent;
+}
+.note-box-head .btn--ghost:hover {
+  background: rgba(121, 13, 22, 0.08);
+  color: var(--w-brand-dark);
+}
+.note-box-body {
+  white-space: pre-wrap;
+  color: var(--w-amber-text);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  font-family: var(--font-mono);
+}
+.note-box-body--empty { color: var(--w-amber-text); font-style: italic; font-family: var(--font); }
+.note-box-body--sensor { font-family: var(--font); font-style: italic; opacity: 0.85; user-select: none; }
+
+/* Alur status vertikal (§3.2) */
+.flow { display: flex; flex-direction: column; }
+.flow-step { display: flex; gap: var(--sp-3); }
+.flow-rail { display: flex; flex-direction: column; align-items: center; width: 22px; flex: 0 0 22px; }
+.flow-dot {
+  width: 22px; height: 22px; border-radius: var(--r-full);
+  display: grid; place-items: center;
+  font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  background: var(--w-surface-3); color: var(--w-text-3);
+  border: 1px solid var(--w-border-strong);
+}
+.flow-line { width: 2px; flex: 1 1 auto; min-height: 16px; background: var(--w-border); }
+.flow-done .flow-dot { background: var(--w-green); border-color: var(--w-green); color: var(--w-text-inv); }
+.flow-done .flow-line { background: var(--w-green); }
+.flow-now .flow-dot { background: var(--w-brand); border-color: var(--w-brand); color: var(--w-text-inv); box-shadow: 0 0 0 3px rgba(121, 13, 22, .15); }
+.flow-body { padding-bottom: var(--sp-3); padding-top: 1px; }
+.flow-title { font-size: var(--fs-sm); font-weight: var(--fw-semi); }
+.flow-now .flow-title { color: var(--w-brand); font-weight: var(--fw-bold); }
+.flow-time { font-size: var(--fs-xs); color: var(--w-text-3); font-variant-numeric: tabular-nums; }
+.flow-step:last-child .flow-line { display: none; }
+.flow-cancel .flow-dot { background: var(--w-red); border-color: var(--w-red); color: var(--w-text-inv); }
+
+/* ---------- Tabel (rincian biaya F5, riwayat F7) ---------- */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.table th {
+  text-align: left;
+  font-size: var(--fs-label);
+  letter-spacing: .02em;
+  color: var(--w-text-2);
+  background: var(--w-surface-2);
+  border-bottom: 1px solid var(--w-border-strong);
+  padding: var(--sp-3) var(--sp-4);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+.table td { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--w-border); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: var(--w-surface-2); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table--fixed { table-layout: fixed; }
+.tabel-rincian-biaya th,
+.tabel-rincian-biaya td {
+  padding: var(--sp-2) var(--sp-2);
+}
+.tabel-rincian-biaya th:last-child,
+.tabel-rincian-biaya td:last-child {
+  padding-left: 0;
+  padding-right: 0;
+}
+.cell-item {
+  width: 100%; min-height: 34px;
+  border: 1px solid transparent; border-radius: var(--r-sm);
+  padding: 0 var(--sp-2); background: transparent;
+}
+.cell-item:hover { border-color: var(--w-border-strong); background: var(--w-surface); }
+.cell-item:focus { outline: none; border-color: var(--w-brand); background: var(--w-surface); box-shadow: var(--focus-ring); }
+.cell-money {
+  width: 100%;
+  max-width: 140px;
+  min-height: 34px; text-align: right;
+  border: 1px solid var(--w-border-strong); border-radius: var(--r-sm);
+  padding: 0 var(--sp-2); background: var(--w-surface);
+  font-variant-numeric: tabular-nums;
+}
+.cell-money:focus { outline: none; border-color: var(--w-brand); box-shadow: var(--focus-ring); }
+.btn-del {
+  width: 28px; height: 28px; border-radius: var(--r-sm);
+  border: 1px solid transparent; background: transparent;
+  color: var(--w-text-3); font-size: var(--fs-md); line-height: 1;
+  display: inline-grid; place-items: center;
+  cursor: pointer;
+  margin: 0 auto;
+}
+.btn-del:hover { background: var(--w-red-soft); color: var(--w-red-text); border-color: var(--w-red-border); }
+.btn-del:active { transform: scale(0.92); }
+.btn-del--confirm {
+  width: 62px;
+  height: 28px;
+  padding: 0 4px;
+  background: var(--w-red); color: var(--w-text-inv);
+  border: 1px solid var(--w-red-dark); border-radius: var(--r-sm);
+  font-size: var(--fs-label); font-weight: var(--fw-semi);
+  white-space: nowrap; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+.btn-del--confirm:hover { background: var(--w-red-dark); }
+
+/* Ringkasan total (F5) */
+.totals { display: flex; flex-direction: column; gap: var(--sp-2); }
+.totals-row { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-md); }
+.totals-row span:last-child { font-variant-numeric: tabular-nums; font-weight: var(--fw-semi); }
+.totals-row--sub { color: var(--w-text-2); font-size: var(--fs-sm); }
+.totals-row--total {
+  border-top: 2px solid var(--w-brand);
+  padding-top: var(--sp-3); margin-top: var(--sp-1);
+  font-size: var(--fs-head); font-weight: var(--fw-bold); color: var(--w-brand);
+  align-items: baseline;
+}
+.totals-row--total span:last-child { font-size: var(--fs-2xl); font-weight: var(--fw-bold); }
+
+/* Kotak aksi berikutnya — selalu ada satu primer yang jelas (§1.7) */
+.next-action {
+  border: 1px solid var(--w-border);
+  border-radius: var(--r-lg);
+  background: var(--w-surface);
+  padding: var(--sp-4);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+  box-shadow: var(--shadow-sm);
+}
+.next-action h3 {
+  font-size: var(--fs-xs); letter-spacing: .01em;
+  color: var(--w-text-2); font-weight: var(--fw-bold);
+}
+.next-action .hint { font-size: var(--fs-xs); color: var(--w-text-3); line-height: var(--lh-body); }
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* Bilah terkunci (§3.4) — keterangan, bukan tombol. */
+.locked-bar {
+  display: flex; align-items: center; gap: var(--sp-2);
+  background: var(--w-surface-3);
+  border: 1px solid var(--w-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--w-text-2);
+}
+.locked-bar--paid { background: var(--w-green-soft); border-color: var(--w-green-border); color: var(--w-green-text); }
+.locked-bar--void { background: var(--w-red-soft); border-color: var(--w-red-border); color: var(--w-red-text); }
+

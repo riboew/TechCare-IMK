@@ -1,0 +1,609 @@
+/* =====================================================================
+   13-cetak.css - Cetak dokumen fisik (@media print, fixed A5 portrait)
+   ===================================================================== */
+
+/* Margin @page diset 0mm dan ruang tepi aman diterapkan di dalam wadah dokumen
+   agar preview cetak identik baik saat Margins: Default maupun Margins: None */
+@page {
+  size: A5 portrait;
+  margin: 0mm;
+}
+
+/* =====================================================================
+   14. CETAK DOKUMEN FISIK (@media print)
+   Tata letak lembar kertas editorial (tanpa bingkai kartu bertumpuk),
+   ruang aman konsisten di keempat sisi, hirarki garis seragam, dan
+   area tanda tangan lega di ukuran A5 portrait.
+   ===================================================================== */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  .sidebar,
+  .mobile-topbar,
+  .sidebar-backdrop,
+  .page-head,
+  .ticket-head,
+  .cancel-box,
+  .next-action,
+  aside,
+  .btn,
+  .toast-area,
+  .sr-only,
+  .locked-bar,
+  .modal-foot {
+    display: none !important;
+  }
+
+  .modal-scrim[hidden] {
+    display: none !important;
+  }
+
+  body.modal-terbuka #screen {
+    display: none !important;
+  }
+
+  html {
+    scrollbar-gutter: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  body, .shell, .shell-main, main, .page {
+    background: #ffffff !important;
+    color: #1a1412 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  .receipt-wrap {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .modal-scrim:not([hidden]) {
+    position: static !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .modal {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border-radius: 0 !important;
+  }
+
+  .modal-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .doc-sheet,
+  .receipt,
+  .billing-doc {
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    color: #1a1412 !important;
+    background: #ffffff !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* ---- Tanda Terima, Surat Pengembalian & Billing ---- */
+  .doc-sheet,
+  .billing-doc {
+    padding: 3mm 3mm !important;
+    gap: 7px !important;
+    font-size: 10.5px !important;
+  }
+
+  .doc-sheet > section[style*="flex-direction:column"] {
+    gap: 0 !important;
+  }
+
+  .doc-sheet-head,
+  .billing-head {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    border-top: 3px solid var(--w-brand) !important;
+    border-bottom: 1.5px solid var(--w-brand) !important;
+    gap: 12px !important;
+  }
+
+  .doc-sheet-brand,
+  .billing-head-brand {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  .doc-sheet-meta,
+  .billing-head-meta {
+    text-align: right !important;
+    align-items: flex-end !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  .doc-sheet-brand .store-name,
+  .doc-sheet-title,
+  .billing-brand-title,
+  .billing-doc-no {
+    font-size: 13.5px !important;
+    line-height: 1.2 !important;
+    min-height: auto !important;
+    color: var(--w-brand) !important;
+  }
+
+  .billing-doc-no {
+    color: #1a1412 !important;
+  }
+
+  .billing-head .badge-brand {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 11px !important;
+  }
+
+  .doc-sheet-brand .store-addr,
+  .doc-sheet-no,
+  .billing-store-sub,
+  .billing-doc-label {
+    font-size: 9.5px !important;
+    line-height: 1.35 !important;
+    min-height: auto !important;
+    color: #4a403c !important;
+  }
+
+  .doc-sheet-no {
+    color: #1a1412 !important;
+    font-weight: 700 !important;
+  }
+
+  .doc-sheet-brand .store-contact,
+  .doc-sheet-date {
+    font-size: 9.5px !important;
+    line-height: 1.3 !important;
+    min-height: auto !important;
+    color: #4a403c !important;
+  }
+
+  .doc-status-banner {
+    background: #fdf4f4 !important;
+    border: 0 !important;
+    border-left: 3px solid #991b1b !important;
+    border-radius: 0 !important;
+    padding: 5px 9px !important;
+    font-size: 9.5px !important;
+    line-height: 1.4 !important;
+    color: #1a1412 !important;
+  }
+
+  .doc-sheet-subtitle {
+    font-size: 9.5px !important;
+    letter-spacing: 0.05em !important;
+    margin-top: 2px !important;
+    margin-bottom: 4px !important;
+    color: var(--w-brand) !important;
+  }
+
+  .doc-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px 16px !important;
+    padding: 2px 0 8px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d6cdc2 !important;
+    border-radius: 0 !important;
+  }
+
+  .billing-info-panel {
+    padding: 3px 0 7px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d6cdc2 !important;
+    border-radius: 0 !important;
+  }
+
+  .billing-info-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px 10px !important;
+  }
+
+  .doc-k,
+  .billing-info-label,
+  .billing-foot-title {
+    font-size: 9px !important;
+    color: #4a403c !important;
+  }
+
+  .doc-v,
+  .doc-text,
+  .billing-info-value,
+  .billing-foot-text {
+    font-size: 10px !important;
+    line-height: 1.38 !important;
+    color: #1a1412 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .billing-badge-unpaid {
+    font-size: 8.5px !important;
+    padding: 2px 7px !important;
+    border-radius: 3px !important;
+    color: #78350f !important;
+    background: #fef3c7 !important;
+    border: 1px solid #d97706 !important;
+  }
+
+  .doc-block {
+    padding: 5px 0 6px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e6dfd5 !important;
+    border-radius: 0 !important;
+  }
+
+  .doc-block:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 3px !important;
+  }
+
+  /* Blok biaya pemeriksaan / pembatalan di Surat Pengembalian */
+  .doc-sheet > section[style*="justify-content:space-between"] {
+    padding: 6px 9px !important;
+    gap: 10px !important;
+    border-radius: 0 !important;
+    background: #faf7f2 !important;
+    border: 0 !important;
+    border-left: 3px solid var(--w-brand) !important;
+    align-items: center !important;
+  }
+
+  .doc-sheet > section[style*="justify-content:space-between"] > div:first-child > div:first-child {
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    color: #4a403c !important;
+    margin-bottom: 2px !important;
+  }
+
+  .doc-sheet > section[style*="justify-content:space-between"] > div:first-child > div:last-child {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    color: #2f2622 !important;
+  }
+
+  .doc-sheet > section[style*="justify-content:space-between"] > div:last-child {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    color: #1a1412 !important;
+  }
+
+  .doc-sheet-terms {
+    padding: 6px 9px !important;
+    background: #faf7f2 !important;
+    border: 0 !important;
+    border-left: 2.5px solid #c7bdb0 !important;
+    border-radius: 0 !important;
+  }
+
+  .doc-sheet-terms h4 {
+    font-size: 9.5px !important;
+    margin-bottom: 3px !important;
+    color: #1a1412 !important;
+  }
+
+  .doc-sheet-terms ol {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    color: #2f2622 !important;
+    padding-left: 16px !important;
+  }
+
+  .doc-sheet-signs {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    margin-top: 8px !important;
+    padding-top: 4px !important;
+    gap: 16px !important;
+  }
+
+  .doc-sign-col {
+    width: 165px !important;
+    text-align: center !important;
+    font-size: 9.5px !important;
+    color: #2f2622 !important;
+  }
+
+  .doc-sign-line {
+    height: 50px !important;
+    margin-bottom: 4px !important;
+    border-bottom: 1px solid #2f2622 !important;
+  }
+
+  /* ---- Kwitansi ---- */
+  .receipt {
+    padding: 3mm 3mm !important;
+  }
+
+  .receipt-head {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    padding: 9px 12px !important;
+    flex-wrap: nowrap !important;
+    background: var(--w-brand) !important;
+    gap: 10px !important;
+  }
+
+  .receipt-head .store-name,
+  .doc-title h2 {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  .receipt-head .store-addr,
+  .doc-no {
+    font-size: 9.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  .doc-title {
+    text-align: right !important;
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .receipt-perforation {
+    border-top: 1.5px dashed rgba(121, 13, 22, 0.45) !important;
+  }
+
+  .receipt-perforation::before,
+  .receipt-perforation::after {
+    display: none !important;
+  }
+
+  .receipt-meta {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px 14px !important;
+    padding: 7px 12px !important;
+    background: #faf7f2 !important;
+    border-bottom: 1px solid #d6cdc2 !important;
+  }
+
+  .meta-k {
+    font-size: 9px !important;
+    color: #4a403c !important;
+  }
+
+  .meta-v {
+    font-size: 10px !important;
+    color: #1a1412 !important;
+  }
+
+  .receipt--stamped .receipt-meta .meta-item:first-child {
+    padding-right: 0 !important;
+  }
+
+  .receipt-body {
+    padding: 6px 12px !important;
+  }
+
+  .receipt-total {
+    padding: 6px 0 !important;
+    margin-top: 4px !important;
+    border-top: 1.5px solid var(--w-brand) !important;
+    border-bottom: 1.5px solid var(--w-brand) !important;
+  }
+
+  .receipt-total .k {
+    font-size: 11px !important;
+  }
+
+  .receipt-total .v {
+    font-size: 18px !important;
+  }
+
+  .receipt-foot {
+    padding: 6px 12px 6px !important;
+    gap: 6px !important;
+  }
+
+  .receipt-foot-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 165px !important;
+    align-items: start !important;
+    gap: 14px !important;
+  }
+
+  .receipt-foot-left {
+    min-width: 0 !important;
+  }
+
+  .receipt-foot-right {
+    align-self: stretch !important;
+    align-items: flex-end !important;
+  }
+
+  .receipt-foot-right .doc-sign-col {
+    width: 165px !important;
+  }
+
+  .receipt-foot-right .doc-sign-line {
+    height: 46px !important;
+  }
+
+  .foot-block h3,
+  .foot-block h4 {
+    font-size: 9px !important;
+    color: #4a403c !important;
+  }
+
+  .foot-block p,
+  .guarantee {
+    font-size: 9.5px !important;
+    line-height: 1.35 !important;
+    color: #2f2622 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .guarantee {
+    padding-top: 5px !important;
+    border-top: 1px dashed #d6cdc2 !important;
+  }
+
+  .billing-table-panel {
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .billing-totals-box {
+    width: 235px !important;
+    padding: 5px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    gap: 4px !important;
+  }
+
+  .billing-totals-line {
+    font-size: 10px !important;
+    color: #2f2622 !important;
+  }
+
+  .billing-totals-line--final {
+    padding-top: 5px !important;
+    margin-top: 4px !important;
+    border-top: 1.5px solid var(--w-brand) !important;
+  }
+
+  .billing-totals-line--final span:first-child {
+    font-size: 10.5px !important;
+  }
+
+  .billing-totals-line--final span:last-child {
+    font-size: 16px !important;
+  }
+
+  .billing-foot {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    padding-top: 7px !important;
+    border-top: 1px solid #d6cdc2 !important;
+  }
+
+  /* Kunci tabel rincian pada billing & kwitansi agar tidak berubah ke mode kartu */
+  .receipt .table,
+  .billing-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .receipt .table thead,
+  .billing-table thead {
+    display: table-header-group !important;
+  }
+
+  .receipt .table tbody,
+  .billing-table tbody {
+    display: table-row-group !important;
+  }
+
+  .receipt .table tr,
+  .billing-table tr {
+    display: table-row !important;
+    border-bottom: 1px solid #e6dfd5 !important;
+    padding: 0 !important;
+  }
+
+  .receipt .table th,
+  .receipt .table td,
+  .billing-table th,
+  .billing-table td {
+    display: table-cell !important;
+    padding: 3.5px 6px !important;
+    border-bottom: 1px solid #e6dfd5 !important;
+    text-align: left !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    color: #1a1412 !important;
+  }
+
+  .receipt .table th,
+  .billing-table th {
+    font-size: 9px !important;
+    color: #4a403c !important;
+    background: #faf7f2 !important;
+    border-bottom: 1px solid #c7bdb0 !important;
+  }
+
+  .receipt .table th:nth-child(1),
+  .billing-table th:nth-child(1) {
+    width: 24px !important;
+  }
+
+  .receipt .table th:nth-child(3),
+  .billing-table th:nth-child(3) {
+    width: 74px !important;
+  }
+
+  .receipt .table th:nth-child(4),
+  .billing-table th:nth-child(4) {
+    width: 92px !important;
+  }
+
+  .receipt .table th.num,
+  .receipt .table td.num,
+  .billing-table th.num,
+  .billing-table td.num {
+    text-align: right !important;
+  }
+
+  .chip-cat {
+    font-size: 9px !important;
+    padding: 1px 6px !important;
+    border-radius: 3px !important;
+    background: #f5efe3 !important;
+    color: #2f2622 !important;
+    border: 1px solid #d4ccc0 !important;
+  }
+}

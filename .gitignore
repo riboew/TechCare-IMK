@@ -1,0 +1,58 @@
+# =====================================================================
+#  .gitignore
+#  Daftar file yang TIDAK boleh masuk git.
+#
+#  Aturan membaca: satu baris satu pola. Tanda # adalah komentar.
+#  Tanda / di akhir berarti "folder". Tanda ! berarti "kecualikan".
+#
+#  Kalau sebuah file telanjur ter-commit sebelum ditambahkan di sini,
+#  menambah barisnya TIDAK cukup. Harus dikeluarkan dulu dengan:
+#      git rm --cached <nama-file>
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+#  1. RAHASIA — jangan pernah masuk repo
+# ---------------------------------------------------------------------
+# frontend/js/00-config.js ikut repo karena hanya berisi alamat project dan
+# kunci publik (publishable/anon). Jangan pernah menaruh service_role di sana.
+
+# Berkas lokal berisi kredensial/data pribadi: jangan pernah ikut repo.
+/database/migrations/005_akun.sql
+/database/seed.sql
+
+# Kalau suatu hari proyek ini pindah ke build tool, .env ikut terlarang.
+.env
+.env.local
+.env.*.local
+
+
+# ---------------------------------------------------------------------
+#  2. HASIL BUILD — selalu bisa dibuat ulang, jangan disimpan
+# ---------------------------------------------------------------------
+# Isi dist/ ditimpa setiap BUAT-DEMO.bat dijalankan. Kalau ikut di-commit,
+# git akan ribut tiap kali build, padahal isinya identik.
+dist/
+
+
+# ---------------------------------------------------------------------
+#  3. DEPENDENSI — puluhan ribu file, dipulihkan lewat "npm install"
+# ---------------------------------------------------------------------
+node_modules/
+
+
+# ---------------------------------------------------------------------
+#  4. SAMPAH OS & EDITOR
+# ---------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.tmp
+*.log
+
+# Folder setelan editor diabaikan, tapi dua file ini justru berguna
+# dibagikan supaya tim pakai format yang sama.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

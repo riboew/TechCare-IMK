@@ -1,0 +1,84 @@
+/* =====================================================================
+   14-animasi.css - Seluruh gerak aplikasi
+
+   Semua transisi, keyframes, dan aturan "kurangi gerakan" ada di
+   sini. Tidak ada file lain yang boleh mendeklarasikan transition
+   atau animation. Kalau mau menambah gerak baru, tambahkan di sini.
+   ===================================================================== */
+
+/* ---------- 1. Transisi ---------- */
+
+.sidebar { transition: width .2s ease, flex-basis .2s ease; }
+.sidebar-link { transition: background .12s ease, color .12s ease, border-color .12s ease; }
+.sidebar-action-btn { transition: background .12s ease, color .12s ease; }
+.menu-link { transition: all .14s ease; }
+.tb-btn { transition: all .14s ease; }
+.btn { transition: background .12s ease, border-color .12s ease, box-shadow .12s ease, transform .08s ease; }
+.input, .select, .textarea { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.chip { transition: all 0.15s ease; }
+.chip-count { transition: all 0.15s ease; }
+.toolbar-row--search .search .input { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.ticket { transition: border-color .15s ease, box-shadow .15s ease, transform .15s cubic-bezier(0.16, 1, 0.3, 1); }
+.ticket-unit { transition: color .15s ease; }
+.btn-del { transition: all .12s ease; }
+.kategori-modal-opt { transition: all .14s ease; }
+.page-btn { transition: background .12s ease, border-color .12s ease, color .12s ease; }
+.link-view { transition: all .12s ease; }
+
+/* Sidebar geser di layar kecil. */
+@media (max-width: 860px) {
+  .sidebar,
+  .shell--collapsed .sidebar { transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+/* ---------- 2. Keyframes ---------- */
+
+@keyframes btn-putar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 3. Animasi yang memakainya ---------- */
+
+.btn.is-loading::after { animation: btn-putar 0.6s linear infinite; }
+.toast { animation: toast-in .16s ease-out; }
+
+/* ---------- 4. Kurangi gerakan ----------
+   Berlaku kalau pengguna menyalakan "kurangi gerakan" di sistem.
+   Aturannya: perpindahan posisi dan ukuran dimatikan, perubahan
+   warna tetap ada supaya antarmuka tidak terasa mati.
+   Blok ini harus tetap paling bawah di file ini. */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .btn.is-loading::after { animation: none; }
+
+  .sidebar,
+  .shell--collapsed .sidebar,
+  .ticket,
+  .btn { transition-property: color, background-color, border-color, box-shadow; }
+
+  .sidebar-link,
+  .sidebar-action-btn,
+  .menu-link,
+  .tb-btn,
+  .chip,
+  .chip-count,
+  .ticket-unit,
+  .btn-del,
+  .kategori-modal-opt,
+  .page-btn,
+  .link-view,
+  .input,
+  .select,
+  .textarea,
+  .toolbar-row--search .search .input {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+  }
+
+  .tb-btn:hover,
+  .tb-btn--primary:hover,
+  .chip:hover,
+  .ticket:hover,
+  .btn:active { transform: none; }
+}

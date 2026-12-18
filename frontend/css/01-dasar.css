@@ -1,0 +1,80 @@
+/* =====================================================================
+   01-dasar.css - Reset ringan, scrollbar, dan fokus keyboard
+   ===================================================================== */
+
+/* ---------- 0. Reset ringan & Scrollbar Custom Flat ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scrollbar-gutter: stable;
+}
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--w-text);
+  background: var(--w-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar flat modern: ramping, warna selaras kanvas, tanpa layout shift */
+html, body, * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--w-border-strong);
+  border-radius: var(--r-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--w-text-3);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--w-brand); }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* Fokus keyboard seragam. Jangan dihilangkan — ini syarat aksesibilitas. */
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Layar tunggu & galat (dipakai render.js & 99-main.js) ----------
+   Wadah netral supaya pesan "Memuat data…" dan "Data gagal dimuat" tidak
+   menempel di pojok kiri atas. Isinya memakai .empty yang sudah ada,
+   jadi tidak ada warna atau ukuran baru yang ditulis di sini. */
+.layar-tunggu {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-8) var(--sp-5);
+}
+.layar-tunggu .empty {
+  width: 100%;
+  max-width: 480px;
+}

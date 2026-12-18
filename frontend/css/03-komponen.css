@@ -1,0 +1,323 @@
+/* =====================================================================
+   03-komponen.css - Utilitas tata letak dan komponen umum: kartu, tombol, form, badge, toast
+   ===================================================================== */
+
+/* =====================================================================
+   2. UTILITAS TATA LETAK
+   ===================================================================== */
+.stack { display: flex; flex-direction: column; gap: var(--sp-5); }
+.stack--sm { gap: var(--sp-3); }
+.row { display: flex; align-items: center; gap: var(--sp-3); }
+.row--wrap { flex-wrap: wrap; }
+.row--between { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+
+/* =====================================================================
+   3. KOMPONEN UMUM
+   ===================================================================== */
+
+/* ---------- 3a. Kartu ---------- */
+.card {
+  background: var(--w-surface);
+  border: 1px solid var(--w-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card-head {
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--w-border);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.card-head h2 { font-size: var(--fs-head); font-weight: var(--fw-bold); color: var(--w-brand); }
+.card-head h3 { font-size: var(--fs-head); font-weight: var(--fw-bold); color: var(--w-brand); }
+.card-body { padding: var(--sp-5); }
+.card-body--tight { padding: var(--sp-3) var(--sp-4); }
+
+/* ---------- 3b. Tombol ----------
+   Satu tombol primer per layar (§1.7). Sisanya sekunder atau teks. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: var(--h-btn);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--w-border-strong);
+  background: var(--w-surface);
+  color: var(--w-text);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--w-surface-2); border-color: var(--w-text-3); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+.btn.is-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: .8;
+  cursor: wait;
+}
+.btn.is-loading::after {
+  content: '';
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: var(--sp-2);
+  vertical-align: -0.12em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+.btn--primary {
+  background: var(--w-brand); border-color: var(--w-brand); color: var(--w-text-inv);
+  box-shadow: var(--shadow-sm);
+}
+.btn--primary:hover { background: var(--w-brand-dark); border-color: var(--w-brand-dark); }
+
+.btn--success { background: var(--w-green); border-color: var(--w-green); color: var(--w-text-inv); }
+.btn--success:hover { background: var(--w-green-dark); border-color: var(--w-green-dark); }
+
+.btn--danger { background: var(--w-red); border-color: var(--w-red); color: var(--w-text-inv); }
+.btn--danger:hover { background: var(--w-red-dark); border-color: var(--w-red-dark); }
+
+.btn--wa { background: var(--w-green); border-color: var(--w-green); color: var(--w-text-inv); }
+.btn--wa:hover { background: var(--w-green-dark); border-color: var(--w-green-dark); }
+
+.btn--ghost { background: transparent; border-color: transparent; color: var(--w-brand); padding-left: var(--sp-2); padding-right: var(--sp-2); }
+.btn--ghost:hover { background: var(--w-surface-3); color: var(--w-brand-dark); }
+
+/* Aksi destruktif berstyle teks: tidak boleh bersaing dengan aksi utama
+   di layar yang sama (§4 F4). */
+.btn--teks-bahaya {
+  background: transparent; border-color: transparent;
+  color: var(--w-red-text); height: auto; padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px;
+}
+.btn--teks-bahaya:hover { background: var(--w-red-soft); }
+
+.btn--danger-outline {
+  background: var(--w-surface);
+  border: 1.5px solid var(--w-red);
+  color: var(--w-red-text);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  padding: 0 var(--sp-4);
+  min-height: var(--h-btn-sm);
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn--danger-outline:hover {
+  background: var(--w-red-soft);
+  border-color: var(--w-red-dark);
+  color: var(--w-red-dark);
+}
+
+/* Kotak aksi pembatalan servis: jelas terlihat, konsisten di F4 dan F5 */
+.cancel-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--w-surface);
+  border: 1px solid var(--w-red-border);
+  border-radius: var(--r-lg);
+  flex-wrap: wrap;
+}
+.cancel-box-hint {
+  font-size: var(--fs-sm);
+  color: var(--w-text-2);
+}
+
+.btn--sm { height: var(--h-btn-sm); padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+.btn--lg { min-height: 48px; padding: 0 var(--sp-6); font-size: var(--fs-md); }
+.btn--block { width: 100%; }
+.btn--dashed {
+  background: var(--w-surface);
+  border: 1.5px dashed var(--w-border-strong);
+  color: var(--w-brand);
+  width: 100%;
+  border-radius: var(--r-md);
+}
+.btn--dashed:hover { border-color: var(--w-brand); background: var(--w-surface-2); }
+
+/* ---------- 3c. Form ---------- */
+.field { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.field-label { font-weight: var(--fw-semi); font-size: var(--fs-sm); color: var(--w-text); }
+.field-label .req { color: var(--w-red); margin-left: 2px; }
+.field-label .opt { color: var(--w-text-3); font-weight: var(--fw-regular); font-size: var(--fs-xs); margin-left: var(--sp-2); }
+.field-hint { font-size: var(--fs-xs); color: var(--w-text-3); line-height: var(--lh-body); }
+
+.input, .select, .textarea {
+  width: 100%;
+  height: var(--h-input);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--w-border-strong);
+  border-radius: var(--r-md);
+  background: var(--w-surface);
+  color: var(--w-text);
+}
+.input::placeholder, .textarea::placeholder { color: var(--w-text-3); }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--w-text-3); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--w-brand);
+  box-shadow: var(--focus-ring);
+}
+.textarea {
+  height: auto; min-height: 84px; padding: var(--sp-2) var(--sp-3);
+  resize: vertical; line-height: var(--lh-body);
+}
+.select {
+  appearance: none;
+  padding-right: var(--sp-8);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--w-text-2) 50%),
+    linear-gradient(135deg, var(--w-text-2) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.select:disabled,
+.select[disabled],
+.input:disabled,
+.input[disabled] {
+  background-color: #f7f6f3;
+  color: var(--w-text-3);
+  -webkit-text-fill-color: var(--w-text-3);
+  border-color: var(--w-border-strong);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.select:disabled,
+.select[disabled] {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--w-text-3) 50%),
+    linear-gradient(135deg, var(--w-text-3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.select--tight {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 var(--sp-6) 0 var(--sp-2);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+}
+.textarea--tight { min-height: 60px; }
+
+/* Kolom password + tombol "Lihat" (F1).
+   Tombol teks, bukan ikon mata — §17.4 melarang ikon dekoratif. */
+.input-wrap { position: relative; display: flex; }
+.input-wrap .input { padding-right: 68px; }
+.input-eye {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  height: 34px; padding: 0 var(--sp-3);
+  border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--w-brand);
+  font-size: var(--fs-sm); font-weight: var(--fw-semi);
+}
+.input-eye:hover { background: var(--w-surface-2); color: var(--w-brand-dark); }
+
+/* Error per field (§4 F3): border merah + pesan kecil. */
+.field.is-invalid .input,
+.field.is-invalid .select,
+.field.is-invalid .textarea {
+  border-color: var(--w-red);
+  background-color: var(--w-red-soft);
+}
+.field-error {
+  font-size: var(--fs-sm);
+  color: var(--w-red-text);
+  font-weight: var(--fw-medium);
+}
+.field-error::before {
+  content: ""; display: inline-block;
+  width: 6px; height: 6px; margin-right: 6px;
+  border-radius: var(--r-full); background: var(--w-red);
+  vertical-align: 1px;
+}
+
+/* Penghitung karakter (§4 F3 Kelompok 4). */
+.counter {
+  font-size: var(--fs-xs); color: var(--w-text-3);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+.counter.is-warn { color: var(--w-amber); font-weight: var(--fw-bold); }
+.counter.is-full { color: var(--w-red-text); font-weight: var(--fw-bold); }
+
+/* Blok petunjuk di dalam form (kuning muda). */
+.petunjuk {
+  background: var(--w-amber-soft);
+  border: 1px solid var(--w-amber-bright);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--w-amber-text);
+  line-height: var(--lh-body);
+}
+.petunjuk b { font-weight: var(--fw-bold); }
+
+/* ---------- 3d. Badge status (§3.1) ----------
+   Sudut 6px, bukan pil penuh: pil dipakai tombol, jadi badge tidak perlu ikut.
+   Titik kecil di depan badge dibuang. Warnanya sudah sama, jadi titik itu
+   mengulang informasi yang sama dengan cara yang paling khas tampilan mesin
+   (pil + titik + huruf besar sekaligus). Label teks tetap ada, dan itu yang
+   sebenarnya membedakan status untuk orang dengan buta warna. */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px var(--sp-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.badge--s1 { background: var(--s1-bg); color: var(--s1-fg); }
+.badge--s2 { background: var(--s2-bg); color: var(--s2-fg); }
+.badge--s3 { background: var(--s3-bg); color: var(--s3-fg); }
+.badge--s4 { background: var(--s4-bg); color: var(--s4-fg); }
+.badge--s5 { background: var(--s5-bg); color: var(--s5-fg); }
+.badge--s6 { background: var(--s6-bg); color: var(--s6-fg); }
+.badge--plain { background: var(--w-surface-3); color: var(--w-text-2); }
+
+/* Chip kategori keperluan (netral, bukan status). */
+.chip-cat {
+  display: inline-flex; align-items: center;
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--w-surface-3);
+  color: var(--w-text-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+}
+
+/* ---------- 3e. Notifikasi (toast) ---------- */
+.toast-area {
+  position: fixed; right: var(--sp-6); bottom: var(--sp-6);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  z-index: 200; max-width: 400px;
+}
+.toast {
+  background: var(--w-brand-deep);
+  color: var(--w-text-inv);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-md);
+  display: flex; gap: var(--sp-2); align-items: flex-start;
+}
+.toast--ok { background: var(--w-green-dark); }
+.toast--warn { background: var(--w-amber-text); }
+.toast--err { background: var(--w-red-dark); }
+.toast strong { font-weight: var(--fw-bold); }
+

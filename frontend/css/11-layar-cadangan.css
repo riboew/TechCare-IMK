@@ -1,0 +1,35 @@
+/* =====================================================================
+   11-layar-cadangan.css - Layar cadangan dan penyesuaian ukuran teks terakhir
+   ===================================================================== */
+
+/* =====================================================================
+   11. LAYAR CADANGAN
+   ===================================================================== */
+.placeholder-screen { padding: var(--sp-12) var(--sp-4); display: grid; place-items: center; }
+.placeholder-card {
+  max-width: 520px; text-align: center;
+  background: var(--w-surface);
+  border: 1px dashed var(--w-border-strong);
+  border-radius: var(--r-lg);
+  padding: var(--sp-8);
+  display: flex; flex-direction: column; gap: var(--sp-3); align-items: center;
+}
+.placeholder-card h2 { font-size: var(--fs-xl); color: var(--w-brand); }
+.placeholder-card p { color: var(--w-text-2); font-size: var(--fs-sm); }
+
+/* Isi naik, label tetap kecil.
+   Nama pelanggan, nomor seri, isi tabel, dan catatan itu isi: ukurannya
+   disamakan dengan badan teks 16px. Label dan satuan tetap 14px dan 12,5px
+   supaya bedanya kelihatan. Sebelumnya isi duduk di 14px, sekecil label. */
+/* Yang dibaca sebagai isi: 16px. */
+.ticket-sub, .ticket-meta, .id-v, .meta-v, .flow-title,
+.guide-step strong, .empty p,
+.modal p { font-size: var(--fs-md); }
+
+/* Yang mendampingi isi: tetap 14px. Subjudul, keterangan, dan catatan kaki
+   bukan isi. Pada 16px kalimatnya pecah jadi dua baris di hampir semua
+   layar, dan itu yang bikin tata letak terasa bergeser. */
+.page-sub, .stat-label, .side-note, .f3-price-note p,
+.totals-row--sub, .foot-block p, .field-hint, .stat-hint,
+.next-action .hint, .guide-step small, .history-table td { font-size: var(--fs-sm); }
+

@@ -1,0 +1,177 @@
+# TechCare Electronics: prototipe aplikasi counter servis
+
+Aplikasi pencatatan servis gadget untuk counter UMKM. Tujuh layar, tujuh modal. Jalan tanpa instalasi dan tanpa build tools.
+
+Seluruh data disimpan di **Supabase**. Aplikasi butuh internet dan butuh `frontend/js/00-config.js` berisi alamat project + kunci publik. **Tidak ada data contoh di aplikasi, tidak ada mode offline, tidak ada pendaftaran akun** — akun login dibuat lewat Supabase Auth.
+
+---
+
+## 1. Cara membuka
+
+Double-click `frontend/index.html`.
+
+Tidak perlu install apa pun dan tidak perlu terminal, tapi **butuh internet** — data diambil dari Supabase. Kalau koneksi putus, aplikasi menampilkan pesan gagal memuat, bukan data palsu.
+
+Login memakai akun yang dibuat lewat Supabase Dashboard (lihat `database/README.md`). Aplikasi tidak punya halaman pendaftaran.
+
+---
+
+## 2. Cara membuat file demo untuk dibagikan
+
+Double-click `BUAT-DEMO.bat` di folder ini.
+
+Tunggu sampai muncul tulisan `Berhasil`. Hasilnya ada di:
+
+```
+dist/TechCare-Demo.html
+```
+
+File itu berisi seluruh CSS dan JavaScript di dalam dirinya sendiri. Kirim file itu sendirian lewat WhatsApp atau Google Drive. Orang yang menerimanya tinggal double-click, langsung jalan.
+
+Jangan edit file di dalam `dist/`. Setiap kali `BUAT-DEMO.bat` dijalankan, isinya ditimpa.
+
+---
+
+## 3. Peta folder
+
+| Folder | Isinya | Kapan dibuka |
+|---|---|---|
+| `frontend/` | Seluruh sumber aplikasi | Saat mengubah tampilan atau perilaku |
+| `frontend/css/` | 15 file gaya, bernomor sesuai urutan muat | Saat mengubah warna, ukuran, tata letak, animasi |
+| `frontend/js/` | 49 file logika, dikelompokkan per lapisan | Saat mengubah perilaku |
+| `database/` | Skema SQL (migrasi) dan catatan database | Saat menyiapkan atau mengubah database Supabase |
+| `tools/` | Skrip penggabung untuk `BUAT-DEMO.bat` | Jarang. Hanya kalau cara penggabungan berubah |
+| `dist/` | Hasil gabungan, siap dibagikan. **Tidak ikut git** | Saat mengirim ke orang lain |
+
+Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan muat, dan urutan itu wajib benar:
+
+| Folder | Isi | Boleh memanggil |
+|---|---|---|
+| `01-data/` | Status tiket, batas input, data master | Tidak memanggil apa pun |
+| `02-utils/` | Format rupiah, format tanggal, pembantu teks, nomor & template WhatsApp | `01-data` |
+| `03-security/` | Pembersih teks dan penormal data | `01-data`, `02-utils` |
+| `04-services/` | Aturan bisnis dan jembatan data | lapisan di atasnya |
+| `05-komponen/` | Ikon, badge, toast, dan seluruh modal | lapisan di atasnya |
+| `06-layar/` | Satu file untuk satu layar | lapisan di atasnya |
+| `07-inti/` | State, router, render, kerangka, penanganan event | hampir semuanya |
+| `99-main.js` | Titik mulai | selalu paling akhir |
+
+---
+
+## 4. Mau mengubah sesuatu, buka file mana
+
+| Yang mau diubah | File |
+|---|---|
+| Warna, ukuran huruf, jarak, sudut melengkung | `css/00-tokens.css` |
+| Tampilan tombol, input, tabel, badge | `css/03-komponen.css` |
+| Tampilan sidebar dan menu atas | `css/02-tata-letak.css` |
+| Tampilan satu layar tertentu | `css/04-...` sampai `css/09-...` |
+| Tampilan kwitansi dan tanda terima | `css/08-dokumen.css` |
+| Tampilan di layar HP | `css/12-responsif.css` |
+| Tampilan saat dicetak | `css/13-cetak.css` |
+| **Semua animasi, transisi, dan setelan kurangi gerakan** | **`css/14-animasi.css`** |
+| **Bentuk dan ukuran ikon** | **`js/05-komponen/ikon.js`** |
+| Isi teks layar Login | `js/06-layar/f1-login.js` |
+| Isi teks layar Pesanan Aktif | `js/06-layar/f2-antrean.js` |
+| Isi teks form Catat Pesanan | `js/06-layar/f3-form.js` |
+| Isi teks layar Pemeriksaan | `js/06-layar/f4-detail.js` |
+| Isi teks layar Rincian Biaya | `js/06-layar/f5-biaya.js` |
+| Isi teks kwitansi | `js/06-layar/f6-kwitansi.js` |
+| Isi teks layar Riwayat | `js/06-layar/f7-riwayat.js` |
+| Isi salah satu modal | `js/05-komponen/modal-*.js` |
+| Nama status dan urutan kartu antrean | `js/01-data/status.js` |
+| Daftar merk, kategori, alasan batal | `js/01-data/master-data.js` |
+| Alamat project dan kunci Supabase | `js/00-config.js` |
+| Batas panjang isian dan harga | `js/01-data/limits.js` |
+| Aturan perpindahan status tiket | `js/04-services/workflow.js` |
+| Semua akses data (satu-satunya pintu) | `js/04-services/api.js` |
+| Bentuk tabel dan aturan database | `database/migrations/` |
+| Nomor WhatsApp dan template pesan | `js/02-utils/wa.js` |
+| Pembantu teks (nama depan, nama unit) | `js/02-utils/teks.js` |
+| Reaksi sebuah tombol | `js/07-inti/events-klik-*.js` |
+| Pindah layar, keluar akun | `js/07-inti/router.js` |
+| Judul halaman dan tombol atas | `js/07-inti/shell.js` |
+| Ketik, pilih, Enter, Esc | `js/07-inti/events-lain.js` |
+
+---
+
+## 5. Sebaran tipe revisi
+
+Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan besar. Gunanya untuk tahu luas dampaknya sebelum mulai, bukan untuk diikuti sebagai langkah.
+
+| Tipe revisi | File yang ikut tersentuh |
+|---|---|
+| **Animasi baru** | `css/14-animasi.css` saja. Semua gerak wajib di sini, termasuk pasangan aturan di blok `prefers-reduced-motion` |
+| **Ikon baru atau diganti** | `js/05-komponen/ikon.js`. File layar cukup memanggil fungsinya |
+| **Layar baru** | `js/06-layar/` file baru, `css/` file baru, `js/07-inti/render.js` daftar layar, `index.html` dua baris |
+| **Modal baru** | `js/05-komponen/modal-*.js` file baru, `js/05-komponen/modal-gambar.js` tabel pemilih, `index.html` satu baris |
+| **Entitas data baru** (sparepart, supplier) | `js/01-data/` file baru, `js/04-services/workflow.js` aturan, `index.html` satu baris, layar yang menampilkannya |
+| **Aturan status tiket berubah** | `js/01-data/status.js` urutan dan label, `js/04-services/workflow.js` syarat transisi, layar F4, F5, F6 ikut menyesuaikan |
+| **Teks template WhatsApp** | `js/02-utils/wa.js` |
+| **Tombol atau aksi baru** | Layar terkait, `js/07-inti/events-klik-*.js` kelompok yang cocok, `index.html` kalau ada file baru |
+| **Warna atau jarak global** | `css/00-tokens.css`. Jangan menulis nilai warna langsung di file lain |
+
+---
+
+## 6. Aturan yang tidak boleh dilanggar
+
+1. **Jangan pakai `import` atau `export`.** Browser memblokirnya saat file dibuka langsung dari hard disk. Aplikasi akan blank.
+2. **Aplikasi butuh internet.** Pustaka Supabase dan seluruh data datang dari jaringan. Tidak ada data cadangan di browser. Kalau gagal memuat, tampilkan pesan galat — jangan pernah menampilkan data karangan.
+3. **Jangan pakai `fetch` atau `XMLHttpRequest` sendiri.** Semua akses data harus lewat `api.js`. Kalau butuh data baru, tambahkan fungsinya di sana.
+4. **Jangan mengedit `dist/`.** Hasilnya akan tertimpa.
+5. **Jangan mengacak urutan `<link>` dan `<script>` di `index.html`.** CSS yang dimuat belakangan menimpa yang duluan. `00-config.js` wajib paling atas, dan `99-main.js` wajib paling bawah.
+6. **Setiap file baru wajib didaftarkan di `index.html`.** Kalau tidak, file itu tidak akan ikut tergabung.
+7. **`transition` dan `animation` hanya boleh ditulis di `css/14-animasi.css`.** File lain tidak boleh punya. Gerak baru wajib disertai pasangannya di blok `prefers-reduced-motion` pada file yang sama.
+8. **Markup `<svg>` hanya boleh ada di `js/05-komponen/ikon.js`.** File layar memanggil fungsinya, tidak menulis SVG langsung.
+9. **Jangan menulis warna atau ukuran langsung.** Ambil dari `css/00-tokens.css`.
+10. **`api.js` tidak boleh menyentuh `state`.** Lapisan layanan mengembalikan data; layar yang memasukkannya ke state lewat `gantiTiketLokal()`. Ini yang mencegah data di layar berbeda dengan data di database.
+11. **`00-config.js` ikut git, tapi isinya hanya kunci publik.** File ini wajib ada di repo karena halaman yang di-deploy perlu alamat project. Yang **haram** di dalamnya: `service_role` key — kunci itu melewati seluruh RLS.
+12. **Setiap kali mengubah isi file CSS atau JS, naikkan angka `?v=` di `index.html`.** Semua rujukan lokal di sana berakhiran `?v=3`. Ganti angka itu (jadi `?v=4`, dan seterusnya) lalu simpan. Gunanya: browser dan hosting tidak memakai salinan lama. Tanpa ini, perubahan kode bisa tidak terlihat dan orang mengira aplikasinya rusak.
+
+---
+
+## 7. Kalau ada yang rusak
+
+1. Buka `frontend/index.html` di browser.
+2. Tekan `F12`, pilih tab **Console**.
+3. Baca pesan berwarna merah. Biasanya menyebut nama file dan nomor baris.
+4. Buka file yang disebut, perbaiki.
+5. Jalankan `BUAT-DEMO.bat` lagi.
+
+Kalau layar kosong total dan Console tidak menyebut apa pun, kemungkinan besar ada file yang lupa didaftarkan di `index.html`.
+
+---
+
+## 8. Menyambung ke database (Supabase)
+
+Aplikasi ini **selalu** memakai database. Tidak ada mode kedua.
+
+### Langkah menyambung
+
+1. Buat project di [app.supabase.com](https://app.supabase.com), tunggu
+   sampai selesai provisioning.
+2. Buka **SQL Editor**, jalankan file di `database/migrations/` **berurutan**
+   dari `001` sampai `004`. Urutan dan penjelasannya di `database/README.md`.
+3. Buat akun login lewat **Supabase Dashboard → Authentication → Users**.
+   Isi metadata `username` saat membuat akun. Aplikasi **tidak punya
+   pendaftaran**; akun baru hanya dibuat lewat dashboard. Detailnya ada di
+   `database/README.md`.
+4. Isi `frontend/js/00-config.js`:
+   - `supabaseUrl` — Settings → Data API → Project URL
+   - `supabaseAnonKey` — Settings → API Keys → publishable / anon
+5. Buka `frontend/index.html`. Kalau konfigurasi kosong, layar akan bilang
+   "Database belum dikonfigurasi" — bukan menampilkan data palsu.
+
+### Yang perlu diingat
+
+- **Jangan pernah menaruh `service_role` key di `00-config.js`.** Kunci itu
+  melewati seluruh RLS. Yang boleh hanya kunci publik (`publishable`/`anon`).
+- Yang melindungi data bukan kerahasiaan kunci publik, melainkan **RLS**.
+  Kunci itu memang dikirim ke setiap pengunjung, jadi wajar ada di repo.
+- Supabase Auth hanya mengenal email. Aplikasi ini tetap memakai username
+  karena ada tabel `profiles` dan fungsi `email_untuk_username()` sebagai
+  penerjemah.
+- Aplikasi butuh internet. Kalau koneksi putus, yang muncul pesan galat —
+  itu disengaja, supaya tidak ada data palsu yang dikira data asli.
+- File hasil `BUAT-DEMO.bat` menggabungkan semuanya jadi satu HTML, tapi
+  **tetap butuh internet**, karena pustaka Supabase diambil dari CDN.

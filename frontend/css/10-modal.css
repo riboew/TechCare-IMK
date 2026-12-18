@@ -1,0 +1,87 @@
+/* =====================================================================
+   10-modal.css - Semua modal dialog
+   ===================================================================== */
+
+/* =====================================================================
+   10. MODAL (§5)
+   Tanpa tombol X (§5.4). Tutup lewat tombol bawah, Esc, atau area gelap.
+   ===================================================================== */
+.modal-scrim {
+  position: fixed; inset: 0;
+  background: rgba(35, 25, 22, .5);
+  display: grid; place-items: center;
+  padding: var(--sp-4);
+  z-index: 100;
+}
+.modal {
+  width: 100%; max-width: 460px;
+  background: var(--w-surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px); /* ponsel: sisakan ruang untuk bilah alamat */
+  border-top: 4px solid var(--w-border-strong);
+}
+.modal--lebar { max-width: 640px; }
+.modal--aksen-brand { border-top-color: var(--w-brand); }
+.modal--aksen-hijau { border-top-color: var(--w-green); }
+.modal--aksen-merah { border-top-color: var(--w-red); }
+.modal--aksen-netral { border-top-color: var(--w-sand); }
+
+/* Grid 3 kolom sejajar untuk filter tahun/bulan/tanggal */
+.filter-tanggal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--sp-3);
+  align-items: end;
+}
+.filter-tanggal-row .filter-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.filter-tanggal-row .filter-col .field-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  margin-bottom: 0;
+}
+.modal-body {
+  padding: var(--sp-6);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+  overflow-y: auto;
+}
+.modal h2 { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--w-brand); }
+.modal p { color: var(--w-text-2); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.modal-amount {
+  background: var(--w-surface-2);
+  border: 1px solid var(--w-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.modal-amount .k { font-size: var(--fs-xs); letter-spacing: .01em; color: var(--w-text-2); font-weight: var(--fw-bold); }
+.modal-amount .v { font-size: var(--fs-2xl); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; color: var(--w-brand); }
+.modal-foot {
+  display: flex; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6) var(--sp-6);
+  border-top: 1px solid var(--w-border);
+  background: var(--w-surface);
+}
+.modal-foot .btn { flex: 1 1 0; }
+
+/* Pilihan metode bayar (Modal B) */
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.seg-opt {
+  border: 1px solid var(--w-border-strong); border-radius: var(--r-full);
+  padding: var(--sp-3) var(--sp-1); background: var(--w-surface);
+  font-size: var(--fs-sm); font-weight: var(--fw-semi); color: var(--w-text-2);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.seg-opt:hover { border-color: var(--w-text-3); }
+.seg-opt[aria-checked="true"] {
+  border-color: var(--w-brand); background: var(--w-surface-2); color: var(--w-brand);
+  box-shadow: inset 0 0 0 1px var(--w-brand);
+}
+

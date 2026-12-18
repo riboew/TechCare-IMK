@@ -1,0 +1,558 @@
+/* =====================================================================
+   12-responsif.css - Responsif dan setelan kurangi gerakan
+   ===================================================================== */
+
+/* =====================================================================
+   12. RESPONSIF
+   Desktop-first. Di bawah 1060px kolom samping turun ke bawah isi.
+   Di bawah 760px menu atas bergulir mendatar — inilah keunggulan menu
+   atas dibanding sidebar (§17.1): tidak perlu tombol hamburger sama sekali.
+   Di bawah 560px tabel riwayat berubah jadi kartu bertumpuk.
+   ===================================================================== */
+@media screen and (max-width: 1060px) {
+  .form-layout, .detail-grid, .receipt-wrap { grid-template-columns: minmax(0, 1fr); }
+  .ticket-grid { grid-template-columns: repeat(2, 1fr); }
+  .summary-strip { grid-template-columns: repeat(2, 1fr); }
+  .f7-stats { grid-template-columns: repeat(3, 1fr); }
+  .stat--lead, .f7-stat--lead { grid-column: 1 / -1; }
+  .identitas-grid { grid-template-columns: repeat(2, 1fr); }
+  .receipt-wrap { justify-content: stretch; }
+  /* Isinya sudah pindah ke bawah, jadi menempel tidak ada gunanya lagi. */
+  .form-layout aside { position: static; }
+}
+
+/* =====================================================================
+   SIDEBAR OFFCANVAS & MOBILE TOPBAR
+   ===================================================================== */
+@media screen and (max-width: 860px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .sidebar,
+  .shell--collapsed .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px !important;
+    flex: none !important;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 100;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, .35);
+    border-right: none;
+    padding: 0;
+  }
+
+  .sidebar .sidebar-header {
+    padding: 0 16px;
+  }
+  .sidebar .sidebar-nav {
+    padding: 12px 12px;
+  }
+  .sidebar .sidebar-footer {
+    padding: 12px 12px 24px 12px;
+  }
+
+  .shell--collapsed .sidebar-brand-text,
+  .shell--collapsed .sidebar-label,
+  .shell--collapsed .sidebar-badge {
+    display: inline-block !important;
+  }
+
+  .shell--collapsed .sidebar-brand {
+    justify-content: flex-start !important;
+  }
+
+  .shell--collapsed .sidebar-link,
+  .shell--collapsed .sidebar-action-btn {
+    justify-content: flex-start !important;
+    padding: 6px 9px !important;
+  }
+
+  .shell--collapsed.shell--sidebar-open .sidebar,
+  .shell--sidebar-open .sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .sidebar [data-toggle-sidebar] {
+    display: none;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 25, 22, .55);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+  }
+
+  .shell--sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    padding: 0 var(--sp-4);
+    background: var(--w-brand);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  }
+
+  .mobile-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .mobile-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(229, 211, 175, .25);
+    border-radius: var(--r-md);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .mobile-toggle-btn:hover {
+    background: rgba(255, 255, 255, .18);
+  }
+
+  .mobile-logo-title {
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-md);
+    color: #fff;
+    letter-spacing: .02em;
+  }
+}
+
+@media screen and (min-width: 861px) {
+  .mobile-topbar {
+    display: none;
+  }
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .topbar-inner {
+    height: auto; min-height: var(--header-h);
+    padding: var(--sp-2) var(--sp-4);
+    padding-left: max(var(--sp-4), env(safe-area-inset-left));
+    padding-right: max(var(--sp-4), env(safe-area-inset-right));
+    flex-wrap: wrap; gap: var(--sp-2);
+  }
+  /* Menu atas di mobile: simetris 50% - 50% */
+  .menu {
+    order: 3;
+    width: 100%;
+    display: flex;
+    padding: 3px;
+    gap: var(--sp-1);
+    box-sizing: border-box;
+  }
+  .menu-link {
+    flex: 1 1 50%;
+    min-height: 40px;
+    padding: 6px var(--sp-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: var(--fs-sm);
+  }
+  .brand-name { display: none; }          /* logo tetap, nama disembunyikan */
+  .topbar-grow { flex: 1 1 0; }
+  .tb-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  .tb-btn span.tb-label { display: none; } /* tombol jadi ringkas */
+
+  .page {
+    padding: var(--sp-4) var(--sp-4) var(--sp-10);
+    padding-left: max(var(--sp-4), env(safe-area-inset-left));
+    padding-right: max(var(--sp-4), env(safe-area-inset-right));
+  }
+  .page--has-footer { padding-bottom: var(--sp-4); }
+  .page-footer {
+    padding: 0 var(--sp-4) var(--sp-8);
+    padding-left: max(var(--sp-4), env(safe-area-inset-left));
+    padding-right: max(var(--sp-4), env(safe-area-inset-right));
+  }
+  .page-head {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+    padding: var(--sp-4) var(--sp-4);
+  }
+  .page-head-inner { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+  .page-head-actions { display: none; }
+  .grid-2, .grid-3, .identitas-grid, .ticket-grid,
+  .receipt-meta { grid-template-columns: 1fr; }
+  /* Angka pendukung simetris: F2 2 kolom, F7 3 kolom tanpa kotak kosong */
+  .summary-strip { grid-template-columns: repeat(2, 1fr); }
+  .f7-stats { grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: var(--sp-3) var(--sp-4); }
+  .f7-stat {
+    padding: var(--sp-3) var(--sp-2);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .f7-stat-v {
+    font-size: var(--fs-xl);
+  }
+  .f7-stat-k {
+    font-size: var(--fs-xs);
+    line-height: 1.25;
+  }
+  .f7-stat--lead {
+    flex-direction: column;
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .f7-stat--lead .f7-stat-v {
+    font-size: var(--fs-2xl);
+  }
+  .f7-stat--lead .f7-stat-k {
+    font-size: var(--fs-sm);
+  }
+
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .search { max-width: none; }
+  
+  /* Slider chips berdesain halus */
+  .chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--sp-2);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(121, 13, 22, 0.25) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar {
+    height: 4px;
+  }
+  .chips::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: var(--r-full);
+  }
+  .chips::-webkit-scrollbar-thumb {
+    background: rgba(121, 13, 22, 0.25);
+    border-radius: var(--r-full);
+  }
+  .chips::-webkit-scrollbar-thumb:hover {
+    background: var(--w-brand);
+  }
+
+  /* Filter di samping search bar jadi kotak ikon */
+  .toolbar-row--search {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+  }
+  .toolbar-row--search .search {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+  .toolbar-row--search .btn--filter {
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    justify-content: center;
+    position: relative;
+    border-radius: var(--r-sm);
+  }
+  .toolbar-row--search .btn-filter-label {
+    display: none;
+  }
+  .toolbar-row--search .badge-filter-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: var(--fs-label);
+    border-radius: var(--r-full);
+    background: var(--w-brand);
+    color: var(--w-text-inv);
+    border: 1.5px solid var(--w-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .toolbar-row--search .btn--reset-filter {
+    width: 100%;
+    order: 3;
+    justify-content: center;
+  }
+  .toolbar-row--search .btn--export {
+    width: 100%;
+    order: 4;
+    justify-content: center;
+  }
+
+  .modal-foot { flex-direction: column-reverse; }
+  .modal-foot .btn { width: 100%; }
+  /* Tabel Rincian Biaya di Mobile: Tiap baris jadi kartu mini fleksibel tanpa scroll bocor */
+  .tabel-rincian-biaya {
+    width: 100%;
+    table-layout: auto;
+  }
+  .tabel-rincian-biaya thead {
+    display: none;
+  }
+  .tabel-rincian-biaya,
+  .tabel-rincian-biaya tbody {
+    display: block;
+    width: 100%;
+  }
+  .tabel-rincian-biaya tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--w-border);
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .tabel-rincian-biaya tr:last-child {
+    border-bottom: 0;
+  }
+  .tabel-rincian-biaya td {
+    padding: 0;
+    border: 0;
+  }
+  /* Baris 1: Nama item / deskripsi jasa 100% lebar penuh agar nyaman diketik & terbaca utuh */
+  .tabel-rincian-biaya td:nth-child(2) {
+    order: 1;
+    flex: 1 1 100%;
+    width: 100%;
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-md);
+  }
+  .tabel-rincian-biaya .cell-item {
+    width: 100%;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semi);
+    background: var(--w-surface-2);
+    border: 1px solid var(--w-border-strong);
+    border-radius: var(--r-sm);
+    padding: 0 var(--sp-3);
+    height: 40px;
+    box-sizing: border-box;
+  }
+  /* Baris 2: Dropdown Jenis */
+  .tabel-rincian-biaya td:nth-child(1) {
+    order: 2;
+    flex: 1 1 0;
+    min-width: 110px;
+  }
+  .tabel-rincian-biaya .select--tight {
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+  }
+  /* Baris 2: Input Biaya */
+  .tabel-rincian-biaya td:nth-child(3) {
+    order: 3;
+    flex: 1 1 0;
+    min-width: 120px;
+    text-align: right;
+  }
+  .tabel-rincian-biaya .cell-money {
+    width: 100%;
+    max-width: none;
+    height: 40px;
+    font-size: var(--fs-md);
+    box-sizing: border-box;
+  }
+  /* Baris 2: Tombol Hapus */
+  .tabel-rincian-biaya td:nth-child(4) {
+    order: 4;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .tabel-rincian-biaya .btn-del {
+    width: 38px;
+    height: 40px;
+  }
+  .tabel-rincian-biaya .btn-del--confirm {
+    height: 40px;
+    padding: 0 10px;
+    font-size: var(--fs-sm);
+  }
+  .receipt-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-5);
+  }
+  .doc-title {
+    text-align: left;
+    padding-top: var(--sp-3);
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+  }
+  .receipt--stamped .receipt-meta .meta-item:first-child { padding-right: 140px; }
+  .receipt-head, .receipt-meta, .receipt-body, .receipt-foot { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .billing-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+  }
+  .billing-head-meta {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .billing-doc { padding: var(--sp-4); }
+  .billing-info-grid { grid-template-columns: 1fr; }
+  .billing-totals-box { width: 100%; }
+  .billing-foot { grid-template-columns: 1fr; }
+  .receipt-foot-grid { grid-template-columns: 1fr; }
+  .doc-sheet { padding: var(--sp-4); }
+  .doc-sheet-head { flex-direction: column; gap: var(--sp-3); }
+  .doc-sheet-meta { text-align: left; align-items: flex-start; }
+  .doc-grid { grid-template-columns: 1fr; }
+  .doc-sheet-signs { flex-direction: column; gap: var(--sp-4); }
+  .doc-sign-col { width: 100%; text-align: left; }
+  .stamp { top: -8px; right: var(--sp-4); }
+  .ticket-head { padding: var(--sp-4); }
+  .ticket-head-aksi .btn { flex: 1 1 auto; }
+  .form-actions { flex-direction: column-reverse; }
+  .form-actions .btn { width: 100%; flex: 1 1 auto; }
+
+  /* Teknisi bekerja cepat: jangan minta bidik presisi. */
+  .btn { min-height: 44px; height: auto; }
+  .chip, .link-view { height: 44px; }
+  .btn--sm { padding: var(--sp-2) var(--sp-3); }
+  .input-eye { min-width: 44px; }
+  /* Di bawah 16px, Safari iOS memperbesar halaman begitu kolom difokus. */
+  .input, .select, .textarea { font-size: var(--fs-body); }
+
+  .toast-area {
+    left: max(var(--sp-4), env(safe-area-inset-left));
+    right: max(var(--sp-4), env(safe-area-inset-right));
+  }
+}
+
+/* Delapan kolom tidak lagi muat di bawah 760px: satu baris jadi satu kartu.
+   Label diambil dari urutan kolom, jadi template JS tidak perlu diubah. */
+@media screen and (max-width: 760px) {
+  .history-table thead { display: none; }
+  .history-table, .history-table tbody,
+  .history-table tr, .history-table td { display: block; width: 100%; }
+
+  .history-table tbody tr,
+  .history-table tbody tr:nth-child(even) {
+    background: var(--w-surface);
+    border: 1px solid var(--w-border);
+    border-radius: var(--r-lg);
+    padding: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+  .history-table tbody tr:hover { background: var(--w-surface); }
+
+  .history-table td {
+    border: 0; padding: 4px 0; text-align: left;
+    font-size: var(--fs-sm);
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--sp-3);
+  }
+  .history-table td:nth-child(1) { white-space: normal; }
+  .history-table td.num { white-space: normal; }
+  .history-table td::before {
+    flex: 0 0 35%;
+    color: var(--w-text-3);
+    font-size: var(--fs-xs);
+    letter-spacing: .01em;
+    line-height: 1.45;
+  }
+  .history-table td:nth-child(1)::before { content: "No. Tiket"; }
+  .history-table td:nth-child(2)::before { content: "Tanggal"; }
+  .history-table td:nth-child(3)::before { content: "Pelanggan"; }
+  .history-table td:nth-child(4)::before { content: "Unit"; }
+  .history-table td:nth-child(5)::before { content: "Keperluan"; }
+  .history-table td:nth-child(6)::before { content: "Total"; }
+  .history-table td:nth-child(7)::before { content: "Status"; }
+  .history-table td:nth-child(8)::before { content: ""; display: none; }
+  .history-table td:nth-child(6) { font-weight: var(--fw-semi); }
+  .history-table td:nth-child(8) { justify-content: flex-end; padding-top: var(--sp-2); }
+  .history-table .num { text-align: left; }
+}
+
+@media screen and (max-width: 560px) {
+  .page { padding: var(--sp-3) var(--sp-3) var(--sp-10); }
+  .page--has-footer { padding-bottom: var(--sp-4); }
+  .page-footer { padding: 0 var(--sp-3) var(--sp-8); }
+  .card-head { padding: var(--sp-3) var(--sp-4); }
+  .card-body { padding: var(--sp-4); }
+  .modal-body { padding: var(--sp-4); }
+  .login-card { min-height: auto; padding: var(--sp-6) var(--sp-5); }
+  .identitas-grid { grid-template-columns: 1fr; }
+  .radio-chips { grid-template-columns: repeat(2, 1fr); }
+  .ticket-head { padding: var(--sp-3); }
+  .billing-doc { padding: var(--sp-3); }
+  .receipt-head, .receipt-meta, .receipt-body, .receipt-foot { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .stamp { right: var(--sp-3); }
+  .doc-title h2 { font-size: var(--fs-lg); letter-spacing: .08em; }
+  .receipt-total { flex-wrap: wrap; gap: var(--sp-2); }
+  .receipt-total .v { font-size: var(--fs-2xl); }
+
+  /* Item rincian di kwitansi & billing: susun rapi 2 baris agar kolom Jenis & Biaya tidak terpotong */
+  .receipt .table thead,
+  .billing-table thead { display: none; }
+  .receipt .table, .receipt .table tbody,
+  .billing-table, .billing-table tbody { display: block; width: 100%; }
+  .receipt .table tr,
+  .billing-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px var(--sp-2);
+    padding: var(--sp-2) 0;
+    border-bottom: 1px solid var(--w-border);
+  }
+  .billing-table tr { padding: var(--sp-3); }
+  .receipt .table tr:last-child,
+  .billing-table tr:last-child { border-bottom: 0; }
+  .receipt .table td,
+  .billing-table td { border: 0; padding: 0; font-size: var(--fs-sm); text-align: left; }
+  .receipt .table td:nth-child(1),
+  .billing-table td:nth-child(1) { order: 1; flex: 0 0 auto; color: var(--w-text-3); }
+  .receipt .table td:nth-child(1)::after,
+  .billing-table td:nth-child(1)::after { content: "."; }
+  .receipt .table td:nth-child(2),
+  .billing-table td:nth-child(2) { order: 2; flex: 1 1 0; min-width: 140px; font-weight: var(--fw-semi); }
+  .receipt .table td:nth-child(4),
+  .billing-table td:nth-child(4) { order: 3; flex: 0 0 auto; margin-left: auto; white-space: nowrap; font-weight: var(--fw-semi); text-align: right; }
+  .receipt .table td:nth-child(3),
+  .billing-table td:nth-child(3) { order: 4; flex: 1 1 100%; padding-left: 18px; }
+  .billing-table td[colspan] { order: 1; flex: 1 1 100%; text-align: center; }
+  .billing-table td[colspan]::after { content: none; }
+}

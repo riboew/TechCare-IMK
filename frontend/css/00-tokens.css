@@ -1,0 +1,185 @@
+/* =====================================================================
+   tokens.css — "bahan baku" desain TechCare
+   Semua angka & warna di sini. File lain TIDAK boleh isi nilai mentah.
+   Alasan tiap token ditulis sebagai komentar; itu bahan untuk DEFENSE.
+
+   PRD v2.1 §17.5: desain visual (palet, tipografi, jarak) sengaja ditunda
+   ke langkah 6. Yang mengikat sekarang hanya: warna status harus berbeda
+   satu sama lain, label teks selalu ada, dan kontras teks >= 4.5:1.
+   Palet di bawah adalah pilihan SEMENTARA yang bisa diganti tanpa
+   menyentuh alur.
+   ===================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------
+     1. WARNA MEREK
+     Maroon = warna utama. Dipakai untuk identitas (header, tombol primer,
+     judul). Bukan untuk status — status punya warnanya sendiri di bawah,
+     supaya badge tidak tenggelam di tengah layar yang penuh maroon.
+     --------------------------------------------------------------- */
+  --w-brand:        #790d16;   /* maroon utama (palette gambar 2) — kontras 10.6:1 */
+  --w-brand-dark:   #5f0910;   /* hover / header gelap */
+  --w-brand-deep:   #3e0509;   /* header paling gelap */
+  --w-sand:         #e5d3af;   /* warm sand aksen (palette gambar 2) */
+  --w-sand-hover:   #d8c39b;
+  --w-cream:        #f5efe1;   /* soft linen cream canvas (palette gambar 2) */
+
+  /* ---------------------------------------------------------------
+     2. PERMUKAAN & GARIS
+     Krem kanvas (#f5efe1) + kartu putih murni (#ffffff) memberi kontras
+     tajam dan bersih khas flat visual (gambar 1).
+     --------------------------------------------------------------- */
+  --w-bg:           #f5efe1;
+  --w-surface:      #ffffff;
+  --w-surface-2:    #fdfaf3;   /* header tabel, baris selang-seling */
+  --w-surface-3:    #ede3cf;   /* blok netral di dalam kartu */
+  --w-border:       #e2d7c5;
+  --w-border-strong:#c5b79f;   /* garis input, pemisah tegas */
+
+  /* ---------------------------------------------------------------
+     3. TEKS
+     Semua di atas latar krem/putih. Angka kontras diukur pada
+     latar paling terang (putih), jadi aman di semua permukaan.
+     --------------------------------------------------------------- */
+  --w-text:         #231916;   /* teks utama — kontras 14.8:1 (AAA) */
+  --w-text-2:       #5f534e;   /* teks sekunder — kontras 6.4:1 (AA) */
+  --w-text-3:       #72645d;   /* caption / placeholder / meta — kontras 5.7:1 putih / 5.0:1 krem (AA) */
+  --w-text-inv:     #ffffff;   /* teks putih di atas maroon */
+
+  /* ---------------------------------------------------------------
+     4. WARNA MAKNA (SEMANTIK)
+     Satu warna = satu arti. Jangan dipakai bergantian.
+     --------------------------------------------------------------- */
+  /* Hijau = uang masuk / tuntas / WhatsApp */
+  --w-green:        #1b6b3e;
+  --w-green-dark:   #12492a;
+  --w-green-soft:   #ecf6f0;
+  --w-green-text:   #12492a;
+  --w-green-border: #a3d9b7;   /* garis blok hijau (status bayar/lunas) */
+
+  /* Kuning = butuh dilihat (perlu konfirmasi, catatan penting) */
+  --w-amber:        #965906;
+  --w-amber-bright: #c27803;
+  --w-amber-soft:   #fef6eb;
+  --w-amber-text:   #6b3f04;
+
+  /* Merah = merusak / error / batal */
+  --w-red:          #a71d2a;
+  --w-red-dark:     #78141d;
+  --w-red-soft:     #faebec;
+  --w-red-text:     #78141d;
+  --w-red-border:   #eeb5bb;   /* garis blok merah (batal/destruktif) */
+
+  /* Biru = aksi netral non-destruktif yang perlu dibedakan dari maroon */
+  --w-blue:         #1c5d99;
+  --w-blue-soft:    #edf5fb;
+  --w-blue-text:    #123f68;
+
+  /* Netral status */
+  --w-slate:        #6b635b;
+  --w-slate-soft:   #ede8dc;
+
+  /* ---------------------------------------------------------------
+     5. BADGE STATUS (§3.1, §17.5)
+     Warna + label teks. Warna saja tidak pernah cukup — pengguna dengan
+     buta warna tetap harus bisa membedakan, jadi labelnya selalu ditulis.
+     --------------------------------------------------------------- */
+  --s1-bg: var(--w-slate-soft);  --s1-fg: #4a453f;
+  --s2-bg: var(--w-amber-soft);  --s2-fg: var(--w-amber-text);
+  --s3-bg: var(--w-blue-soft);   --s3-fg: var(--w-blue-text);
+  --s4-bg: var(--w-green-soft);  --s4-fg: var(--w-green-text);
+  --s5-bg: #e8e2d8;              --s5-fg: #403a34;
+  --s6-bg: var(--w-red-soft);    --s6-fg: var(--w-red-text);
+
+  /* ---------------------------------------------------------------
+     6. TIPOGRAFI
+     Font sistem saja — TIDAK memuat dari Google Fonts. Alasannya (§17.6):
+     presentasi pakai satu laptop dengan internet yang belum tentu ada.
+     Kalau font diambil dari CDN, koneksi putus = tampilan jatuh ke teks
+     polos di depan dosen. Font sistem selalu ada, dan tetap rapi.
+     --------------------------------------------------------------- */
+  --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+          "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", "Roboto Mono", monospace;
+
+  /* Empat ukuran untuk antarmuka. Di jalur baca (isi, judul, judul layar),
+     tiap tingkat minimal 1,3 kali tingkat sebelumnya, jadi bedanya terbaca
+     tanpa menambah ukuran. Label berdiri di luar jalur itu: ukurannya kecil
+     tapi dibedakan lewat tebal dan warna, bukan lewat tingkat baru.
+     Nama lama di bawah menunjuk ke empat ukuran ini, supaya ratusan aturan
+     di app.css ikut berubah tanpa perlu disunting satu per satu. */
+  --fs-label: 14px;   /* label, keterangan, judul kolom */
+  --fs-body:  16px;   /* isi: paragraf, sel tabel, nilai isian */
+  --fs-card:  18px;   /* judul kartu, sub-heading */
+  --fs-head:  20px;   /* judul bagian, modal, panel */
+  --fs-title: 28px;   /* judul layar, angka paling penting */
+  --fs-doc:   35px;   /* hanya dokumen kwitansi dan billing */
+
+  --fs-xs:   var(--fs-label);
+  --fs-sm:   var(--fs-label);
+  --fs-md:   var(--fs-body);
+  --fs-lg:   var(--fs-card);
+  --fs-xl:   var(--fs-head);
+  --fs-2xl:  var(--fs-title);
+  --fs-page: var(--fs-title);
+  --fs-3xl:  var(--fs-doc);
+
+  --lh-tight: 1.25;
+  --lh-body:  1.55;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* ---------------------------------------------------------------
+     7. JARAK — kelipatan 4px. Semua padding/margin pakai token ini.
+     --------------------------------------------------------------- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* ---------------------------------------------------------------
+     8. SUDUT & BAYANGAN
+     PRD §17.1: Maksimal 3 jenis sudut (kontrol 6px, kartu/panel 10px, bulat 999px).
+     --------------------------------------------------------------- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 10px;
+  --r-xl: 10px;
+  --r-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(35, 25, 22, .05);
+  --shadow-md: 0 4px 12px rgba(35, 25, 22, .07), 0 1px 3px rgba(35, 25, 22, .04);
+  --shadow-lg: 0 16px 36px rgba(35, 25, 22, .18);
+
+  /* ---------------------------------------------------------------
+     9. UKURAN KERANGKA
+     PRD §17.1: Tinggi bilah atas satu nilai untuk seluruh aplikasi (64px).
+     --------------------------------------------------------------- */
+  --header-h:   64px;
+  --shell-max:  1280px;
+  --content-max: 1160px;
+  --content-narrow: 860px;
+
+  /* ---------------------------------------------------------------
+     10. KETINGGI KONTROL
+     44px = standar target sentuh; teknisi kerja cepat, jangan minta
+     bidik presisi. Input 44px, tombol 42px, tombol kecil 32px.
+     --------------------------------------------------------------- */
+  --h-input: 44px;
+  --h-btn:   42px;
+  --h-btn-sm: 32px;
+
+  /* Garis fokus keyboard — wajib kelihatan (aksesibilitas WCAG AA). */
+  --focus-ring:     0 0 0 3px rgba(121, 13, 22, .25);
+  --focus-ring-inv: 0 0 0 3px rgba(229, 211, 175, .85); /* fokus jelas di atas maroon */
+}
+
+
