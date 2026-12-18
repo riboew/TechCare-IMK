@@ -484,6 +484,7 @@ function aksiLogin(ev) {
       state.lupaSandi = buatLupaSandiAwal_();
       state.masuk = true;
       state.pengguna = u;
+      mulaiSisaWaktuSesi_(true);
       go('F2');
       toast(`Selamat datang, ${u}.`);
     } catch (err) {

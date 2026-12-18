@@ -4,12 +4,13 @@
    modal-aksi.js - Menjalankan aksi dari tombol di dalam modal
    ===================================================================== */
 
-function jalankanModal(aksi) {
-  if (state.sedangMemproses) return;
+async function jalankanModal(aksi) {
+  const aksiSesi = aksi === 'tetap-masuk' || aksi === 'keluar-sekarang';
+  if (state.sedangMemproses && !aksiSesi) return;
 
   if (aksi === 'keluar') {
     tutupModal();
-    keluar();
+    await keluar();
     return;
   }
 
@@ -42,6 +43,20 @@ function jalankanModal(aksi) {
         tutupModal();
       }
     }, 350);
+    return;
+  }
+
+  if (aksi === 'tetap-masuk') {
+    catatAktivitasSesi_();
+    if (state.modalSesi && state.modalSesi.jenis === 'SESI_HABIS') {
+      tutupModalSesi_();
+      toast('Sesi diperpanjang.', 'ok');
+    }
+    return;
+  }
+
+  if (aksi === 'keluar-sekarang') {
+    keluarSekarangSesi_();
     return;
   }
 

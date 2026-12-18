@@ -233,6 +233,10 @@ function ikatEventLain() {
   }, true);
 
   document.addEventListener('keydown', (ev) => {
+    if (sesiSedangPeringatan_() && ev.key === 'Escape') {
+      ev.preventDefault();
+      return;
+    }
     if (ev.key === 'Escape' && state.modal) {
       ev.preventDefault();
       tutupModal();
