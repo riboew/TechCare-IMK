@@ -4,11 +4,13 @@
    sesi.js - Batas waktu tidak aktif
    =====================================================================
 
-   Timer diperbarui oleh gerakan mouse, scroll, dan sentuhan layar.
-   Mengetik, mengklik, pindah jendela, atau sekadar melihat layar tidak
-   memperpanjang waktu. Kalau waktu acuan sudah lewat lebih dari
-   BATAS.Waktu, sesi ditutup. Waktu disimpan di localStorage, jadi
-   menutup tab atau menidurkan laptop tidak menghentikan hitungannya.
+   Timer diperbarui oleh gerakan mouse, scroll, dan sentuhan layar selama
+   peringatan belum tampil. Setelah peringatan tampil, hanya tombol Tetap
+   Masuk yang memperpanjang sesi. Mengetik, mengklik, pindah jendela,
+   atau sekadar melihat layar tidak memperpanjang waktu. Kalau waktu acuan
+   sudah lewat lebih dari BATAS.Waktu, sesi ditutup. Waktu disimpan di
+   localStorage, jadi menutup tab atau menidurkan laptop tidak
+   menghentikan hitungannya.
 
    Timer browser bisa tertunda saat tab tidak terlihat. Karena itu waktu
    selalu dibandingkan dengan Date.now(), bukan hanya mengandalkan timer.
@@ -50,15 +52,12 @@ function tulisWaktuSesi_(waktu) {
 
 function catatAktivitasSesi_() {
   if (!_sesiWaktu.aktif) return;
+  if (_sesiWaktu.menunggu || state.modalSesi) return;
   const sekarang = Date.now();
   _sesiWaktu.terakhir = sekarang;
   if (sekarang - _sesiWaktu.simpanTerakhir >= 1000) {
     tulisWaktuSesi_(sekarang);
     _sesiWaktu.simpanTerakhir = sekarang;
-  }
-  if (_sesiWaktu.menunggu) {
-    _sesiWaktu.menunggu = false;
-    if (state.modalSesi) tutupModalSesi_();
   }
   aturTimerSesi_();
 }
@@ -143,11 +142,6 @@ function mulaiPantauSesi_() {
     if (!Number.isFinite(tersimpan) || tersimpan <= _sesiWaktu.terakhir) return;
     _sesiWaktu.terakhir = tersimpan;
     _sesiWaktu.simpanTerakhir = Math.max(_sesiWaktu.simpanTerakhir, tersimpan);
-    if (_sesiWaktu.menunggu) {
-      _sesiWaktu.menunggu = false;
-      hentikanHitungMundurSesi_();
-      tutupModalSesi_();
-    }
     aturTimerSesi_();
   });
 }
@@ -207,6 +201,17 @@ function hentikanHitungMundurSesi_() {
 
 function sesiSedangPeringatan_() {
   return Boolean(_sesiWaktu.aktif && _sesiWaktu.menunggu && state.modalSesi);
+}
+
+function perpanjangSesiManual_() {
+  if (!_sesiWaktu.aktif) return;
+  const sekarang = Date.now();
+  _sesiWaktu.menunggu = false;
+  _sesiWaktu.terakhir = sekarang;
+  _sesiWaktu.simpanTerakhir = sekarang;
+  tulisWaktuSesi_(sekarang);
+  tutupModalSesi_();
+  aturTimerSesi_();
 }
 
 function gambarModalSesiHabis_(box, layer) {

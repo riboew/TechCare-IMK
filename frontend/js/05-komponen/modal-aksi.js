@@ -47,9 +47,8 @@ async function jalankanModal(aksi) {
   }
 
   if (aksi === 'tetap-masuk') {
-    catatAktivitasSesi_();
     if (state.modalSesi && state.modalSesi.jenis === 'SESI_HABIS') {
-      tutupModalSesi_();
+      perpanjangSesiManual_();
       toast('Sesi diperpanjang.', 'ok');
     }
     return;
