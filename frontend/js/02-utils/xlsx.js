@@ -160,10 +160,10 @@ function xmlStylesXlsx() {
     <numFmt numFmtId="164" formatCode="&quot;Rp &quot;#,##0"/>
   </numFmts>
   <fonts count="4">
-    <font><sz val="10"/><color rgb="FF231916"/><name val="Calibri"/></font>
-    <font><b/><sz val="13"/><color rgb="FF790D16"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF231916"/><name val="Calibri"/></font>
+    <font><sz val="12"/><color rgb="FF231916"/><name val="Calibri"/></font>
+    <font><b/><sz val="18"/><color rgb="FF790D16"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="13"/><color rgb="FF231916"/><name val="Calibri"/></font>
   </fonts>
   <fills count="5">
     <fill><patternFill patternType="none"/></fill>
@@ -225,7 +225,7 @@ function xmlSatuSheetXlsx(s, sheetIdx) {
 
   const tabSelAttr = sheetIdx === 0 ? ' tabSelected="1"' : '';
   const freezeXml = freezeBaris
-    ? `<sheetViews><sheetView${tabSelAttr} workbookViewId="0"><pane ySplit="${freezeBaris}" topLeftCell="A${freezeBaris + 1}" activePane="bottomLeft" state="frozen"/><selection activePane="bottomLeft" activeCell="A${freezeBaris + 1}" sqref="A${freezeBaris + 1}"/></sheetView></sheetViews>`
+    ? `<sheetViews><sheetView${tabSelAttr} workbookViewId="0"><pane ySplit="${freezeBaris}" topLeftCell="A${freezeBaris + 1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${freezeBaris + 1}" sqref="A${freezeBaris + 1}"/></sheetView></sheetViews>`
     : `<sheetViews><sheetView${tabSelAttr} workbookViewId="0"/></sheetViews>`;
 
   const mergeXml = Array.isArray(merges) && merges.length
@@ -240,7 +240,7 @@ function xmlSatuSheetXlsx(s, sheetIdx) {
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <dimension ref="${dimRef}"/>
   ${freezeXml}
-  <sheetFormatPr defaultRowHeight="18"/>
+  <sheetFormatPr defaultRowHeight="24"/>
   <cols>${colsXml}</cols>
   <sheetData>${rowsXml}</sheetData>
   ${autoFilterXml}

@@ -44,7 +44,7 @@ function cekAksi(aksi, tiket) {
   const status = Number(tiket && tiket.status);
   if (!aturan.dari.includes(status)) {
     if (status === 4 && aksi === AKSI.BATALKAN) {
-      return { boleh: false, alasan: 'Kwitansi sudah terbit. Servis tidak bisa dibatalkan lagi.', kode: 'TERBIT' };
+      return { boleh: false, alasan: 'Kuitansi sudah terbit. Servis tidak bisa dibatalkan lagi.', kode: 'TERBIT' };
     }
     if (status === 4 && aksi === AKSI.TERBITKAN) {
       return { boleh: false, alasan: 'Tagihan sudah terbit. Rincian terkunci.', kode: 'TERBIT' };

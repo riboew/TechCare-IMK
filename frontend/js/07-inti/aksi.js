@@ -78,7 +78,7 @@ function kirimWA(jenis) {
     return;
   }
   if (jenis === 'kwitansi' && t.status !== 5) {
-    toast('Kwitansi bisa dikirim setelah unit diambil.', 'warn');
+    toast('Kuitansi bisa dikirim setelah unit diambil.', 'warn');
     return;
   }
   const isi = templateWA(jenis, t);

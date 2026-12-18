@@ -60,7 +60,7 @@ function renderF4() {
             <p class="hint">Berikan tanda terima ke pelanggan, lalu periksa unit untuk mencatat estimasi biaya perbaikan.</p>
             <div class="btn-stack">
               <button class="btn btn--wa btn--block" data-wa="tanda-terima" data-testid="btn-wa-tanda-terima">${ikonWA()} <span>Kirim Tanda Terima</span></button>
-              <button class="btn btn--block" data-modal="TANDA_TERIMA" data-testid="btn-cetak-tanda-terima">${ikonCetak()} <span>Cetak Tanda Terima</span></button>
+              <button class="btn btn--block" type="button" data-cetak-dokumen="TANDA_TERIMA" data-tiket-id="${esc(t.id)}" data-testid="btn-cetak-tanda-terima">${ikonCetak()} <span>Cetak Tanda Terima</span></button>
               <button class="btn btn--primary btn--block" data-aksi="diagnosa" data-testid="btn-mulai-diagnosa-side"><span>Mulai Diagnosa</span> ${ikonPanah()}</button>
             </div>
           </div>
@@ -109,7 +109,7 @@ function identitasGrid(t) {
   return `
     <div class="identitas-grid">
       <div class="id-item"><span class="id-k">Nama Pelanggan</span><span class="id-v">${esc(t.pelanggan)}</span></div>
-      <div class="id-item"><span class="id-k">No. WhatsApp</span><span class="id-v id-v--mono">${esc(t.wa)}</span></div>
+      <div class="id-item"><span class="id-k">Nomor WhatsApp</span><span class="id-v id-v--mono">${esc(t.wa)}</span></div>
       <div class="id-item"><span class="id-k">Kategori Perangkat</span><span class="id-v">${esc(t.kategori)}</span></div>
       <div class="id-item"><span class="id-k">Merk &amp; Model</span><span class="id-v id-v--brand">${esc(t.merk)} ${esc(t.model)}</span></div>
       <div class="id-item"><span class="id-k">Seri / S/N</span><span class="id-v id-v--mono">${t.seri ? esc(t.seri) : '-'}</span></div>

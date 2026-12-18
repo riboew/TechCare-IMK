@@ -74,7 +74,7 @@ function templateKwitansi(t) {
     .map(it => `- ${(it.nama || '(tanpa nama)').trim()}: ${formatRupiah(it.harga)}`)
     .join('\n');
   const pesan =
-`Halo Kak ${namaDepan(t.pelanggan)}, berikut kwitansi servis unit ${unitLengkap(t)}
+`Halo Kak ${namaDepan(t.pelanggan)}, berikut kuitansi servis unit ${unitLengkap(t)}
 dengan nomor tiket ${t.id}.
 
 Rincian perbaikan:

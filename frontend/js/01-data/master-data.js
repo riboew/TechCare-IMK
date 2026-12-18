@@ -16,7 +16,7 @@ const STORE = {
     'Garansi pengerjaan berlaku 14 hari sejak tanggal pengambilan dan hanya ' +
     'mencakup kerusakan yang tertulis pada keluhan di atas. Kerusakan lain ' +
     'atau sebab dari pengguna (jatuh, air, modifikasi) tidak termasuk garansi. ' +
-    'Simpan kwitansi ini sebagai bukti klaim.'
+    'Simpan kuitansi ini sebagai bukti klaim.'
 };
 
 /* ---------- Kategori perangkat (§4 F3 Kelompok 2) ---------- */
@@ -91,11 +91,11 @@ const TEKS = {
   f2Sub: 'Antrean diurutkan dari unit yang paling perlu ditangani lebih dulu.',
   f3Sub: 'Isi saat pelanggan masih di meja.',
   f5Hint: 'Total dihitung otomatis. Klik di luar kolom biaya untuk merapikan angkanya.',
-  f6Hint: 'Tunjukkan atau kirim kwitansi ini ke pelanggan.',
+  f6Hint: 'Tunjukkan atau kirim kuitansi ini ke pelanggan.',
   f6Arsip: 'Tiket ini sudah ditutup dan tersimpan di Riwayat Selesai.',
   f6Batal: 'Tiket ini dibatalkan. Unit dikembalikan tanpa pengerjaan.',
   f7Sub: 'Arsip tiket yang sudah diambil atau dibatalkan.',
   catatanKosong: 'Belum ada catatan untuk unit ini.',
   terkunci: 'Data terkunci sejak pengerjaan dimulai.',
-  terkunciBiaya: 'Rincian biaya terkunci sejak tagihan atau kwitansi terbit.'
+  terkunciBiaya: 'Rincian biaya terkunci sejak tagihan atau kuitansi terbit.'
 };
