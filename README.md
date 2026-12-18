@@ -66,7 +66,7 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 | Tampilan tombol, input, tabel, badge | `css/03-komponen.css` |
 | Tampilan sidebar dan menu atas | `css/02-tata-letak.css` |
 | Tampilan satu layar tertentu | `css/04-...` sampai `css/09-...` |
-| Tampilan kwitansi dan tanda terima | `css/08-dokumen.css` |
+| Tampilan kuitansi dan tanda terima | `css/08-dokumen.css` |
 | Tampilan di layar HP | `css/12-responsif.css` |
 | Tampilan saat dicetak | `css/13-cetak.css` |
 | **Semua animasi, transisi, dan setelan kurangi gerakan** | **`css/14-animasi.css`** |
@@ -76,7 +76,7 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 | Isi teks form Catat Pesanan | `js/06-layar/f3-form.js` |
 | Isi teks layar Pemeriksaan | `js/06-layar/f4-detail.js` |
 | Isi teks layar Rincian Biaya | `js/06-layar/f5-biaya.js` |
-| Isi teks kwitansi | `js/06-layar/f6-kwitansi.js` |
+| Isi teks kuitansi | `js/06-layar/f6-kwitansi.js` |
 | Isi teks layar Riwayat | `js/06-layar/f7-riwayat.js` |
 | Isi salah satu modal | `js/05-komponen/modal-*.js` |
 | Nama status dan urutan kartu antrean | `js/01-data/status.js` |

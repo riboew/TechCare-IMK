@@ -104,7 +104,7 @@ function jalankanModal(aksi) {
         state.filter = null;
         state.cari = '';
         go('F6', { tiketId: t.id, asal: 'F7' });
-        toast(`${t.id} diserahkan & lunas. Kwitansi resmi terbit.`, 'ok');
+        toast(`${t.id} diserahkan & lunas. Kuitansi resmi terbit.`, 'ok');
       } catch (err) {
         state.sedangMemproses = false;
         toast(err.message || 'Gagal menyerahkan unit', 'err');

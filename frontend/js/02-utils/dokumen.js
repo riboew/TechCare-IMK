@@ -22,7 +22,7 @@ function namaFileDokumen(jenis, t) {
   const prefixPeta = {
     TANDA_TERIMA: 'Tanda-Terima',
     TAGIHAN: 'Tagihan',
-    KWITANSI: 'Kwitansi',
+    KWITANSI: 'Kuitansi',
     SURAT_PENGEMBALIAN: 'Surat-Pengembalian'
   };
   const prefix = prefixPeta[jenis] || 'Dokumen';
@@ -63,12 +63,37 @@ function pulihkanJudulCetak() {
 }
 
 function cetakDokumen(jenis, t) {
+  let modalCetak = false;
+
+  if (jenis === 'TANDA_TERIMA' && !(state.modal && state.modal.jenis === 'TANDA_TERIMA')) {
+    if (!t) return;
+    state.modalFokusAsal = document.activeElement;
+    state.modal = { jenis: 'TANDA_TERIMA', tiketId: t.id };
+    state.modalDraft = null;
+    gambarModal();
+    modalCetak = true;
+  }
+
+  let modalSudahDitutup = false;
+  const selesai = () => {
+    if (!modalCetak || modalSudahDitutup) return;
+    modalSudahDitutup = true;
+    state.modal = null;
+    state.modalDraft = null;
+    gambarModal();
+    const asal = state.modalFokusAsal;
+    state.modalFokusAsal = null;
+    if (asal && document.contains(asal) && typeof asal.focus === 'function') {
+      asal.focus({ preventScroll: true });
+    }
+  };
+
   pasangJudulCetak(jenis, t);
-  window.addEventListener('afterprint', pulihkanJudulCetak, { once: true });
+  window.addEventListener('afterprint', () => { selesai(); pulihkanJudulCetak(); }, { once: true });
   try {
     window.print();
   } finally {
-    _timerPulihJudul = setTimeout(pulihkanJudulCetak, 1500);
+    _timerPulihJudul = setTimeout(() => { selesai(); pulihkanJudulCetak(); }, 1500);
   }
 }
 
@@ -151,14 +176,14 @@ function unduhBlobFile(namaFile, bytes, mimeType) {
 }
 
 function kepalaSheetExcel(judul, subjudul, header, lebarMin) {
-  // Tambah ruang +4 karakter pada setiap kolom agar panah AutoFilter tidak menutupi teks judul kolom.
-  const lebarKolom = header.map((h, i) => Math.max(lebarMin[i] || 14, h.length + 5));
+  // Tambah ruang untuk font 12pt dan panah AutoFilter agar judul kolom tidak terpotong.
+  const lebarKolom = header.map((h, i) => Math.max(lebarMin[i] || 18, h.length + 6));
   const kolAkhir = hurufKolomXlsx(header.length - 1);
   const baris = [
-    { tinggi: 24, sel: [{ v: judul, s: 1 }] },
-    { tinggi: 18, sel: [{ v: subjudul, s: 2 }] },
+    { tinggi: 34, sel: [{ v: judul, s: 1 }] },
+    { tinggi: 22, sel: [{ v: subjudul, s: 2 }] },
     { tinggi: 8, sel: [{ v: '', s: 0 }] },
-    { tinggi: 24, sel: header.map(h => ({ v: h, s: 3 })) }
+    { tinggi: 30, sel: header.map(h => ({ v: h, s: 3 })) }
   ];
   return {
     lebarKolom,
@@ -181,7 +206,7 @@ function bangunSheetRekapTransaksi(daftar, judulToko, infoFilter) {
     `${judulToko}: Rekap Transaksi`,
     infoFilter,
     header,
-    [19, 18, 18, 16, 15, 22, 18, 15, 16]
+    [21, 21, 21, 18, 18, 24, 24, 20, 20]
   );
 
   let sumSp = 0;
@@ -206,7 +231,7 @@ function bangunSheetRekapTransaksi(daftar, judulToko, infoFilter) {
     const sTeks = idx % 2 === 1 ? 5 : 4;
     const sAngka = idx % 2 === 1 ? 7 : 6;
     sheet.baris.push({
-      tinggi: 20,
+      tinggi: 24,
       sel: [
         { v: t.id, s: sTeks },
         { v: formatTanggalIsoMenit(t.dibuatPada), s: sTeks },
@@ -224,7 +249,7 @@ function bangunSheetRekapTransaksi(daftar, judulToko, infoFilter) {
   const awal = 5;
   const akhir = awal + daftar.length - 1;
   sheet.baris.push({
-    tinggi: 24,
+    tinggi: 30,
     sel: [
       { v: 'TOTAL', s: 8 },
       { v: '', s: 8 },
@@ -250,14 +275,14 @@ function bangunSheetRekapTransaksi(daftar, judulToko, infoFilter) {
 
 function bangunSheetDetailTiket(daftar, judulToko, infoFilter) {
   const header = [
-    'No. Tiket', 'Pelanggan', 'No. WhatsApp', 'Kategori',
+    'No. Tiket', 'Pelanggan', 'Nomor WhatsApp', 'Kategori',
     'Unit', 'No. Seri', 'Keperluan', 'Estimasi Batal', 'Alasan Batal'
   ];
   const sheet = kepalaSheetExcel(
     `${judulToko}: Detail Tiket & Unit`,
     infoFilter,
     header,
-    [19, 22, 17, 14, 24, 14, 24, 17, 36]
+    [21, 24, 19, 16, 28, 16, 26, 20, 40]
   );
 
   let sumBatal = 0;
@@ -271,7 +296,7 @@ function bangunSheetDetailTiket(daftar, judulToko, infoFilter) {
     const barisAlasan = isBatal && t.alasanBatal ? Math.ceil(t.alasanBatal.length / 32) : 1;
 
     sheet.baris.push({
-      tinggi: Math.max(20, barisAlasan * 15 + 6),
+      tinggi: Math.max(24, barisAlasan * 18 + 6),
       sel: [
         { v: t.id, s: sTeks },
         { v: t.pelanggan || '', s: sTeks },
@@ -289,7 +314,7 @@ function bangunSheetDetailTiket(daftar, judulToko, infoFilter) {
   const awal = 5;
   const akhir = awal + daftar.length - 1;
   sheet.baris.push({
-    tinggi: 24,
+    tinggi: 30,
     sel: [
       { v: 'TOTAL', s: 8 },
       { v: `${daftar.length} tiket`, s: 8 },
@@ -319,7 +344,7 @@ function bangunSheetRincianItem(daftar, judulToko, infoFilter) {
     `${judulToko}: Rincian Item Biaya`,
     infoFilter,
     header,
-    [19, 22, 16, 13, 36, 17]
+    [21, 24, 19, 16, 40, 20]
   );
 
   let barisItem = 0;
@@ -336,7 +361,7 @@ function bangunSheetRincianItem(daftar, judulToko, infoFilter) {
       barisItem++;
 
       sheet.baris.push({
-        tinggi: 20,
+        tinggi: 24,
         sel: [
           { v: t.id, s: sTeks },
           { v: t.pelanggan || '', s: sTeks },
@@ -351,7 +376,7 @@ function bangunSheetRincianItem(daftar, judulToko, infoFilter) {
 
   if (barisItem === 0) {
     sheet.baris.push({
-      tinggi: 20,
+      tinggi: 24,
       sel: [
         { v: '-', s: 4 },
         { v: '', s: 4 },
@@ -367,7 +392,7 @@ function bangunSheetRincianItem(daftar, judulToko, infoFilter) {
   const awal = 5;
   const akhir = awal + barisItem - 1;
   sheet.baris.push({
-    tinggi: 24,
+    tinggi: 30,
     sel: [
       { v: 'TOTAL', s: 8 },
       { v: `${barisItem} item`, s: 8 },

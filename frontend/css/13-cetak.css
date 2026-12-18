@@ -114,9 +114,10 @@
   }
 
   /* ---- Tanda Terima, Surat Pengembalian & Billing ---- */
+  /* Dokumen memenuhi lebar kertas; spasi tetap ada di dalam bagian dokumen. */
   .doc-sheet,
   .billing-doc {
-    padding: 3mm 3mm !important;
+    padding: 0 !important;
     gap: 7px !important;
     font-size: 10.5px !important;
   }
@@ -355,7 +356,7 @@
 
   /* ---- Kwitansi ---- */
   .receipt {
-    padding: 3mm 3mm !important;
+    padding: 0 !important;
   }
 
   .receipt-head {

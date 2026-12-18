@@ -147,7 +147,7 @@ function renderF6() {
             <div class="billing-foot-card">
               <span class="billing-foot-title">Petunjuk Pengambilan &amp; Pembayaran</span>
               <p class="billing-foot-text">Unit telah selesai diperbaiki dan siap diambil. Pembayaran dapat dilakukan via Tunai, Transfer Bank, atau QRIS saat serah terima di meja counter.</p>
-              <p class="billing-foot-text" style="margin-top:4px;color:var(--w-text-3);font-size:var(--fs-xs)">Kwitansi lunas resmi akan diterbitkan setelah pembayaran diselesaikan.</p>
+              <p class="billing-foot-text" style="margin-top:4px;color:var(--w-text-3);font-size:var(--fs-xs)">Kuitansi lunas resmi akan diterbitkan setelah pembayaran diselesaikan.</p>
             </div>
           </footer>
         </article>
@@ -174,7 +174,7 @@ function renderF6() {
             <div class="doc-sheet-subtitle">Identitas Pelanggan &amp; Perangkat</div>
             <div class="doc-grid">
               <div class="doc-field"><span class="doc-k">Nama Pelanggan</span><span class="doc-v">${esc(t.pelanggan)}</span></div>
-              <div class="doc-field"><span class="doc-k">No. WhatsApp</span><span class="doc-v doc-v--mono">${esc(t.wa)}</span></div>
+              <div class="doc-field"><span class="doc-k">Nomor WhatsApp</span><span class="doc-v doc-v--mono">${esc(t.wa)}</span></div>
               <div class="doc-field"><span class="doc-k">Perangkat</span><span class="doc-v doc-v--bold">${esc(t.merk)} ${esc(t.model)}</span></div>
               <div class="doc-field"><span class="doc-k">Nomor Seri (S/N)</span><span class="doc-v doc-v--mono">${esc(t.seri || '-')}</span></div>
               <div class="doc-field"><span class="doc-k">Tanggal Masuk</span><span class="doc-v">${esc(formatTanggal(t.dibuatPada))} · ${esc(formatJam(t.dibuatPada))}</span></div>
@@ -231,7 +231,7 @@ function renderF6() {
               <div class="store-addr">${esc(STORE.alamat)}<br>${esc(STORE.kontak)}</div>
             </div>
             <div class="doc-title">
-              <h2>KWITANSI</h2>
+              <h2>KUITANSI</h2>
               <div class="doc-no">${esc(t.id)}</div>
             </div>
           </header>
@@ -309,10 +309,10 @@ function renderF6() {
                    <button class="btn btn--primary btn--block" data-modal="B" data-testid="btn-serah-terima-side"><span>Serah Terima &amp; Bayar</span> ${ikonPanah()}</button>
                  </div>`
               : st === 5
-                ? `<p class="hint">Unit telah diserahkan dan pembayaran telah lunas. Kwitansi resmi tersimpan di Riwayat Selesai.</p>
+                ? `<p class="hint">Unit telah diserahkan dan pembayaran telah lunas. Kuitansi resmi tersimpan di Riwayat Selesai.</p>
                    <div class="btn-stack">
-                     <button class="btn btn--wa btn--block" data-wa="kwitansi" data-testid="btn-wa-kwitansi">${ikonWA()} <span>Kirim Kwitansi</span></button>
-                     <button class="btn btn--block" type="button" data-cetak-dokumen="KWITANSI" data-tiket-id="${esc(t.id)}" data-testid="btn-cetak-kwitansi">${ikonCetak()} <span>Cetak Kwitansi</span></button>
+                     <button class="btn btn--wa btn--block" data-wa="kwitansi" data-testid="btn-wa-kwitansi">${ikonWA()} <span>Kirim Kuitansi</span></button>
+                     <button class="btn btn--block" type="button" data-cetak-dokumen="KWITANSI" data-tiket-id="${esc(t.id)}" data-testid="btn-cetak-kwitansi">${ikonCetak()} <span>Cetak Kuitansi</span></button>
                    </div>`
                 : st === 6
                   ? `<p class="hint">Servis unit ini telah dibatalkan. Berikan lembar surat pengembalian saat unit diserahkan kembali ke pelanggan.</p>
@@ -330,6 +330,6 @@ function renderF6() {
       </div>
     </div>`;
 
-  const judulLayar = st === 4 ? 'Tagihan Servis' : st === 5 ? 'Kwitansi Pembayaran' : 'Surat Pengembalian Unit';
+  const judulLayar = st === 4 ? 'Tagihan Servis' : st === 5 ? 'Kuitansi Pembayaran' : 'Surat Pengembalian Unit';
   return kerangka('F6', judulLayar, '', isi, { tanpaKepala: true });
 }

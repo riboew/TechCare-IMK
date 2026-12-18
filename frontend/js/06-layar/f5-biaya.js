@@ -195,7 +195,7 @@ function aksiF5(t, total) {
   return {
     hint: 'Tiket ini sudah ditutup.',
     tombol: `<div class="btn-stack">
-               <button class="btn btn--block" data-go="F6" data-tiket="${esc(t.id)}"><span>Lihat Kwitansi (arsip)</span> ${ikonPanah()}</button>
+                <button class="btn btn--block" data-go="F6" data-tiket="${esc(t.id)}"><span>Lihat Kuitansi (arsip)</span> ${ikonPanah()}</button>
              </div>`
   };
 }

@@ -1,7 +1,7 @@
 'use strict';
 
 /* =====================================================================
-   modal-dokumen.js - Modal pratinjau dokumen cetak (tanda terima)
+   modal-dokumen.js - Lembar tanda terima untuk dialog cetak browser
    ===================================================================== */
 
 function gambarModalTandaTerima(box, layer, t) {
@@ -20,7 +20,7 @@ function docTandaTerimaModal(t) {
             <div class="store-contact">Kontak: ${esc(STORE.kontak)}</div>
           </div>
           <div class="doc-sheet-meta">
-            <h2 class="doc-sheet-title">TANDA TERIMA SERVIS</h2>
+            <h2 class="doc-sheet-title" id="modal-title">TANDA TERIMA SERVIS</h2>
             <div class="doc-sheet-no">${esc(t.id)}</div>
             <div class="doc-sheet-date">${esc(formatTanggal(t.dibuatPada))} · ${esc(formatJam(t.dibuatPada))}</div>
           </div>
@@ -30,7 +30,7 @@ function docTandaTerimaModal(t) {
           <div class="doc-sheet-subtitle">Identitas Pelanggan &amp; Perangkat</div>
           <div class="doc-grid">
             <div class="doc-field"><span class="doc-k">Nama Pelanggan</span><span class="doc-v">${esc(t.pelanggan)}</span></div>
-            <div class="doc-field"><span class="doc-k">No. WhatsApp</span><span class="doc-v doc-v--mono">${esc(t.wa)}</span></div>
+            <div class="doc-field"><span class="doc-k">Nomor WhatsApp</span><span class="doc-v doc-v--mono">${esc(t.wa)}</span></div>
             <div class="doc-field"><span class="doc-k">Kategori</span><span class="doc-v">${esc(t.kategori)}</span></div>
             <div class="doc-field"><span class="doc-k">Merk &amp; Model</span><span class="doc-v doc-v--bold">${esc(t.merk)} ${esc(t.model)}</span></div>
             <div class="doc-field"><span class="doc-k">Nomor Seri (S/N)</span><span class="doc-v doc-v--mono">${esc(t.seri || '-')}</span></div>
@@ -71,10 +71,6 @@ function docTandaTerimaModal(t) {
           </div>
         </footer>
       </article>
-    </div>
-    <div class="modal-foot">
-      <button class="btn" data-modal-tutup type="button" data-testid="btn-tutup-doc" data-modal-fokus>Tutup</button>
-      <button class="btn btn--primary" type="button" data-cetak-dokumen="TANDA_TERIMA" data-tiket-id="${esc(t.id)}" data-testid="btn-cetak-doc">${ikonCetak()} <span>Cetak Tanda Terima</span></button>
     </div>
   `;
 }
