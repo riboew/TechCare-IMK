@@ -1,38 +1,23 @@
-# TechCare Electronics: prototipe aplikasi counter servis
+# TechCare Electronics
 
-Aplikasi pencatatan servis gadget untuk counter UMKM. Tujuh layar dan dialog interaktif. Jalan tanpa instalasi dan tanpa build tools.
+TechCare Electronics adalah aplikasi kasir untuk counter servis gadget. Satu tiket berjalan dari unit masuk, pemeriksaan, rincian biaya, sampai unit diserahkan dan kuitansinya terbit. Riwayatnya tetap tersimpan setelah layar ditutup.
 
-Seluruh data disimpan di **Supabase**. Aplikasi butuh internet dan butuh `frontend/js/00-config.js` berisi alamat project + kunci publik. **Tidak ada data contoh di aplikasi, tidak ada mode offline, tidak ada pendaftaran akun** — akun login dibuat lewat Supabase Auth.
+Aplikasi ini bisa dicoba di [techcareimk.netlify.app](https://techcareimk.netlify.app). Ada tujuh layar dan dialog interaktif, ditulis dengan HTML, CSS, dan JavaScript tanpa build tools.
 
----
+## Yang ada di dalamnya
 
-## 1. Cara membuka
+- Antrean servis dengan enam status: Pemeriksaan, Menunggu Konfirmasi, Sedang Dikerjakan, Siap Diambil, Sudah Diambil, dan Dibatalkan.
+- Data pelanggan, unit, keluhan, kelengkapan, dan nomor WhatsApp.
+- Rincian biaya dan lembar tagihan servis, ditambah dokumen cetak untuk tanda terima, kuitansi, dan surat pengembalian unit.
+- Pesan WhatsApp untuk estimasi, kabar unit siap diambil, dan kuitansi. Pesannya berupa teks, belum dilampiri berkas.
+- Riwayat tiket selesai dan dibatalkan, dengan pencarian, filter, dan ekspor rekap ke Excel.
+- Login memakai nama pengguna, termasuk alur lupa kata sandi lewat email.
 
-Double-click `frontend/index.html`.
-
-Tidak perlu install apa pun dan tidak perlu terminal, tapi **butuh internet** — data diambil dari Supabase. Kalau koneksi putus, aplikasi menampilkan pesan gagal memuat, bukan data palsu.
-
-Login memakai akun yang dibuat lewat Supabase Dashboard (lihat `database/README.md`). Aplikasi tidak punya halaman pendaftaran.
-
----
-
-## 2. Cara membuat file demo untuk dibagikan
-
-Double-click `BUAT-DEMO.bat` di folder ini.
-
-Tunggu sampai muncul tulisan `Berhasil`. Hasilnya ada di:
-
-```
-dist/TechCare-Demo.html
-```
-
-File itu berisi seluruh CSS dan JavaScript di dalam dirinya sendiri. Kirim file itu sendirian lewat WhatsApp atau Google Drive. Orang yang menerimanya tinggal double-click, langsung jalan.
-
-Jangan edit file di dalam `dist/`. Setiap kali `BUAT-DEMO.bat` dijalankan, isinya ditimpa.
+Semua data disimpan di Supabase, termasuk akun login. Aplikasi butuh internet dan tidak punya data contoh, mode offline, atau halaman pendaftaran akun.
 
 ---
 
-## 3. Peta folder
+## 1. Peta folder
 
 | Folder | Isinya | Kapan dibuka |
 |---|---|---|
@@ -58,7 +43,7 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 
 ---
 
-## 4. Mau mengubah sesuatu, buka file mana
+## 2. Mau mengubah sesuatu, buka file mana
 
 | Yang mau diubah | File |
 |---|---|
@@ -95,7 +80,7 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 
 ---
 
-## 5. Sebaran tipe revisi
+## 3. Sebaran tipe revisi
 
 Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan besar. Gunanya untuk tahu luas dampaknya sebelum mulai, bukan untuk diikuti sebagai langkah.
 
@@ -113,7 +98,7 @@ Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan be
 
 ---
 
-## 6. Aturan yang tidak boleh dilanggar
+## 4. Aturan yang tidak boleh dilanggar
 
 1. **Jangan pakai `import` atau `export`.** Browser memblokirnya saat file dibuka langsung dari hard disk. Aplikasi akan blank.
 2. **Aplikasi butuh internet.** Pustaka Supabase dan seluruh data datang dari jaringan. Tidak ada data cadangan di browser. Kalau gagal memuat, tampilkan pesan galat — jangan pernah menampilkan data karangan.
@@ -130,7 +115,7 @@ Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan be
 
 ---
 
-## 7. Kalau ada yang rusak
+## 5. Kalau ada yang rusak
 
 1. Buka `frontend/index.html` di browser.
 2. Tekan `F12`, pilih tab **Console**.
@@ -139,6 +124,28 @@ Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan be
 5. Jalankan `BUAT-DEMO.bat` lagi.
 
 Kalau layar kosong total dan Console tidak menyebut apa pun, kemungkinan besar ada file yang lupa didaftarkan di `index.html`.
+
+---
+
+## 6. Menjalankan aplikasi
+
+Buka `frontend/index.html` di browser. Tidak perlu instalasi atau terminal, tapi aplikasi tetap butuh internet karena data diambil dari Supabase. Kalau koneksi putus, aplikasi menampilkan pesan gagal memuat, bukan data palsu.
+
+Login memakai akun yang dibuat lewat Supabase Dashboard (lihat `database/README.md`). Aplikasi ini tidak punya halaman pendaftaran.
+
+---
+
+## 7. Membuat file demo untuk dibagikan
+
+Jalankan `BUAT-DEMO.bat` di folder ini, lalu tunggu sampai muncul tulisan `Berhasil`. Hasilnya ada di:
+
+```
+dist/TechCare-Demo.html
+```
+
+File itu berisi seluruh CSS dan JavaScript di dalam dirinya sendiri. Kirim file itu sendirian lewat WhatsApp atau Google Drive. Orang yang menerimanya tinggal membuka file itu dan aplikasinya langsung jalan.
+
+Jangan edit file di dalam `dist/`. Setiap kali `BUAT-DEMO.bat` dijalankan, isinya ditimpa.
 
 ---
 

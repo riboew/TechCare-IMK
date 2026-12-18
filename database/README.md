@@ -1,7 +1,8 @@
-# database/ — Migrasi & Catatan Database
+# Database TechCare
 
-Bukan kode aplikasi. Isinya file SQL yang dijalankan manual di **SQL Editor**
-Supabase. Tidak ada server di sini dan tidak ada data contoh yang disertakan.
+Folder ini berisi file SQL untuk menyiapkan database Supabase yang dipakai
+aplikasi. File-file ini dijalankan manual di **SQL Editor**, bukan oleh
+server aplikasi. Tidak ada data contoh yang disertakan.
 
 ---
 
@@ -13,11 +14,17 @@ Semua migrasi dijalankan di **SQL Editor → + New query → paste → Run**.
 |---|---|---|
 | 1 | `migrations/001_tabel.sql` | 5 tabel + indeks |
 | 2 | `migrations/002_fungsi.sql` | nomor tiket, ubah status, simpan item, profil, cari email |
-| 3 | `migrations/003_trigger.sql` | trigger otomatis + isi profil akun yang sudah ada |
+| 3 | `migrations/003_trigger.sql` | trigger otomatis, isi profil akun yang sudah ada, bersihkan trigger lain di auth.users |
 | 4 | `migrations/004_rls.sql` | RLS + policy + hak akses |
 
 Semua file migrasi **idempoten**: aman dijalankan berulang, tidak menghapus
 data yang sudah ada.
+
+**Perhatian:** `003_trigger.sql` menghapus semua trigger noninternal di
+`auth.users` selain `pengguna_baru_buat_profil` milik aplikasi ini. File itu
+dibuat untuk database TechCare sendiri. Jangan jalankan di project Supabase
+yang juga dipakai aplikasi lain dengan trigger pada `auth.users`, karena
+trigger aplikasi lain itu akan ikut terhapus.
 
 ## Membuat akun login
 
