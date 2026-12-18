@@ -42,7 +42,7 @@ function renderF5() {
           <section class="card" aria-labelledby="lbl-info-unit">
             <div class="card-head">
               <h2 id="lbl-info-unit">Informasi Unit &amp; Keluhan</h2>
-              ${!terkunci ? `<button class="btn btn--sm" data-edit-tiket data-testid="btn-edit-data-f5">Edit Data</button>` : ''}
+              ${!terkunci ? `<button class="btn btn--sm" data-edit-tiket data-testid="btn-edit-data-f5">Ubah Data</button>` : ''}
             </div>
             <div class="card-body">
               ${identitasGrid(t)}
@@ -178,17 +178,17 @@ function aksiF5(t, total) {
   }
   if (s === 3) {
     return {
-      hint: 'Setelah pekerjaan selesai dan unit lolos tes, terbitkan billing untuk pelanggan. Rincian akan terkunci.',
+      hint: 'Setelah pekerjaan selesai dan unit lolos tes, terbitkan tagihan untuk pelanggan. Rincian akan terkunci.',
       tombol: `<div class="btn-stack">
-                 <button class="btn btn--primary btn--block btn--lg" data-aksi="terbitkan" data-testid="btn-terbitkan"><span>Selesai &amp; Terbitkan Billing</span> ${ikonPanah()}</button>
+                 <button class="btn btn--primary btn--block btn--lg" data-aksi="terbitkan" data-testid="btn-terbitkan"><span>Selesai &amp; Terbitkan Tagihan</span> ${ikonPanah()}</button>
                </div>`
     };
   }
   if (s === 4) {
     return {
-      hint: 'Billing tagihan sudah terbit.',
+      hint: 'Tagihan sudah terbit.',
       tombol: `<div class="btn-stack">
-                 <button class="btn btn--primary btn--block" data-go="F6" data-tiket="${esc(t.id)}" data-testid="btn-lihat-kwitansi"><span>Lihat Billing</span> ${ikonPanah()}</button>
+                 <button class="btn btn--primary btn--block" data-go="F6" data-tiket="${esc(t.id)}" data-testid="btn-lihat-kwitansi"><span>Lihat Tagihan</span> ${ikonPanah()}</button>
                </div>`
     };
   }
@@ -211,4 +211,3 @@ function segarkanTotal() {
   if (b) b.textContent = formatRupiah(total.jasa);
   if (c) c.textContent = formatRupiah(total.total);
 }
-

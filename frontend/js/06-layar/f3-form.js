@@ -67,7 +67,7 @@ function renderF3() {
                        value="${esc(d.wa)}" placeholder="0812-3456-7890"
                        aria-required="true" ${e.wa ? 'aria-invalid="true"' : ''}>
                 ${e.wa ? `<div class="field-error" data-testid="err-wa">${esc(e.wa)}</div>`
-                       : `<div class="field-hint">Minimal 10 digit angka. Strip dan spasi boleh.</div>`}
+                       : `<div class="field-hint">Minimal 10 digit angka. Maksimal ${BATAS.wa} karakter, termasuk strip dan spasi.</div>`}
               </div>
             </div>
           </div>
@@ -288,4 +288,3 @@ function simpanPesanan() {
 
   return true;
 }
-

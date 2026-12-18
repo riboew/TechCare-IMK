@@ -112,8 +112,8 @@ function gambarModalC(box, layer, t, total) {
 function gambarModalE(box, layer, t, total) {
     box.innerHTML = `
       <div class="modal-body">
-        <h2 id="modal-title">Selesai Pengerjaan &amp; Terbitkan Billing?</h2>
-        <p>Setelah billing diterbitkan, unit siap diambil oleh pelanggan dan rincian biaya akan terkunci.</p>
+        <h2 id="modal-title">Selesai Pengerjaan &amp; Terbitkan Tagihan?</h2>
+        <p>Setelah tagihan diterbitkan, unit siap diambil oleh pelanggan dan rincian biaya akan terkunci.</p>
         <div class="modal-amount">
           <span class="k">Total Tagihan Akhir</span>
           <span class="v" data-testid="modal-total">${formatRupiah(total)}</span>
@@ -126,6 +126,6 @@ function gambarModalE(box, layer, t, total) {
       </div>
       <div class="modal-foot">
         <button class="btn" data-modal-tutup data-testid="btn-periksa-kembali-billing">Periksa Kembali</button>
-        <button class="btn btn--primary" data-modal-aksi="terbitkan" data-testid="btn-ya-terbitkan">Ya, Terbitkan Billing</button>
+        <button class="btn btn--primary" data-modal-aksi="terbitkan" data-testid="btn-ya-terbitkan">Ya, Terbitkan Tagihan</button>
       </div>`;
 }

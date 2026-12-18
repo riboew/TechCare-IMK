@@ -330,7 +330,6 @@ function renderF6() {
       </div>
     </div>`;
 
-  const judulLayar = st === 4 ? 'Billing Tagihan' : st === 5 ? 'Kwitansi Pembayaran' : 'Surat Pengembalian Unit';
+  const judulLayar = st === 4 ? 'Tagihan Servis' : st === 5 ? 'Kwitansi Pembayaran' : 'Surat Pengembalian Unit';
   return kerangka('F6', judulLayar, '', isi, { tanpaKepala: true });
 }
-

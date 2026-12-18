@@ -1,6 +1,6 @@
 # TechCare Electronics: prototipe aplikasi counter servis
 
-Aplikasi pencatatan servis gadget untuk counter UMKM. Tujuh layar, tujuh modal. Jalan tanpa instalasi dan tanpa build tools.
+Aplikasi pencatatan servis gadget untuk counter UMKM. Tujuh layar dan dialog interaktif. Jalan tanpa instalasi dan tanpa build tools.
 
 Seluruh data disimpan di **Supabase**. Aplikasi butuh internet dan butuh `frontend/js/00-config.js` berisi alamat project + kunci publik. **Tidak ada data contoh di aplikasi, tidak ada mode offline, tidak ada pendaftaran akun** — akun login dibuat lewat Supabase Auth.
 
@@ -126,7 +126,7 @@ Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan be
 9. **Jangan menulis warna atau ukuran langsung.** Ambil dari `css/00-tokens.css`.
 10. **`api.js` tidak boleh menyentuh `state`.** Lapisan layanan mengembalikan data; layar yang memasukkannya ke state lewat `gantiTiketLokal()`. Ini yang mencegah data di layar berbeda dengan data di database.
 11. **`00-config.js` ikut git, tapi isinya hanya kunci publik.** File ini wajib ada di repo karena halaman yang di-deploy perlu alamat project. Yang **haram** di dalamnya: `service_role` key — kunci itu melewati seluruh RLS.
-12. **Setiap kali mengubah isi file CSS atau JS, naikkan angka `?v=` di `index.html`.** Semua rujukan lokal di sana berakhiran `?v=3`. Ganti angka itu (jadi `?v=4`, dan seterusnya) lalu simpan. Gunanya: browser dan hosting tidak memakai salinan lama. Tanpa ini, perubahan kode bisa tidak terlihat dan orang mengira aplikasinya rusak.
+12. **Setiap kali mengubah isi file CSS atau JS, naikkan angka `?v=` di `index.html`.** Semua rujukan lokal di sana memakai angka versi yang sama. Naikkan satu angka dari versi yang sedang dipakai (misalnya dari `?v=4` menjadi `?v=5`) lalu simpan. Gunanya: browser dan hosting tidak memakai salinan lama. Tanpa ini, perubahan kode bisa tidak terlihat dan orang mengira aplikasinya rusak.
 
 ---
 
@@ -175,3 +175,31 @@ Aplikasi ini **selalu** memakai database. Tidak ada mode kedua.
   itu disengaja, supaya tidak ada data palsu yang dikira data asli.
 - File hasil `BUAT-DEMO.bat` menggabungkan semuanya jadi satu HTML, tapi
   **tetap butuh internet**, karena pustaka Supabase diambil dari CDN.
+
+## 9. Lupa kata sandi
+
+Fitur ini memakai Supabase Auth. Pengguna tidak perlu mengetik email.
+
+1. Di layar Login, pilih **Lupa kata sandi?**.
+2. Isi nama pengguna. Aplikasi memanggil `email_untuk_username`, lalu
+   meminta Supabase mengirim tautan reset ke email terdaftar. Pesan di layar
+   selalu generik agar tidak membuka info apakah nama pengguna ada.
+3. Tautan mengarah kembali ke situs Netlify. Aplikasi menampilkan isian
+   kata sandi baru dan konfirmasinya.
+4. Setelah kata sandi disimpan, sesi pemulihan ditutup dan pengguna kembali
+   ke Login.
+
+### Setelan Supabase yang wajib
+
+- Buka Supabase Dashboard, lalu Authentication > URL Configuration.
+- Isi **Site URL** dengan `https://techcareimk.netlify.app`.
+- Tambahkan `https://techcareimk.netlify.app/` ke **Redirect URLs**.
+- Kalau alamat Netlify berubah, perbarui keduanya.
+- Coba fitur ini dari situs Netlify, bukan dengan membuka `frontend/index.html`
+  langsung, karena tautan email harus kembali ke alamat HTTPS.
+- Pengiriman email dibatasi oleh Supabase. Kalau batas tercapai, aplikasi
+  menampilkan pesan untuk mencoba lagi nanti.
+
+Aplikasi tidak menyimpan email atau kata sandi di tabel `profiles`. Keduanya
+dikelola Supabase Auth. File SQL yang berisi akun admin dan data contoh tidak
+disimpan di repo ini.

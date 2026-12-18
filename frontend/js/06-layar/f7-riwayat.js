@@ -42,7 +42,7 @@ function keadaanKosongF7(adaArsip) {
       <strong>Tidak ada tiket yang cocok dengan filter atau pencarian.</strong>
       <p>Coba sesuaikan kata kunci pencarian, filter status, atau periode waktu.</p>
       <div style="display:flex;gap:var(--sp-2);justify-content:center;margin-top:var(--sp-2)">
-        ${adaFilterRiwayatAktif() ? '<button class="btn btn--secondary btn--sm" data-reset-filter-riwayat="1">Reset semua filter</button>' : ''}
+        ${adaFilterRiwayatAktif() ? '<button class="btn btn--secondary btn--sm" data-reset-filter-riwayat="1">Hapus Semua Filter</button>' : ''}
         ${state.cariRiwayat ? '<button class="btn btn--ghost btn--sm" data-hapus-cari="1">Hapus pencarian</button>' : ''}
       </div>
     </div>`;

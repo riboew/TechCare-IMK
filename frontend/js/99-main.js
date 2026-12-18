@@ -32,18 +32,59 @@ async function mulai() {
     }
   });
 
+  let dalamPemulihan = false;
   try {
-    const sesi = await api.auth.sesiAktif();
+    const tautan = bacaTautanAuth_();
 
-    if (sesi && sesi.username) {
-      state.masuk = true;
-      state.pengguna = sesi.username;
-      state.layar = 'F2';
+    if (tautan.jenis === 'galat') {
+      state.lupaSandi = {
+        ...buatLupaSandiAwal_(),
+        tahap: 'tautanKedaluwarsa',
+        galat: 'Tautan untuk mengatur ulang kata sandi sudah kedaluwarsa atau pernah dipakai. Minta tautan baru untuk melanjutkan.'
+      };
+      bersihkanAlamatAuth_();
+    } else if (tautan.jenis === 'pemulihan' || adaPenandaPemulihan_()) {
+      dalamPemulihan = true;
+      const sesi = await api.auth.sesiPemulihan();
+      if (sesi) {
+        simpanPenandaPemulihan_();
+        bersihkanAlamatAuth_();
+        state.lupaSandi = {
+          ...buatLupaSandiAwal_(),
+          tahap: 'ubah',
+          pengguna: sesi.username || ''
+        };
+      } else {
+        hapusPenandaPemulihan_();
+        bersihkanAlamatAuth_();
+        state.lupaSandi = {
+          ...buatLupaSandiAwal_(),
+          tahap: 'tautanKedaluwarsa',
+          galat: 'Tautan untuk mengatur ulang kata sandi sudah tidak berlaku. Minta tautan baru untuk melanjutkan.'
+        };
+      }
+    } else {
+      const sesi = await api.auth.sesiAktif();
 
-      await muatData();
+      if (sesi && sesi.username) {
+        state.masuk = true;
+        state.pengguna = sesi.username;
+        state.layar = 'F2';
+
+        await muatData();
+      }
     }
   } catch (err) {
-    state.galatData = err && err.message ? err.message : 'Gagal menyiapkan aplikasi.';
+    if (dalamPemulihan) {
+      hapusPenandaPemulihan_();
+      state.lupaSandi = {
+        ...buatLupaSandiAwal_(),
+        tahap: 'tautanKedaluwarsa',
+        galat: 'Tautan belum bisa diperiksa. Periksa koneksi internet, lalu minta tautan baru.'
+      };
+    } else {
+      state.galatData = err && err.message ? err.message : 'Gagal menyiapkan aplikasi.';
+    }
     console.error('[TechCare] mulai gagal:', err);
   } finally {
     state.memuat = false;

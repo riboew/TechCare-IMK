@@ -49,7 +49,7 @@ function formModalD(d, t) {
   
   return `
     <div class="modal-body">
-      <h2 id="modal-title">Edit Data Tiket</h2>
+      <h2 id="modal-title">Ubah Data Tiket</h2>
       <p>Perubahan masih bisa dilakukan sampai pengerjaan dimulai.</p>
 
       <div class="grid-2">

@@ -25,7 +25,7 @@ function klikRiwayat(target, ev) {
       state.cariRiwayat = '';
       state.pageF7 = 1;
       render();
-      toast('Semua filter riwayat disetel ulang.', 'info');
+      toast('Semua filter riwayat dihapus.', 'info');
       return true;
     }
 
@@ -36,7 +36,7 @@ function klikRiwayat(target, ev) {
       state.filterRiwayat.tanggal = '';
       state.pageF7 = 1;
       render();
-      toast('Filter periode disetel ulang.', 'info');
+      toast('Filter periode dihapus.', 'info');
       return true;
     }
 

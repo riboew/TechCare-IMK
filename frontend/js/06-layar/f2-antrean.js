@@ -205,9 +205,8 @@ function keadaanKosongF2(tidakAdaTiket) {
       <p>Coba kata kunci lain, misalnya nama pelanggan atau nomor tiket. Filter status atau kategori yang sedang aktif juga ikut menyaring.</p>
       ${(state.filter !== null || state.filterKategori !== null || state.cari) ? `
         <div style="display:flex;gap:var(--sp-2);justify-content:center;margin-top:var(--sp-2)">
-          <button class="btn btn--secondary btn--sm" data-reset-semua-filter-f2>Reset semua filter</button>
+          <button class="btn btn--secondary btn--sm" data-reset-semua-filter-f2>Hapus Semua Filter</button>
         </div>
       ` : ''}
     </div>`;
 }
-

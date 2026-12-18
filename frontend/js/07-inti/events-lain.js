@@ -8,6 +8,8 @@ function ikatEventLain() {
   document.addEventListener('submit', (ev) => {
     const form = ev.target;
     if (form.id === 'form-login') { aksiLogin(ev); return; }
+    if (form.id === 'form-lupa-sandi') { aksiMintaReset(ev); return; }
+    if (form.id === 'form-sandi-baru') { aksiSimpanSandiBaru(ev); return; }
     if (form.id === 'form-pesanan') {
       ev.preventDefault();
       const asal = ev.submitter && ev.submitter.getAttribute('data-simpan-f3');

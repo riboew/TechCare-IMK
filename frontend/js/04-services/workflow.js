@@ -47,7 +47,7 @@ function cekAksi(aksi, tiket) {
       return { boleh: false, alasan: 'Kwitansi sudah terbit. Servis tidak bisa dibatalkan lagi.', kode: 'TERBIT' };
     }
     if (status === 4 && aksi === AKSI.TERBITKAN) {
-      return { boleh: false, alasan: 'Billing sudah terbit. Rincian terkunci.', kode: 'TERBIT' };
+      return { boleh: false, alasan: 'Tagihan sudah terbit. Rincian terkunci.', kode: 'TERBIT' };
     }
     if (status === 5) return { boleh: false, alasan: 'Tiket sudah selesai dan diarsipkan.', kode: 'FINAL' };
     if (status === 6) return { boleh: false, alasan: 'Tiket sudah dibatalkan.', kode: 'FINAL' };
@@ -109,8 +109,8 @@ function validasiPesanan(data) {
   else if (nama.length < 2) e.nama = 'Nama pelanggan minimal 2 karakter.';
 
   const wa = (data.wa || '').trim();
-  if (wa === '') e.wa = 'Nomor WhatsApp wajib diisi (minimal 10 digit).';
-  else if (!waValid(wa)) e.wa = 'Nomor WhatsApp wajib diisi (minimal 10 digit).';
+  if (wa === '') e.wa = 'Nomor WhatsApp wajib diisi.';
+  else if (!waValid(wa)) e.wa = 'Nomor WhatsApp minimal 10 digit angka.';
 
   const merk = (data.merk || '').trim();
   if (merk === '') e.merk = 'Merk wajib diisi.';

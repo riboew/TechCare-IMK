@@ -46,6 +46,16 @@ const state = {
   sensorCatatanTampil: false,
   barisKonfirmasiHapus: null,
   draft: null,
+  lupaSandi: {
+    tahap: 'masuk',
+    pengguna: '',
+    sandi: '',
+    ulangi: '',
+    galat: null,
+    galatField: {},
+    memproses: false,
+    pesan: null
+  },
   modal: null,
   modalFokusAsal: null,
   modalMetode: 'Tunai',

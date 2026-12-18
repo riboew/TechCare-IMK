@@ -86,7 +86,8 @@ const TEKS = {
     'PIN atau pola layar, kelengkapan unit (charger, tas, kartu), lecet atau dent bodi, ' +
     'permintaan khusus pelanggan, dan lain-lain.',
   hintCatatan:
-    'Contoh yang biasa dicatat: PIN/pola, kelengkapan, kondisi bodi, atau permintaan khusus (maksimal 500 karakter).',
+    'Contoh yang biasa dicatat: PIN/pola, kelengkapan, kondisi bodi, atau permintaan khusus ' +
+    `(maksimal ${BATAS.catatan} karakter).`,
   f2Sub: 'Antrean diurutkan dari unit yang paling perlu ditangani lebih dulu.',
   f3Sub: 'Isi saat pelanggan masih di meja.',
   f5Hint: 'Total dihitung otomatis. Klik di luar kolom biaya untuk merapikan angkanya.',

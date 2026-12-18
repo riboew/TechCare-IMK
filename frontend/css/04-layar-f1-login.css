@@ -70,3 +70,75 @@
 .login-card-title { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--w-brand); line-height: var(--lh-tight); }
 .login-sub { font-size: var(--fs-sm); color: var(--w-text-2); margin-top: 2px; }
 
+/* Lupa kata sandi memakai kartu dan latar F1 yang sama. Hanya isi kartu
+   yang berganti tahap, jadi pengguna tidak perlu mempelajari tampilan baru. */
+.login-card .input-eye { min-height: 44px; min-width: 44px; }
+
+.login-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--sp-4);
+}
+.login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  margin-right: calc(-1 * var(--sp-2));
+  border: 0;
+  background: transparent;
+  color: var(--w-brand);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  white-space: nowrap;
+}
+.login-link:hover { color: var(--w-brand-dark); }
+
+.login-judul {
+  margin-bottom: var(--sp-2);
+  color: var(--w-text);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.login-deskripsi {
+  margin-bottom: var(--sp-6);
+  color: var(--w-text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+.login-catatan {
+  margin-bottom: var(--sp-6);
+  color: var(--w-text-3);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+.login-deskripsi + .login-catatan { margin-top: calc(-1 * var(--sp-4)); }
+
+.login-card--sandi .field { margin-bottom: var(--sp-4); }
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: auto;
+}
+.login-actions .btn {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.login-form-error { margin-bottom: var(--sp-4); }
+
+.login-notice {
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3);
+  border: 1px solid var(--w-green-border);
+  border-radius: var(--r-md);
+  background: var(--w-green-soft);
+  color: var(--w-green-text);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}

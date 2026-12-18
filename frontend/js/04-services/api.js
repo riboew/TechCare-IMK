@@ -126,10 +126,15 @@ function dariBaris(r) {
 /* Pesan galat Supabase diterjemahkan supaya bisa dibaca pengguna. */
 function pesanGalat(pesan) {
   const p = String(pesan || '');
-  if (/invalid login credentials/i.test(p)) return 'Username atau password salah.';
+  if (/invalid login credentials/i.test(p)) return 'Nama pengguna atau kata sandi salah.';
   if (/email not confirmed/i.test(p)) return 'Email akun ini belum dikonfirmasi.';
   if (/jwt expired|invalid jwt/i.test(p)) return 'Sesi sudah habis. Silakan masuk lagi.';
   if (/permission denied|row-level security/i.test(p)) return 'Akses ditolak. Pastikan sudah masuk.';
+  if (/security purposes.*request this after/i.test(p)) return 'Tunggu beberapa saat sebelum meminta tautan lagi.';
+  if (/rate limit|too many requests|over_email_send_rate_limit/i.test(p)) return 'Terlalu banyak permintaan email. Tunggu beberapa saat sebelum mencoba lagi.';
+  if (/auth session missing|session.*not found/i.test(p)) return 'Sesi sudah berakhir. Silakan masuk atau minta tautan baru.';
+  if (/new password should be different/i.test(p)) return 'Kata sandi baru harus berbeda dari kata sandi sebelumnya.';
+  if (/password should be at least|password is too weak|weak password/i.test(p)) return 'Kata sandi belum memenuhi syarat keamanan.';
   if (/failed to fetch|networkerror|load failed/i.test(p)) {
     return 'Tidak bisa menghubungi database. Periksa koneksi internet.';
   }
@@ -159,13 +164,53 @@ const api = {
 
       const email = await this._emailDariUsername(u);
       if (!email) {
-        throw new Error('Username tidak dikenal.');
+        throw new Error('Nama pengguna tidak dikenal.');
       }
 
       const { data, error } = await k.auth.signInWithPassword({ email, password: p });
       if (error) throw new Error(pesanGalat(error.message));
 
       return { username: u, email: data && data.user ? data.user.email : email };
+    },
+
+    async kirimResetSandi(username) {
+      const k = wajib();
+      const u = String(username || '').trim();
+      if (!u) return;
+
+      const email = await this._emailDariUsername(u);
+      if (!email) return;
+
+      let halaman;
+      try {
+        halaman = new URL('./', window.location.href);
+      } catch (e) {
+        throw new Error('Alamat aplikasi tidak bisa dibaca. Buka aplikasi lewat situs Netlify.');
+      }
+      if (halaman.protocol !== 'https:' && halaman.protocol !== 'http:') {
+        throw new Error('Tautan atur ulang hanya bisa dikirim saat aplikasi dibuka dari situs yang sudah di-deploy. Buka versi Netlify, lalu coba lagi.');
+      }
+
+      const { error } = await k.auth.resetPasswordForEmail(email, { redirectTo: halaman.href });
+      if (error) throw new Error(pesanGalat(error.message));
+    },
+
+    async sesiPemulihan() {
+      const k = wajib();
+      const { data, error } = await k.auth.getSession();
+      if (error) throw new Error(pesanGalat(error.message));
+      if (!data || !data.session || !data.session.user) return null;
+
+      const email = data.session.user.email || '';
+      const username = await this._usernameDariEmail(email);
+      return { username, email };
+    },
+
+    async gantiSandiBaru(baru) {
+      const k = wajib();
+      const { data, error } = await k.auth.updateUser({ password: String(baru || '') });
+      if (error) throw new Error(pesanGalat(error.message));
+      return !!(data && data.user);
     },
 
     async logout() {

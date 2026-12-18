@@ -81,10 +81,10 @@ function jalankanModal(aksi) {
         state.modal = null;
         state.modalDraft = null;
         go('F6', { tiketId: t.id, asal: 'F5' });
-        toast('Pekerjaan selesai. Billing berhasil diterbitkan.', 'ok');
+        toast('Pekerjaan selesai. Tagihan berhasil diterbitkan.', 'ok');
       } catch (err) {
         state.sedangMemproses = false;
-        toast(err.message || 'Gagal menerbitkan billing', 'err');
+        toast(err.message || 'Gagal menerbitkan tagihan', 'err');
         tutupModal();
       }
     }, 350);
