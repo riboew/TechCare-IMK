@@ -11,7 +11,7 @@ Aplikasi ini bisa dicoba di [techcareimk.netlify.app](https://techcareimk.netlif
 - Rincian biaya dan lembar tagihan servis, ditambah dokumen cetak untuk tanda terima, kuitansi, dan surat pengembalian unit.
 - Pesan WhatsApp untuk estimasi, kabar unit siap diambil, dan kuitansi. Pesannya berupa teks, belum dilampiri berkas.
 - Riwayat tiket selesai dan dibatalkan, dengan pencarian, filter, dan ekspor rekap ke Excel.
-- Login memakai nama pengguna, termasuk alur lupa kata sandi lewat email.
+- Login memakai nama pengguna, termasuk alur lupa kata sandi lewat email. Sesi berakhir setelah 30 menit tanpa gerak mouse, scroll, atau sentuhan layar, dengan peringatan 2 menit sebelumnya.
 
 Semua data disimpan di Supabase, termasuk akun login. Aplikasi butuh internet dan tidak punya data contoh, mode offline, atau halaman pendaftaran akun.
 
@@ -23,7 +23,7 @@ Semua data disimpan di Supabase, termasuk akun login. Aplikasi butuh internet da
 |---|---|---|
 | `frontend/` | Seluruh sumber aplikasi | Saat mengubah tampilan atau perilaku |
 | `frontend/css/` | 15 file gaya, bernomor sesuai urutan muat | Saat mengubah warna, ukuran, tata letak, animasi |
-| `frontend/js/` | 49 file logika, dikelompokkan per lapisan | Saat mengubah perilaku |
+| `frontend/js/` | 50 file logika, dikelompokkan per lapisan | Saat mengubah perilaku |
 | `database/` | Skema SQL (migrasi) dan catatan database | Saat menyiapkan atau mengubah database Supabase |
 | `tools/` | Skrip penggabung untuk `BUAT-DEMO.bat` | Jarang. Hanya kalau cara penggabungan berubah |
 | `dist/` | Hasil gabungan, siap dibagikan. **Tidak ikut git** | Saat mengirim ke orang lain |
@@ -67,7 +67,8 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 | Nama status dan urutan kartu antrean | `js/01-data/status.js` |
 | Daftar merk, kategori, alasan batal | `js/01-data/master-data.js` |
 | Alamat project dan kunci Supabase | `js/00-config.js` |
-| Batas panjang isian dan harga | `js/01-data/limits.js` |
+| Batas panjang isian, harga, dan batas waktu sesi | `js/01-data/limits.js` |
+| Timer sesi dan peringatan sebelum keluar | `js/04-services/sesi.js` |
 | Aturan perpindahan status tiket | `js/04-services/workflow.js` |
 | Semua akses data (satu-satunya pintu) | `js/04-services/api.js` |
 | Bentuk tabel dan aturan database | `database/migrations/` |

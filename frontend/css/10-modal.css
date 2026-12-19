@@ -54,6 +54,13 @@
 }
 .modal h2 { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--w-brand); }
 .modal p { color: var(--w-text-2); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.sesi-hitung-mundur {
+  color: var(--w-brand);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .modal-amount {
   background: var(--w-surface-2);
   border: 1px solid var(--w-border);
@@ -84,4 +91,3 @@
   border-color: var(--w-brand); background: var(--w-surface-2); color: var(--w-brand);
   box-shadow: inset 0 0 0 1px var(--w-brand);
 }
-

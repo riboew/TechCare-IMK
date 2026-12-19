@@ -16,6 +16,15 @@ function gambarModal() {
   const box = $('#modal-box');
   if (!layer || !box) return;
 
+  if (!state.modal && sesiSedangPeringatan_()) {
+    gambarModalSesiHabis_(box, layer);
+    return;
+  }
+  if (!state.modal && state.modalSesi) {
+    state.modalSesi = null;
+    document.body.classList.remove('modal-terbuka');
+  }
+
   if (!state.modal) {
     layer.hidden = true;
     box.innerHTML = '';
@@ -24,9 +33,12 @@ function gambarModal() {
     return;
   }
 
+  if (state.modalSesi) state.modalSesi = null;
   document.body.classList.add('modal-terbuka');
 
   const jenis = state.modal.jenis;
+
+  box.classList.remove('modal--lebar', 'modal--aksen-brand', 'modal--aksen-hijau', 'modal--aksen-merah', 'modal--aksen-netral');
 
   /* Kelompok modal yang tidak membutuhkan data tiket. */
   const tanpaTiket = {

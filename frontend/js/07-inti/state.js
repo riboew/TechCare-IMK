@@ -61,6 +61,8 @@ const state = {
   modalMetode: 'Tunai',
   modalDraft: null,
   audit: null,
+  /* Satu-satunya modal yang tetap boleh tampil di layar Login. */
+  modalSesi: null,
   tiket: []
 };
 

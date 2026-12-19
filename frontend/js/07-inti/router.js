@@ -43,8 +43,10 @@ function go(layar, opsi) {
   if (!o.jagaScroll) window.scrollTo(0, 0);
 }
 
-async function keluar() {
-  if (state.layar === 'F3' && adaPerubahanDraftF3()) {
+async function keluar(sebab) {
+  const dariSesi = sebab === 'sesiHabis' || sebab === 'keluarSesi';
+  const penggunaKeluar = state.pengguna;
+  if (!dariSesi && state.layar === 'F3' && adaPerubahanDraftF3()) {
     const yakin = window.confirm('Data formulir pendaftaran belum disimpan. Yakin ingin keluar?');
     if (!yakin) return;
   }
@@ -52,6 +54,7 @@ async function keluar() {
   /* Sesi harus ditutup di DATABASE juga, bukan cuma di browser.
      Tanpa ini, sessionStorage terhapus tapi sesi Supabase masih hidup,
      dan halaman yang di-refresh akan langsung masuk lagi sendiri. */
+  hentikanPantauSesi_();
   try {
     await api.auth.logout();
   } catch (err) {
@@ -61,6 +64,7 @@ async function keluar() {
   state.pengguna = null;
   state.draft = null;
   state.modal = null;
+  state.modalSesi = null;
   state.modalDraft = null;
   state.cari = '';
   state.cariRiwayat = '';
@@ -84,7 +88,19 @@ async function keluar() {
   state.sidebarMobileTerbuka = false;
   kosongkanTiket();
   go('F1');
-  toast('Anda sudah keluar. Silakan masuk lagi.', 'info');
+  if (sebab === 'sesiHabis') {
+    state.lupaSandi = {
+      ...buatLupaSandiAwal_(),
+      pesan: 'Sesi berakhir karena tidak ada aktivitas. Silakan masuk lagi.'
+    };
+    state.draft = { username: penggunaKeluar || '', password: '', error: {} };
+    render();
+    toast('Sesi berakhir karena tidak ada aktivitas.', 'info');
+  } else if (sebab === 'keluarSesi') {
+    toast('Sesi ditutup. Silakan masuk lagi.', 'info');
+  } else {
+    toast('Anda sudah keluar. Silakan masuk lagi.', 'info');
+  }
 }
 
 function bukaTiket(id, asal) {

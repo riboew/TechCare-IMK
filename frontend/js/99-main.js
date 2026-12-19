@@ -19,6 +19,7 @@
 
 async function mulai() {
   ikatEvent();
+  mulaiPantauSesi_();
 
   /* Layar tunggu. Cepat di mode contoh, perlu waktu di mode database. */
   state.memuat = true;
@@ -66,12 +67,18 @@ async function mulai() {
     } else {
       const sesi = await api.auth.sesiAktif();
 
-      if (sesi && sesi.username) {
+      if (sesi && sesi.username && waktuSesiSudahHabis_(sesi.username)) {
+        /* Waktu diam sudah lewat sejak halaman terakhir ditutup. Jangan
+           biarkan token yang masih tersimpan membuat aplikasi masuk sendiri. */
+        await api.auth.logout();
+        state.lupaSandi = { ...buatLupaSandiAwal_(), pesan: 'Sesi berakhir karena tidak ada aktivitas. Silakan masuk lagi.' };
+      } else if (sesi && sesi.username) {
         state.masuk = true;
         state.pengguna = sesi.username;
         state.layar = 'F2';
 
         await muatData();
+        if (state.masuk) mulaiSisaWaktuSesi_();
       }
     }
   } catch (err) {

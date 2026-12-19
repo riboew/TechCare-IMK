@@ -9,6 +9,7 @@
    12. MODAL A / B / C / D / KELUAR
    ===================================================================== */
 function bukaModal(jenis) {
+  bukaModalSesiLain_();
   if (jenis === 'KELUAR' || jenis === 'LOGOUT') {
     bukaModalKeluar();
     return;
@@ -42,6 +43,8 @@ function bukaModal(jenis) {
 }
 
 function tutupModal() {
+  /* Peringatan sesi hanya bisa diselesaikan lewat dua tombolnya. */
+  if (sesiSedangPeringatan_()) return;
   state.modal = null;
   state.modalDraft = null;
   gambarModal();
@@ -52,7 +55,18 @@ function tutupModal() {
   }
 }
 
+function bukaModalSesiLain_() {
+  if (state.modalSesi) {
+    state.modalSesi = null;
+    const layer = $('#modal-layer');
+    if (layer) layer.hidden = true;
+    const box = $('#modal-box');
+    if (box) box.innerHTML = '';
+  }
+}
+
 function bukaFilterKategoriModal() {
+  bukaModalSesiLain_();
   state.modalFokusAsal = document.activeElement;
   state.modal = { jenis: 'FILTER_KATEGORI' };
   state.modalDraft = {
@@ -62,6 +76,7 @@ function bukaFilterKategoriModal() {
 }
 
 function bukaFilterRiwayatModal() {
+  bukaModalSesiLain_();
   state.modalFokusAsal = document.activeElement;
   state.modal = { jenis: 'FILTER_RIWAYAT' };
   state.modalDraft = {
@@ -78,6 +93,7 @@ function bukaFilterRiwayatModal() {
 }
 
 function bukaModalKeluar() {
+  bukaModalSesiLain_();
   state.modalFokusAsal = document.activeElement;
   state.modal = { jenis: 'KELUAR' };
   state.modalDraft = null;

@@ -4,6 +4,11 @@
    constants/limits.js — Batasan Karakter & Input TechCare (§6.5)
    ===================================================================== */
 const BATAS = {
+  /* Sesi berakhir setelah selama ini tanpa gerakan mouse atau scroll.
+     Ada peringatan selama BATAS.Peringatan sebelum akhirnya keluar. */
+  Waktu: 30 * 60 * 1000,
+  Peringatan: 2 * 60 * 1000,
+
   username: 8,
   /* Password bukan isian yang dipotong demi rapi, tapi demi keamanan.
      Batas atas 8 karakter justru MELEMAHKAN akun. 64 dipakai sebagai
