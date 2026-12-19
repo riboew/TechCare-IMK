@@ -35,6 +35,10 @@ function layarGalat_() {
     </div>`;
 }
 
+/* Layar yang terakhir benar-benar digambar; dipakai untuk animasi masuk
+   hanya saat pindah layar, bukan pada setiap render ulang (filter, cari). */
+let layarTercetakSebelumnya_ = null;
+
 function render() {
   const host = $('#screen');
   if (!host) return;
@@ -58,7 +62,11 @@ function render() {
     F5: renderF5, F6: renderF6, F7: renderF7
   }[state.layar] || renderF2;
 
+  const gantiLayar = layarTercetakSebelumnya_ !== state.layar;
+  layarTercetakSebelumnya_ = state.layar;
+
   host.innerHTML = fn();
+  host.classList.toggle('layar-masuk', gantiLayar);
   gambarModal();
 
   // Pulihkan posisi scroll chips agar tidak mental ke depan

@@ -23,67 +23,81 @@ function waUntukLink(teks) {
 }
 
 
+/* Daftar biaya versi WhatsApp: bernomor supaya tiap item mudah disebut
+   pelanggan saat balasan. Item kosong tetap dapat kalimat yang jelas. */
+function daftarRincianWA(items) {
+  const baris = (items || [])
+    .filter(it => (it.nama || '').trim() !== '' || (Number(it.harga) || 0) > 0)
+    .map((it, i) => `${i + 1}. ${(it.nama || '(tanpa nama)').trim()}: ${formatRupiah(it.harga)}`);
+  return baris.length ? baris.join('\n') : 'Belum ada rincian biaya.';
+}
+
+
 function templateTandaTerima(t) {
   const pesan =
-`Halo Kak ${namaDepan(t.pelanggan)}, unit ${unitLengkap(t)} dengan nomor tiket ${t.id}
-sudah kami terima untuk keperluan ${t.keperluan}.
+`Halo Kak ${namaDepan(t.pelanggan)}, unit ${unitLengkap(t)} sudah kami terima yaa.
 
+Nomor tiket: ${t.id}
+Keperluan: ${t.keperluan}
 Keluhan: ${t.masalah}
 
-Kami kabari lagi setelah diagnosa selesai. Terima kasih!
-- ${STORE.namaLengkap}`;
+Kami kabari lagi setelah diagnosa selesai, ya.
+
+Salam hangat,
+${STORE.namaLengkap} :)`;
   return { nomor: waUntukLink(t.wa), pesan };
 }
 
 
 function templateEstimasi(t) {
-  const daftar = (t.items || [])
-    .filter(it => (it.nama || '').trim() !== '' || (Number(it.harga) || 0) > 0)
-    .map(it => `- ${(it.nama || '(tanpa nama)').trim()}: ${formatRupiah(it.harga)}`)
-    .join('\n');
   const pesan =
-`Halo Kak ${namaDepan(t.pelanggan)}, unit ${unitLengkap(t)} (${t.id}) sudah kami periksa.
+`Halo Kak ${namaDepan(t.pelanggan)}, unit ${unitLengkap(t)} kamu sudah kami periksa yaa.
 
-Rincian perbaikan:
-${daftar || '- (belum ada rincian)'}
+Nomor tiket: ${t.id}
 
-Total estimasi: ${formatRupiah(hitungTotal(t.items).total)}
+*Rincian biaya*
+${daftarRincianWA(t.items)}
+*Total estimasi: ${formatRupiah(hitungTotal(t.items).total)}*
 
-Apakah disetujui untuk dikerjakan?
-- ${STORE.namaLengkap}`;
+Bagaimana, disetujui untuk dikerjakan? Kalau ada yang mau ditanyakan, tanya saja ya, Kak.
+Kalau sudah oke, cukup balas pesan ini ya. Unitnya langsung kami kerjakan.
+
+Salam hangat,
+${STORE.namaLengkap} :)`;
   return { nomor: waUntukLink(t.wa), pesan };
 }
 
 
 function templateSiapDiambil(t) {
   const pesan =
-`Halo Kak ${namaDepan(t.pelanggan)}, kabar baik! Unit ${unitLengkap(t)} (${t.id}) sudah
-SELESAI dan siap diambil di counter kami.
+`Halo Kak ${namaDepan(t.pelanggan)}, unit ${unitLengkap(t)} sudah selesai dan siap diambil di counter kami yaa.
 
-Total biaya: ${formatRupiah(hitungTotal(t.items).total)}
+Nomor tiket: ${t.id}
 
-Mohon tunjukkan pesan ini saat pengambilan. Terima kasih!
-- ${STORE.namaLengkap}`;
+*Total biaya: ${formatRupiah(hitungTotal(t.items).total)}*
+
+Mohon tunjukkan pesan ini saat pengambilan ya, Kak.
+
+Salam hangat,
+${STORE.namaLengkap} :)`;
   return { nomor: waUntukLink(t.wa), pesan };
 }
 
 
 function templateKwitansi(t) {
-  const daftar = (t.items || [])
-    .filter(it => (it.nama || '').trim() !== '' || (Number(it.harga) || 0) > 0)
-    .map(it => `- ${(it.nama || '(tanpa nama)').trim()}: ${formatRupiah(it.harga)}`)
-    .join('\n');
   const pesan =
-`Halo Kak ${namaDepan(t.pelanggan)}, berikut kuitansi servis unit ${unitLengkap(t)}
-dengan nomor tiket ${t.id}.
+`Halo Kak ${namaDepan(t.pelanggan)}, berikut kuitansi servis unit ${unitLengkap(t)} yaa.
 
-Rincian perbaikan:
-${daftar || '- (belum ada rincian)'}
+Nomor tiket: ${t.id}
 
-Total: ${formatRupiah(hitungTotal(t.items).total)}
+*Rincian biaya*
+${daftarRincianWA(t.items)}
+*Total: ${formatRupiah(hitungTotal(t.items).total)}*
 
-Terima kasih sudah mempercayakan unitnya ke kami.
-- ${STORE.namaLengkap}`;
+Terima kasih sudah mempercayakan unitnya ke kami, Kak.
+
+Salam hangat,
+${STORE.namaLengkap} :)`;
   return { nomor: waUntukLink(t.wa), pesan };
 }
 

@@ -47,26 +47,43 @@ function klikKerangka(target, ev) {
 
     if (target.closest('[data-toggle-sidebar]')) {
       ev.preventDefault();
+      const shell = target.closest('.shell');
       if (window.innerWidth <= 860) {
         state.sidebarMobileTerbuka = false;
+        if (shell) shell.classList.remove('shell--sidebar-open');
+        else render();
+      } else if (shell) {
+        /* Ubah kelas di elemen yang sama, tanpa render ulang, supaya
+           transisi lebar sidebar (14-animasi.css) benar-benar berjalan. */
+        state.sidebarTutup = !state.sidebarTutup;
+        shell.classList.toggle('shell--collapsed', state.sidebarTutup);
+        const btn = target.closest('[data-toggle-sidebar]');
+        const teks = state.sidebarTutup ? 'Buka panel' : 'Tutup panel';
+        btn.title = teks;
+        const label = btn.querySelector('.sidebar-label');
+        if (label) label.textContent = teks;
       } else {
         state.sidebarTutup = !state.sidebarTutup;
+        render();
       }
-      render();
       return true;
     }
 
     if (target.closest('[data-buka-sidebar-mobile]')) {
       ev.preventDefault();
       state.sidebarMobileTerbuka = true;
-      render();
+      const shell = target.closest('.shell');
+      if (shell) shell.classList.add('shell--sidebar-open');
+      else render();
       return true;
     }
 
     if (target.closest('[data-sidebar-backdrop]')) {
       ev.preventDefault();
       state.sidebarMobileTerbuka = false;
-      render();
+      const shell = target.closest('.shell');
+      if (shell) shell.classList.remove('shell--sidebar-open');
+      else render();
       return true;
     }
 
