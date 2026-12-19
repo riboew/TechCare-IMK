@@ -2,11 +2,14 @@
    13-cetak.css - Cetak dokumen fisik (@media print, fixed A5 portrait)
    ===================================================================== */
 
-/* Margin @page diset 0mm dan ruang tepi aman diterapkan di dalam wadah dokumen
-   agar preview cetak identik baik saat Margins: Default maupun Margins: None */
+/* Ukuran dan margin kertas diatur di satu tempat ini. Saat kertas bawaan
+   diganti, misalnya A5 menjadi A4, cukup ganti nilai "size"; margin dan
+   lebar dokumen tetap mengikuti kertas. 2mm menjaga teks dan garis tidak
+   menempel ke tepi kertas tanpa memakan banyak ruang. Jarak antarbagian
+   dokumen tetap diatur di @media print. */
 @page {
   size: A5 portrait;
-  margin: 0mm;
+  margin: 2mm;
 }
 
 /* =====================================================================
