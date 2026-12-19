@@ -24,6 +24,9 @@
 .kategori-modal-opt { transition: all .14s ease; }
 .page-btn { transition: background .12s ease, border-color .12s ease, color .12s ease; }
 .link-view { transition: all .12s ease; }
+.login-link { transition: color .12s ease; }
+.seg-opt { transition: border-color .12s ease, background-color .12s ease, color .12s ease, box-shadow .12s ease; }
+.table tbody tr { transition: background-color .12s ease; }
 
 /* Sidebar geser di layar kecil. */
 @media (max-width: 860px) {
@@ -39,10 +42,41 @@
 
 @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
+@keyframes halaman-masuk { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes chip-terpilih { from { opacity: .7; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes selubung-masuk { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-masuk { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes modal-latar { from { background-color: rgba(35, 25, 22, 0); } }
+
 /* ---------- 3. Animasi yang memakainya ---------- */
 
 .btn.is-loading::after { animation: btn-putar 0.6s linear infinite; }
 .toast { animation: toast-in .16s ease-out; }
+
+/* Pindah layar saja (kelas dipasang render.js): konten naik 4px lalu tenang. */
+.layar-masuk .page-head { animation: halaman-masuk .22s cubic-bezier(.2, .8, .2, 1) both; }
+.layar-masuk .page { animation: halaman-masuk .26s cubic-bezier(.2, .8, .2, 1) both; }
+/* Login (F1) tidak memakai .page; kartunya yang masuk halus saat pindah layar. */
+.layar-masuk .login-card { animation: halaman-masuk .26s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* Semua dialog (F2-F7): latar gelap memudar, kotak modal naik 6px dan membesar
+   tipis. Elemen modal tetap sama selama terbuka, jadi tidak berkedip saat isi
+   modal berganti; animasi hanya jalan saat [hidden] dilepas. */
+.modal-scrim:not([hidden]) { animation: modal-latar .16s ease-out; }
+.modal-scrim:not([hidden]) .modal { animation: modal-masuk .18s cubic-bezier(.2, .8, .2, 1); }
+
+/* Chip yang baru terpilih: isi maroon muncul halus, bukan lompat. */
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] { animation: chip-terpilih .16s ease-out; }
+
+/* Panel HP: latar gelap menyusul lembut, sidebar tetap meluncur (transisi atas). */
+.shell--sidebar-open .sidebar-backdrop { animation: selubung-masuk .2s ease-out; }
+
+/* Tombol utama mengangkat 1px saat disorot; tekan tetap turun seperti .btn:active. */
+.btn--primary:hover:not(:active):not(:disabled),
+.btn--success:hover:not(:active):not(:disabled),
+.btn--wa:hover:not(:active):not(:disabled),
+.btn--danger:hover:not(:active):not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-md); }
 
 /* ---------- 4. Kurangi gerakan ----------
    Berlaku kalau pengguna menyalakan "kurangi gerakan" di sistem.
@@ -51,7 +85,15 @@
    Blok ini harus tetap paling bawah di file ini. */
 @media (prefers-reduced-motion: reduce) {
   .toast,
-  .btn.is-loading::after { animation: none; }
+  .btn.is-loading::after,
+  .layar-masuk .page-head,
+  .layar-masuk .page,
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"],
+  .shell--sidebar-open .sidebar-backdrop,
+  .layar-masuk .login-card,
+  .modal-scrim:not([hidden]),
+  .modal-scrim:not([hidden]) .modal { animation: none; }
 
   .sidebar,
   .shell--collapsed .sidebar,
@@ -69,6 +111,9 @@
   .kategori-modal-opt,
   .page-btn,
   .link-view,
+  .login-link,
+  .seg-opt,
+  .table tbody tr,
   .input,
   .select,
   .textarea,
@@ -80,5 +125,9 @@
   .tb-btn--primary:hover,
   .chip:hover,
   .ticket:hover,
-  .btn:active { transform: none; }
+  .btn:active,
+  .btn--primary:hover:not(:active):not(:disabled),
+  .btn--success:hover:not(:active):not(:disabled),
+  .btn--wa:hover:not(:active):not(:disabled),
+  .btn--danger:hover:not(:active):not(:disabled) { transform: none; }
 }

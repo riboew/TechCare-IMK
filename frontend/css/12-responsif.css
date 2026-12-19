@@ -29,6 +29,10 @@
     flex-direction: column;
   }
 
+  /* Topbar HP sudah memuat tombol Pesanan Baru; jangan tampil dua kali
+     di lebar 761-860px (di bawah 760px aturan ini sudah ada). */
+  .page-head-actions { display: none; }
+
   .sidebar,
   .shell--collapsed .sidebar {
     position: fixed;
