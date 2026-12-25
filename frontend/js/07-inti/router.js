@@ -24,6 +24,7 @@ function adaPerubahanDraftF3() {
 
 function go(layar, opsi) {
   const o = opsi || {};
+  if (state.sedangMemproses) return;
   if (state.layar === 'F3' && layar !== 'F3' && adaPerubahanDraftF3()) {
     const yakin = window.confirm('Data formulir pendaftaran belum disimpan. Yakin ingin meninggalkan halaman ini?');
     if (!yakin) return;
@@ -44,6 +45,7 @@ function go(layar, opsi) {
 }
 
 async function keluar(sebab) {
+  if (state.sedangMemproses) return;
   const dariSesi = sebab === 'sesiHabis' || sebab === 'keluarSesi';
   const penggunaKeluar = state.pengguna;
   if (!dariSesi && state.layar === 'F3' && adaPerubahanDraftF3()) {

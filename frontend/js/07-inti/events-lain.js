@@ -60,6 +60,7 @@ function ikatEventLain() {
   }, 300);
 
   document.addEventListener('input', (ev) => {
+    if (state.sedangMemproses) return;
     const el = ev.target;
 
     if (el.id === 'inp-cari' || el.id === 'inp-cari-riwayat') {
@@ -132,6 +133,7 @@ function ikatEventLain() {
   });
 
   document.addEventListener('change', (ev) => {
+    if (state.sedangMemproses) return;
     const el = ev.target;
 
     if (el.matches('[data-item-jenis]')) {
@@ -233,6 +235,10 @@ function ikatEventLain() {
   }, true);
 
   document.addEventListener('keydown', (ev) => {
+    if (state.sedangMemproses) {
+      if (ev.key === 'Escape') ev.preventDefault();
+      return;
+    }
     if (sesiSedangPeringatan_() && ev.key === 'Escape') {
       ev.preventDefault();
       return;

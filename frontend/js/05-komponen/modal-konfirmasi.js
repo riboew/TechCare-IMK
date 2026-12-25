@@ -31,8 +31,8 @@ function gambarModalKonfirmasiPesanan(box, layer) {
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" data-modal-tutup type="button" data-testid="btn-batal-buat-pesanan" data-modal-fokus>Periksa Kembali</button>
-        <button class="btn btn--primary" data-modal-aksi="eksekusi-buat-pesanan" type="button" data-testid="btn-ya-buat-pesanan">Ya, Buat Pesanan</button>
+        <button class="btn" data-modal-tutup type="button" data-testid="btn-batal-buat-pesanan" data-modal-fokus${state.sedangMemproses ? ' disabled' : ''}>Periksa Kembali</button>
+        <button class="btn btn--primary" data-modal-aksi="eksekusi-buat-pesanan" type="button" data-testid="btn-ya-buat-pesanan"${state.sedangMemproses ? ' disabled' : ''}>Ya, Buat Pesanan</button>
       </div>`;
     layer.hidden = false;
 }
@@ -48,8 +48,8 @@ function gambarModalA(box, layer, t, total) {
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" data-modal-tutup data-testid="btn-periksa-kembali">Periksa Kembali</button>
-        <button class="btn btn--primary" data-modal-aksi="mulai" data-testid="btn-ya-mulai">Ya, Mulai Kerjakan</button>
+        <button class="btn" data-modal-tutup data-testid="btn-periksa-kembali"${state.sedangMemproses ? ' disabled' : ''}>Periksa Kembali</button>
+        <button class="btn btn--primary" data-modal-aksi="mulai" data-testid="btn-ya-mulai"${state.sedangMemproses ? ' disabled' : ''}>Ya, Mulai Kerjakan</button>
       </div>`;
 }
 
@@ -67,13 +67,13 @@ function gambarModalB(box, layer, t, total) {
           <div class="seg" role="radiogroup" aria-label="Metode pembayaran">
             ${['Tunai', 'Transfer', 'QRIS'].map(m => `
               <button type="button" class="seg-opt" role="radio" data-metode="${m}"
-                      aria-checked="${state.modalMetode === m}" data-testid="metode-${metaSlug(m)}">${m}</button>`).join('')}
+                      ${state.sedangMemproses ? 'disabled ' : ''}aria-checked="${state.modalMetode === m}" data-testid="metode-${metaSlug(m)}">${m}</button>`).join('')}
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" data-modal-tutup data-testid="btn-batal-serah">Batal</button>
-        <button class="btn btn--primary" data-modal-aksi="serahkan" data-testid="btn-konfirmasi-lunas">Konfirmasi Lunas &amp; Arsipkan</button>
+        <button class="btn" data-modal-tutup data-testid="btn-batal-serah"${state.sedangMemproses ? ' disabled' : ''}>Batal</button>
+        <button class="btn btn--primary" data-modal-aksi="serahkan" data-testid="btn-konfirmasi-lunas"${state.sedangMemproses ? ' disabled' : ''}>Konfirmasi Lunas &amp; Arsipkan</button>
       </div>`;
 }
 
@@ -104,8 +104,8 @@ function gambarModalC(box, layer, t, total) {
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" data-modal-tutup data-testid="btn-kembali-modal">Kembali</button>
-        <button class="btn btn--danger" data-modal-aksi="batalkan" data-testid="btn-ya-batalkan">Ya, Batalkan Servis</button>
+        <button class="btn" data-modal-tutup data-testid="btn-kembali-modal"${state.sedangMemproses ? ' disabled' : ''}>Kembali</button>
+        <button class="btn btn--danger" data-modal-aksi="batalkan" data-testid="btn-ya-batalkan"${state.sedangMemproses ? ' disabled' : ''}>Ya, Batalkan Servis</button>
       </div>`;
 }
 
@@ -125,7 +125,7 @@ function gambarModalE(box, layer, t, total) {
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" data-modal-tutup data-testid="btn-periksa-kembali-billing">Periksa Kembali</button>
-        <button class="btn btn--primary" data-modal-aksi="terbitkan" data-testid="btn-ya-terbitkan">Ya, Terbitkan Tagihan</button>
+        <button class="btn" data-modal-tutup data-testid="btn-periksa-kembali-billing"${state.sedangMemproses ? ' disabled' : ''}>Periksa Kembali</button>
+        <button class="btn btn--primary" data-modal-aksi="terbitkan" data-testid="btn-ya-terbitkan"${state.sedangMemproses ? ' disabled' : ''}>Ya, Terbitkan Tagihan</button>
       </div>`;
 }

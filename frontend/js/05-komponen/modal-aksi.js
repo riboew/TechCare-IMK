@@ -5,8 +5,10 @@
    ===================================================================== */
 
 async function jalankanModal(aksi) {
-  const aksiSesi = aksi === 'tetap-masuk' || aksi === 'keluar-sekarang';
-  if (state.sedangMemproses && !aksiSesi) return;
+  /* Satu pintu untuk semua aksi, termasuk tombol modal sesi. Status ini
+     dipasang sebelum timer supaya klik kedua dan penutupan dialog tidak
+     bisa mendahului permintaan. */
+  if (state.sedangMemproses) return;
 
   if (aksi === 'keluar') {
     tutupModal();
@@ -18,6 +20,7 @@ async function jalankanModal(aksi) {
     const d = state.modalDraft;
     if (!d) { tutupModal(); return; }
     state.sedangMemproses = true;
+    kunciKontrolModal_();
     const btn = $('[data-modal-aksi="eksekusi-buat-pesanan"]');
     if (btn) {
       btn.disabled = true;
@@ -64,6 +67,7 @@ async function jalankanModal(aksi) {
 
   if (aksi === 'mulai') {
     state.sedangMemproses = true;
+    kunciKontrolModal_();
     const btn = $('[data-modal-aksi="mulai"]');
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {
@@ -85,6 +89,7 @@ async function jalankanModal(aksi) {
 
   if (aksi === 'terbitkan') {
     state.sedangMemproses = true;
+    kunciKontrolModal_();
     const btn = $('[data-modal-aksi="terbitkan"]');
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {
@@ -107,6 +112,7 @@ async function jalankanModal(aksi) {
 
   if (aksi === 'serahkan') {
     state.sedangMemproses = true;
+    kunciKontrolModal_();
     const btn = $('[data-modal-aksi="serahkan"]');
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {
@@ -135,6 +141,7 @@ async function jalankanModal(aksi) {
     if (!cekAlasan.boleh) { toast(cekAlasan.alasan, 'err'); return; }
 
     state.sedangMemproses = true;
+    kunciKontrolModal_();
     const btn = $('[data-modal-aksi="batalkan"]');
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {

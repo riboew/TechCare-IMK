@@ -149,6 +149,7 @@ function formModalD(d, t) {
 }
 
 function simpanEditModal(t) {
+  if (state.sedangMemproses) return;
   const d = state.modalDraft;
   if (!d) return;
 
@@ -197,6 +198,7 @@ function simpanEditModal(t) {
   }
 
   state.sedangMemproses = true;
+  kunciKontrolModal_();
   const btn = $('[data-modal-aksi="simpan-edit"]');
   if (btn) {
     btn.disabled = true;
@@ -215,6 +217,7 @@ function simpanEditModal(t) {
       toast('Data tiket diperbarui.', 'ok');
     } catch (err) {
       state.sedangMemproses = false;
+      bukaKunciKontrolModal_();
       if (btn) {
         btn.disabled = false;
         btn.classList.remove('is-loading');
