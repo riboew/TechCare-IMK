@@ -69,7 +69,10 @@ function db() {
    Lebih baik gagal terang-terangan daripada berpura-pura jalan. */
 function wajib() {
   const k = db();
-  if (!k) throw new Error(PESAN_KONFIG);
+  if (!k) {
+    console.error('[TechCare] ' + PESAN_KONFIG);
+    throw new Error('Layanan belum siap. Muat ulang halaman. Kalau masih gagal, hubungi admin.');
+  }
   return k;
 }
 
@@ -138,7 +141,8 @@ function pesanGalat(pesan) {
   if (/failed to fetch|networkerror|load failed/i.test(p)) {
     return 'Tidak bisa menghubungi database. Periksa koneksi internet.';
   }
-  return p || 'Terjadi kesalahan.';
+  console.error('[TechCare] Pesan layanan belum dikenali:', p);
+  return 'Terjadi kesalahan saat memproses permintaan. Coba lagi. Kalau masih gagal, hubungi admin.';
 }
 
 
@@ -163,9 +167,7 @@ const api = {
       const p = String(password || '');
 
       const email = await this._emailDariUsername(u);
-      if (!email) {
-        throw new Error('Nama pengguna tidak dikenal.');
-      }
+      if (!email) throw new Error('Nama pengguna atau kata sandi salah.');
 
       const { data, error } = await k.auth.signInWithPassword({ email, password: p });
       if (error) throw new Error(pesanGalat(error.message));
@@ -185,10 +187,10 @@ const api = {
       try {
         halaman = new URL('./', window.location.href);
       } catch (e) {
-        throw new Error('Alamat aplikasi tidak bisa dibaca. Buka aplikasi lewat situs Netlify.');
+        throw new Error('Tautan atur ulang kata sandi belum bisa dikirim dari halaman ini. Buka aplikasi lewat alamat webnya, lalu coba lagi.');
       }
       if (halaman.protocol !== 'https:' && halaman.protocol !== 'http:') {
-        throw new Error('Tautan atur ulang hanya bisa dikirim saat aplikasi dibuka dari situs yang sudah di-deploy. Buka versi Netlify, lalu coba lagi.');
+        throw new Error('Tautan atur ulang kata sandi belum bisa dikirim dari halaman ini. Buka aplikasi lewat alamat webnya, lalu coba lagi.');
       }
 
       const { error } = await k.auth.resetPasswordForEmail(email, { redirectTo: halaman.href });
@@ -321,7 +323,7 @@ const api = {
 
       if (error) throw new Error(pesanGalat(error.message));
       if (!data || !data.id) {
-        throw new Error('Tiket tersimpan tetapi nomornya kosong. Periksa DEFAULT kolom id di database.');
+        throw new Error('Pesanan sudah tersimpan, tetapi nomor tiket belum terbaca. Muat ulang halaman untuk memeriksanya sebelum mencatat ulang.');
       }
 
       /* Ambil ulang supaya riwayat dari trigger ikut terbawa. */
@@ -368,7 +370,7 @@ const api = {
          terhadap data sebenarnya, bukan salinan lama di layar. */
       const t = await this.getById(id);
       if (!t) {
-        throw new Error(`Tiket ${id} tidak ada di database. Mungkin sudah dihapus, atau halaman ini memakai data lama — muat ulang halaman.`);
+        throw new Error(`Tiket ${id} sudah tidak tersedia. Muat ulang halaman untuk melihat data terbaru.`);
       }
 
       const hasil = terapkanAksi(t, aksi, o);

@@ -99,7 +99,7 @@ function layarHilang(kode) {
   return kerangka('F2', 'Tiket tidak ditemukan', '', `
     <div class="empty">
       <strong>Tiket itu sudah tidak ada di antrean.</strong>
-      <p>Mungkin sudah dipindah ke Riwayat Selesai, atau halaman di-refresh sehingga data contoh kembali ke awal.</p>
+      <p>Mungkin sudah dipindah ke Riwayat Selesai.</p>
       <button class="btn btn--primary" data-go="F2">Kembali ke Pesanan Aktif</button>
     </div>`, {});
 }

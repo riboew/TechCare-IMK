@@ -26,7 +26,7 @@ function go(layar, opsi) {
   const o = opsi || {};
   if (state.sedangMemproses) return false;
   if (state.layar === 'F3' && layar !== 'F3' && adaPerubahanDraftF3()) {
-    const yakin = window.confirm('Data formulir pendaftaran belum disimpan. Yakin ingin meninggalkan halaman ini?');
+    const yakin = window.confirm('Isian Catat Pesanan Baru belum disimpan. Yakin ingin meninggalkan halaman ini?');
     if (!yakin) return false;
   }
   if (state.layar === 'F5' && adaBiayaBelumTersimpan_(state.tiketId) &&
@@ -61,7 +61,7 @@ async function keluar(sebab) {
   const dariSesi = sebab === 'sesiHabis' || sebab === 'keluarSesi';
   const penggunaKeluar = state.pengguna;
   if (!dariSesi && state.layar === 'F3' && adaPerubahanDraftF3()) {
-    const yakin = window.confirm('Data formulir pendaftaran belum disimpan. Yakin ingin keluar?');
+    const yakin = window.confirm('Isian Catat Pesanan Baru belum disimpan. Yakin ingin keluar?');
     if (!yakin) return;
   }
 
