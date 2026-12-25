@@ -208,7 +208,18 @@ function simpanEditModal(t) {
 
   setTimeout(async () => {
     try {
-      gantiTiketLokal(await api.tiket.update(t.id, d));
+      const segar = await api.tiket.update(t.id, d);
+      /* api.tiket.update() mengambil ulang tiket dari database, sedangkan
+         rincian biaya punya antrean simpan sendiri. Jawaban update bisa
+         berisi item lama yang diambil sebelum tulisan antrean selesai.
+         Selama tiket masih bisa diedit, pertahankan rincian lokal yang
+         sudah disinkronkan oleh antrean tersebut. */
+      const lokal = tiketById(t.id);
+      const catatan = _catatanAutosaveBiaya.get(t.id);
+      if (lokal && barisBisaDiedit(lokal.status) && catatan) {
+        segar.items = lokal.items.map(it => ({ ...it }));
+      }
+      gantiTiketLokal(segar);
       state.sedangMemproses = false;
       state.modal = null;
       state.modalDraft = null;

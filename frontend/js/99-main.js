@@ -27,7 +27,7 @@ async function mulai() {
   render();
 
   window.addEventListener('beforeunload', (ev) => {
-    if (adaPerubahanDraftF3()) {
+    if (adaPerubahanDraftF3() || adaPerubahanBiayaBelumTersimpan_()) {
       ev.preventDefault();
       ev.returnValue = '';
     }

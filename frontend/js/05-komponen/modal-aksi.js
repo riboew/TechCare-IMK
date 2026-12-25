@@ -73,6 +73,8 @@ async function jalankanModal(aksi) {
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {
       try {
+        const hasilSimpan = await pastikanBiayaTersimpan_(t.id);
+        if (!hasilSimpan.ok) throw new Error(hasilSimpan.pesan || 'Rincian biaya belum tersimpan.');
         gantiTiketLokal(await api.tiket.updateStatus(t.id, AKSI.MULAI));
         state.sedangMemproses = false;
         state.modal = null;
@@ -95,7 +97,8 @@ async function jalankanModal(aksi) {
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {
       try {
-        if (t.items) await api.tiket.saveItems(t.id, t.items);
+        const hasilSimpan = await pastikanBiayaTersimpan_(t.id);
+        if (!hasilSimpan.ok) throw new Error(hasilSimpan.pesan || 'Rincian biaya belum tersimpan.');
         gantiTiketLokal(await api.tiket.updateStatus(t.id, AKSI.TERBITKAN));
         state.sedangMemproses = false;
         state.modal = null;
@@ -146,8 +149,16 @@ async function jalankanModal(aksi) {
     const btn = $('[data-modal-aksi="batalkan"]');
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
     setTimeout(async () => {
+      let menahanBiaya = false;
       try {
+        /* Pembatalan membuat biaya terkunci. Pastikan versi terbaru sudah
+           diterima database lebih dulu, lalu tahan antrean supaya timer
+           autosave tidak menulis sesudah status berubah. */
+        const hasilSimpan = await pastikanBiayaTersimpan_(t.id);
+        if (!hasilSimpan.ok) throw new Error(hasilSimpan.pesan || 'Rincian biaya belum tersimpan.');
+        menahanBiaya = await tahanAutosaveBiaya_(t.id);
         gantiTiketLokal(await api.tiket.updateStatus(t.id, AKSI.BATALKAN, { alasan, alasanKode: d.alasanPilih || null }));
+        if (menahanBiaya) bersihkanCatatanSimpanBiaya_(t.id);
         state.sedangMemproses = false;
         state.modal = null;
         state.modalDraft = null;
@@ -157,6 +168,7 @@ async function jalankanModal(aksi) {
         toast(`${t.id} dibatalkan dan masuk Riwayat Selesai.`, 'warn');
       } catch (err) {
         state.sedangMemproses = false;
+        if (menahanBiaya) lanjutkanAutosaveBiaya_(t.id);
         toast(err.message || 'Gagal membatalkan tiket', 'err');
         tutupModal();
       }

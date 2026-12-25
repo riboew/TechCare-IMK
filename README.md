@@ -9,6 +9,7 @@ Aplikasi ini bisa dicoba di [techcareimk.netlify.app](https://techcareimk.netlif
 - Antrean servis dengan enam status: Pemeriksaan, Menunggu Konfirmasi, Sedang Dikerjakan, Siap Diambil, Sudah Diambil, dan Dibatalkan.
 - Data pelanggan, unit, keluhan, kelengkapan, dan nomor WhatsApp.
 - Rincian biaya dan lembar tagihan servis, ditambah dokumen cetak untuk tanda terima, kuitansi, dan surat pengembalian unit.
+- Rincian biaya tersimpan otomatis setelah berhenti mengetik. Perubahan yang valid disimpan berurutan tanpa menimpa ketikan yang lebih baru; draf yang belum lengkap atau gagal disimpan ditandai dan menahan aksi status sampai berhasil. Pindah halaman dan keluar akun meminta konfirmasi bila masih ada perubahan, dan halaman memperingatkan sebelum ditutup.
 - Pesan WhatsApp untuk estimasi, kabar unit siap diambil, dan kuitansi. Pesannya berupa teks, belum dilampiri berkas.
 - Riwayat tiket selesai dan dibatalkan, dengan pencarian, filter, dan ekspor rekap ke Excel.
 - Login memakai nama pengguna, termasuk alur lupa kata sandi lewat email. Sesi berakhir setelah 30 menit tanpa gerak mouse, scroll, atau sentuhan layar, dengan peringatan 2 menit sebelumnya. Draf Catat Pesanan Baru yang belum dikirim disimpan sementara saat sesi berakhir, lalu ditawarkan kembali setelah akun yang sama masuk dan data siap.
@@ -23,7 +24,7 @@ Semua data disimpan di Supabase, termasuk akun login. Aplikasi butuh internet da
 |---|---|---|
 | `frontend/` | Seluruh sumber aplikasi | Saat mengubah tampilan atau perilaku |
 | `frontend/css/` | 15 file gaya, bernomor sesuai urutan muat | Saat mengubah warna, ukuran, tata letak, animasi |
-| `frontend/js/` | 51 file logika, dikelompokkan per lapisan | Saat mengubah perilaku |
+| `frontend/js/` | 52 file logika, dikelompokkan per lapisan | Saat mengubah perilaku |
 | `database/` | Skema SQL (migrasi) dan catatan database | Saat menyiapkan atau mengubah database Supabase |
 | `tools/` | Skrip penggabung untuk `BUAT-DEMO.bat` | Jarang. Hanya kalau cara penggabungan berubah |
 | `dist/` | Hasil gabungan, siap dibagikan. **Tidak ikut git** | Saat mengirim ke orang lain |
@@ -77,6 +78,7 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 | Reaksi sebuah tombol | `js/07-inti/events-klik-*.js` |
 | Pindah layar, keluar akun | `js/07-inti/router.js` |
 | Simpan dan pulihkan draf F3 saat sesi berakhir | `js/07-inti/draf-pemulihan.js` |
+| Simpan otomatis rincian biaya F5 dan antrean perubahannya | `js/07-inti/autosave-biaya.js` |
 | Judul halaman dan tombol atas | `js/07-inti/shell.js` |
 | Ketik, pilih, Enter, Esc | `js/07-inti/events-lain.js` |
 

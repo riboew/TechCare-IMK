@@ -154,6 +154,18 @@
   padding-left: 0;
   padding-right: 0;
 }
+/* Simpan otomatis rincian biaya: status kecil di kepala kartu, bukan
+   tombol simpan tambahan. */
+.simpan-biaya {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: var(--sp-2); flex-wrap: wrap;
+  font-size: var(--fs-sm); color: var(--w-text-3);
+}
+.simpan-biaya[data-status="tersimpan"] { color: var(--w-green-text); }
+.simpan-biaya[data-status="gagal"] { color: var(--w-red-text); }
+.simpan-biaya[data-status="tidakLengkap"] { color: var(--w-amber-text); }
+.simpan-biaya__coba { height: auto; min-height: 26px; padding: 2px var(--sp-2); }
+
 .cell-item {
   width: 100%; min-height: 34px;
   border: 1px solid transparent; border-radius: var(--r-sm);
