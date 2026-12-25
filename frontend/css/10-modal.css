@@ -30,10 +30,10 @@
 .modal--aksen-merah { border-top-color: var(--w-red); }
 .modal--aksen-netral { border-top-color: var(--w-sand); }
 
-/* Grid 3 kolom sejajar untuk filter tahun/bulan/tanggal */
+/* Muat tiga pilihan bila ruang cukup; susun satu kolom pada layar sempit. */
 .filter-tanggal-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: var(--sp-3);
   align-items: end;
 }

@@ -149,10 +149,13 @@
 .tabel-rincian-biaya td {
   padding: var(--sp-2) var(--sp-2);
 }
+.tabel-rincian-biaya th:first-child,
+.tabel-rincian-biaya td:first-child {
+  padding-left: var(--sp-5);
+}
 .tabel-rincian-biaya th:last-child,
 .tabel-rincian-biaya td:last-child {
-  padding-left: 0;
-  padding-right: 0;
+  padding-right: var(--sp-5);
 }
 /* Simpan otomatis rincian biaya: status kecil di kepala kartu, bukan
    tombol simpan tambahan. */
@@ -164,7 +167,7 @@
 .simpan-biaya[data-status="tersimpan"] { color: var(--w-green-text); }
 .simpan-biaya[data-status="gagal"] { color: var(--w-red-text); }
 .simpan-biaya[data-status="tidakLengkap"] { color: var(--w-amber-text); }
-.simpan-biaya__coba { height: auto; min-height: 26px; padding: 2px var(--sp-2); }
+.simpan-biaya__coba { height: auto; min-height: 44px; padding: 2px var(--sp-2); }
 
 .cell-item {
   width: 100%; min-height: 34px;
@@ -183,7 +186,7 @@
 }
 .cell-money:focus { outline: none; border-color: var(--w-brand); box-shadow: var(--focus-ring); }
 .btn-del {
-  width: 28px; height: 28px; border-radius: var(--r-sm);
+  width: 44px; height: 44px; border-radius: var(--r-sm);
   border: 1px solid transparent; background: transparent;
   color: var(--w-text-3); font-size: var(--fs-md); line-height: 1;
   display: inline-grid; place-items: center;
@@ -193,9 +196,10 @@
 .btn-del:hover { background: var(--w-red-soft); color: var(--w-red-text); border-color: var(--w-red-border); }
 .btn-del:active { transform: scale(0.92); }
 .btn-del--confirm {
-  width: 62px;
-  height: 28px;
-  padding: 0 4px;
+  width: auto;
+  min-width: 62px;
+  height: 44px;
+  padding: 0 var(--sp-2);
   background: var(--w-red); color: var(--w-text-inv);
   border: 1px solid var(--w-red-dark); border-radius: var(--r-sm);
   font-size: var(--fs-label); font-weight: var(--fw-semi);
@@ -251,4 +255,3 @@
 }
 .locked-bar--paid { background: var(--w-green-soft); border-color: var(--w-green-border); color: var(--w-green-text); }
 .locked-bar--void { background: var(--w-red-soft); border-color: var(--w-red-border); color: var(--w-red-text); }
-

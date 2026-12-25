@@ -58,7 +58,7 @@ function renderF5() {
             <div class="card-head">
               <div>
                 <h2 id="lbl-rincian">Rincian Biaya</h2>
-                <p class="field-hint">${t.items.length} baris · ${esc(TEKS.f5Hint)}</p>
+                <p class="field-hint">${t.items.length} baris · ${bisaBaris ? esc(TEKS.f5Hint) : 'Total dihitung otomatis.'}</p>
               </div>
               ${bisaBaris ? htmlStatusSimpanBiaya_(t) : ''}
             </div>
