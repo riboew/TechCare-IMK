@@ -9,10 +9,12 @@ Aplikasi ini bisa dicoba di [techcareimk.netlify.app](https://techcareimk.netlif
 - Antrean servis dengan enam status: Pemeriksaan, Menunggu Konfirmasi, Sedang Dikerjakan, Siap Diambil, Sudah Diambil, dan Dibatalkan.
 - Data pelanggan, unit, keluhan, kelengkapan, dan nomor WhatsApp.
 - Rincian biaya dan lembar tagihan servis, ditambah dokumen cetak untuk tanda terima, kuitansi, dan surat pengembalian unit.
-- Rincian biaya tersimpan otomatis setelah berhenti mengetik. Perubahan yang valid disimpan berurutan tanpa menimpa ketikan yang lebih baru; draf yang belum lengkap atau gagal disimpan ditandai dan menahan aksi status sampai berhasil. Pindah halaman dan keluar akun meminta konfirmasi bila masih ada perubahan, dan halaman memperingatkan sebelum ditutup.
-- Pesan WhatsApp untuk estimasi, kabar unit siap diambil, dan kuitansi. Pesannya berupa teks, belum dilampiri berkas.
+- Rincian biaya tersimpan otomatis setelah berhenti mengubah isian (jeda 800 ms). Perubahan yang valid disimpan berurutan tanpa menimpa ketikan yang lebih baru; isian yang belum lengkap atau gagal disimpan ditandai dan menahan aksi status sampai berhasil. Pengguna diminta konfirmasi sebelum meninggalkan F3 yang masih berisi atau membuang perubahan biaya F5 yang tertunda, dan browser memperingatkan sebelum halaman dimuat ulang atau ditutup. Saat keluar akun secara manual, rincian yang tertunda dicoba disimpan lebih dulu; bila gagal, pengguna tetap masuk.
+- Selama pembuatan pesanan, konfirmasi perubahan status, atau simpan hasil edit tiket sedang diproses, tombol dan kontrol dialog dikunci, dialog tidak bisa ditutup, dan aksi ganda diabaikan. Aturan transisi status, syarat minimal satu item berharga untuk pengajuan, total di atas Rp 0 untuk penerbitan tagihan, dan penguncian rincian biaya sejak Sedang Dikerjakan juga ditegakkan oleh fungsi database.
+- Pesan WhatsApp untuk tanda terima, estimasi, kabar unit siap diambil, dan kuitansi. Pesannya berupa teks, belum dilampiri berkas.
 - Riwayat tiket selesai dan dibatalkan, dengan pencarian, filter, dan ekspor rekap ke Excel.
-- Login memakai nama pengguna, termasuk alur lupa kata sandi lewat email. Sesi berakhir setelah 30 menit tanpa gerak mouse, scroll, atau sentuhan layar, dengan peringatan 2 menit sebelumnya. Draf Catat Pesanan Baru yang belum dikirim disimpan sementara saat sesi berakhir, lalu ditawarkan kembali setelah akun yang sama masuk dan data siap.
+- Login memakai nama pengguna, termasuk alur lupa kata sandi lewat email. Sesi berakhir setelah 30 menit tanpa aktivitas, dengan peringatan 2 menit sebelumnya. Keyboard, klik, gerakan mouse, scroll, dan sentuhan memperpanjang sesi selama peringatan belum tampil; setelah peringatan tampil, hanya tombol Tetap Masuk yang memperpanjang sesi.
+- Draf Catat Pesanan Baru yang belum dikirim disimpan sementara saat sesi berakhir karena waktu, terikat ke akun yang sedang masuk, dan berlaku sampai 24 jam. Setelah akun yang sama masuk kembali dan data siap, draf ditawarkan untuk dipulihkan.
 
 Semua data disimpan di Supabase, termasuk akun login. Aplikasi butuh internet dan tidak punya data contoh, mode offline, atau halaman pendaftaran akun.
 
@@ -70,7 +72,7 @@ Isi `frontend/js/` dibagi tujuh lapisan. Nomor di depan folder adalah urutan mua
 | Alamat project dan kunci Supabase | `js/00-config.js` |
 | Batas panjang isian, harga, dan batas waktu sesi | `js/01-data/limits.js` |
 | Timer sesi dan peringatan sebelum keluar | `js/04-services/sesi.js` |
-| Aturan perpindahan status tiket | `js/04-services/workflow.js` |
+| Aturan perpindahan status tiket | `js/04-services/workflow.js` dan fungsi `ubah_status_tiket` di database (migrasi 005 atau migrasi lanjutannya) |
 | Semua akses data (satu-satunya pintu) | `js/04-services/api.js` |
 | Bentuk tabel dan aturan database | `database/migrations/` |
 | Nomor WhatsApp dan template pesan | `js/02-utils/wa.js` |
@@ -95,7 +97,7 @@ Bagian ini menunjukkan file mana saja yang ikut tersentuh kalau ada perubahan be
 | **Layar baru** | `js/06-layar/` file baru, `css/` file baru, `js/07-inti/render.js` daftar layar, `index.html` dua baris |
 | **Modal baru** | `js/05-komponen/modal-*.js` file baru, `js/05-komponen/modal-gambar.js` tabel pemilih, `index.html` satu baris |
 | **Entitas data baru** (sparepart, supplier) | `js/01-data/` file baru, `js/04-services/workflow.js` aturan, `index.html` satu baris, layar yang menampilkannya |
-| **Aturan status tiket berubah** | `js/01-data/status.js` urutan dan label, `js/04-services/workflow.js` syarat transisi, layar F4, F5, F6 ikut menyesuaikan |
+| **Aturan status tiket berubah** | `js/01-data/status.js` urutan dan label, `js/04-services/workflow.js` syarat transisi, fungsi `ubah_status_tiket` dan `simpan_item_biaya` di database (buat migrasi baru, jangan ubah migrasi lama), layar F4, F5, F6 ikut menyesuaikan |
 | **Teks template WhatsApp** | `js/02-utils/wa.js` |
 | **Tombol atau aksi baru** | Layar terkait, `js/07-inti/events-klik-*.js` kelompok yang cocok, `index.html` kalau ada file baru |
 | **Warna atau jarak global** | `css/00-tokens.css`. Jangan menulis nilai warna langsung di file lain |
@@ -147,7 +149,7 @@ Jalankan `BUAT-DEMO.bat` di folder ini, lalu tunggu sampai muncul tulisan `Berha
 dist/TechCare-Demo.html
 ```
 
-File itu berisi seluruh CSS dan JavaScript di dalam dirinya sendiri. Kirim file itu sendirian lewat WhatsApp atau Google Drive. Orang yang menerimanya tinggal membuka file itu dan aplikasinya langsung jalan.
+File itu berisi seluruh CSS dan JavaScript di dalam dirinya sendiri. Kirim file itu sendirian lewat WhatsApp atau Google Drive. Orang yang menerimanya tinggal membuka file itu, tetapi tetap butuh internet dan akun login.
 
 Jangan edit file di dalam `dist/`. Setiap kali `BUAT-DEMO.bat` dijalankan, isinya ditimpa.
 
@@ -162,7 +164,10 @@ Aplikasi ini **selalu** memakai database. Tidak ada mode kedua.
 1. Buat project di [app.supabase.com](https://app.supabase.com), tunggu
    sampai selesai provisioning.
 2. Buka **SQL Editor**, jalankan file di `database/migrations/` **berurutan**
-   dari `001` sampai `004`. Urutan dan penjelasannya di `database/README.md`.
+   dari `001` sampai `005`. Migrasi `005_kunci_alur_dan_biaya.sql` wajib
+   dijalankan agar aturan transisi status, validasi total, dan penguncian
+   rincian biaya juga ditegakkan di database. Urutan dan penjelasannya di
+   `database/README.md`.
 3. Buat akun login lewat **Supabase Dashboard → Authentication → Users**.
    Isi metadata `username` saat membuat akun. Aplikasi **tidak punya
    pendaftaran**; akun baru hanya dibuat lewat dashboard. Detailnya ada di
@@ -170,8 +175,10 @@ Aplikasi ini **selalu** memakai database. Tidak ada mode kedua.
 4. Isi `frontend/js/00-config.js`:
    - `supabaseUrl` — Settings → Data API → Project URL
    - `supabaseAnonKey` — Settings → API Keys → publishable / anon
-5. Buka `frontend/index.html`. Kalau konfigurasi kosong, layar akan bilang
-   "Database belum dikonfigurasi" — bukan menampilkan data palsu.
+5. Buka `frontend/index.html`. Kalau konfigurasi kosong, percobaan masuk
+   akan gagal dengan pesan "Layanan belum siap. Muat ulang halaman. Kalau
+   masih gagal, hubungi admin." Petunjuk konfigurasi yang terperinci hanya
+   ditulis ke Console browser; pengguna tidak diberi data palsu.
 
 ### Yang perlu diingat
 
