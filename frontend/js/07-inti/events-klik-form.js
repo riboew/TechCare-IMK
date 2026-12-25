@@ -24,6 +24,7 @@ function klikForm(target, ev) {
         const yakin = window.confirm('Isian Catat Pesanan Baru belum disimpan. Yakin ingin membatalkan?');
         if (!yakin) return true;
       }
+      hapusDrafF3Tersimpan_(state.pengguna);
       state.draft = null;
       go('F2');
       toast('Isian dibatalkan dan tidak disimpan.', 'info');

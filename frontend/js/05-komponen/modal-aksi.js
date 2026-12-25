@@ -33,6 +33,7 @@ async function jalankanModal(aksi) {
         /* Masukkan ke daftar layar. Tanpa ini, F4 dibuka dengan id yang
            belum dikenal dan layarnya kosong. */
         gantiTiketLokal(tiket);
+        hapusDrafF3Tersimpan_(state.pengguna);
         state.sedangMemproses = false;
         state.modal = null;
         state.modalDraft = null;

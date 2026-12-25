@@ -53,6 +53,13 @@ async function keluar(sebab) {
     if (!yakin) return;
   }
 
+  let caraSimpanDraf = null;
+  if (sebab === 'sesiHabis') {
+    caraSimpanDraf = simpanDrafF3SebelumKeluar_();
+  } else {
+    hapusDrafF3Tersimpan_(penggunaKeluar);
+  }
+
   /* Sesi harus ditutup di DATABASE juga, bukan cuma di browser.
      Tanpa ini, sessionStorage terhapus tapi sesi Supabase masih hidup,
      dan halaman yang di-refresh akan langsung masuk lagi sendiri. */
@@ -90,16 +97,21 @@ async function keluar(sebab) {
   state.sidebarMobileTerbuka = false;
   kosongkanTiket();
   go('F1');
+  const pesanDraf = caraSimpanDraf === 'lokal'
+    ? ' Draf Catat Pesanan Baru disimpan di browser ini dan dapat dipulihkan setelah masuk kembali.'
+    : caraSimpanDraf === 'memori'
+      ? ' Draf Catat Pesanan Baru disimpan sementara di memori tab ini dan dapat dipulihkan selama halaman tidak dimuat ulang atau ditutup.'
+      : '';
   if (sebab === 'sesiHabis') {
     state.lupaSandi = {
       ...buatLupaSandiAwal_(),
-      pesan: 'Sesi berakhir karena tidak ada aktivitas. Silakan masuk lagi.'
+      pesan: 'Sesi berakhir karena tidak ada aktivitas. Silakan masuk lagi.' + pesanDraf
     };
     state.draft = { username: penggunaKeluar || '', password: '', error: {} };
     render();
     toast('Sesi berakhir karena tidak ada aktivitas.', 'info');
   } else if (sebab === 'keluarSesi') {
-    toast('Sesi ditutup. Silakan masuk lagi.', 'info');
+    toast('Sesi ditutup. Silakan masuk lagi.' + pesanDraf, 'info');
   } else {
     toast('Anda sudah keluar. Silakan masuk lagi.', 'info');
   }

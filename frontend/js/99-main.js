@@ -98,6 +98,10 @@ async function mulai() {
     render();
   }
 
+  if (state.masuk && state.pengguna && !state.galatData) {
+    tawarkanDrafF3Tersimpan_(state.pengguna);
+  }
+
   /* Handle debug di Console browser. Berguna saat demo: buka Console,
      ketik __TC__.state untuk melihat isi data saat itu. */
   window.__TC__ = {
