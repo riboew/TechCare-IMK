@@ -16,6 +16,15 @@ Semua migrasi dijalankan di **SQL Editor → + New query → paste → Run**.
 | 2 | `migrations/002_fungsi.sql` | nomor tiket, ubah status, simpan item, profil, cari email |
 | 3 | `migrations/003_trigger.sql` | trigger otomatis, isi profil akun yang sudah ada, bersihkan trigger lain di auth.users |
 | 4 | `migrations/004_rls.sql` | RLS + policy + hak akses |
+| 5 | `migrations/005_kunci_alur_dan_biaya.sql` | tegakkan transisi status, validasi biaya, dan kunci rincian biaya di database |
+
+`005_kunci_alur_dan_biaya.sql` wajib dijalankan setelah `001` sampai `004`.
+File ini mengganti fungsi `ubah_status_tiket` dan `simpan_item_biaya` dari
+`002_fungsi.sql` tanpa membuat tabel atau mengubah data. Database menolak
+perpindahan status di luar alur, pengajuan tanpa item berharga di atas Rp 0,
+penerbitan tagihan dengan total Rp 0, dan perubahan rincian biaya pada tiket
+berstatus 3 atau lebih. Nomor tiket tetap dibuat oleh database sebagai nilai
+bawaan kolom `id`.
 
 Semua file migrasi **idempoten**: aman dijalankan berulang, tidak menghapus
 data yang sudah ada.
@@ -52,7 +61,7 @@ Buat file baru bernomor lanjut, **jangan ubah file lama**. File lama adalah
 sejarah; mengubahnya membuat database kamu dan database orang lain berbeda.
 
 ```
-migrations/005_tambah_kolom_garansi.sql
+migrations/006_tambah_kolom_garansi.sql
 ```
 
 Setelah itu, sesuaikan kode aplikasi. Daftarnya:
@@ -61,7 +70,7 @@ Setelah itu, sesuaikan kode aplikasi. Daftarnya:
 |---|---|
 | Nama kolom | `frontend/js/04-services/api.js` → `dariBaris()` |
 | Tabel/relasi baru | `api.js` → `PILIH_TIKET` dan `getAll()` |
-| Aturan status | `frontend/js/04-services/workflow.js` |
+| Aturan status | `frontend/js/04-services/workflow.js` dan fungsi database `ubah_status_tiket` (buat migrasi baru untuk mengubahnya) |
 | Bentuk nomor tiket | `002_fungsi.sql` (fungsi `buat_nomor_tiket`) |
 
 Nomor tiket dibuat **hanya** di database, sebagai nilai bawaan kolom `id`.

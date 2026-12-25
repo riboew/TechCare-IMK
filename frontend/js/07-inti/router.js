@@ -24,9 +24,21 @@ function adaPerubahanDraftF3() {
 
 function go(layar, opsi) {
   const o = opsi || {};
+  if (state.sedangMemproses) return false;
   if (state.layar === 'F3' && layar !== 'F3' && adaPerubahanDraftF3()) {
-    const yakin = window.confirm('Data formulir pendaftaran belum disimpan. Yakin ingin meninggalkan halaman ini?');
-    if (!yakin) return;
+    const yakin = window.confirm('Isian Catat Pesanan Baru belum disimpan. Yakin ingin meninggalkan halaman ini?');
+    if (!yakin) return false;
+  }
+  if (state.layar === 'F5' && adaBiayaBelumTersimpan_(state.tiketId) &&
+      (layar !== 'F5' || (o.tiketId !== undefined && o.tiketId !== state.tiketId))) {
+    const catatan = _catatanAutosaveBiaya.get(state.tiketId);
+    if (catatan && catatan.janji) {
+      toast('Rincian biaya masih disimpan. Tunggu sampai selesai sebelum meninggalkan halaman.', 'warn');
+      return false;
+    }
+    const yakin = window.confirm('Rincian biaya terakhir belum tersimpan. Yakin ingin meninggalkan halaman ini? Perubahan yang belum tersimpan akan dibuang.');
+    if (!yakin) return false;
+    buangPerubahanBiaya_(state.tiketId);
   }
   state.barisKonfirmasiHapus = null;
   if (o.tiketId !== undefined && o.tiketId !== state.tiketId) {
@@ -41,14 +53,50 @@ function go(layar, opsi) {
   state.layar = layar;
   render();
   if (!o.jagaScroll) window.scrollTo(0, 0);
+  return true;
 }
 
 async function keluar(sebab) {
+  if (state.sedangMemproses) return;
   const dariSesi = sebab === 'sesiHabis' || sebab === 'keluarSesi';
   const penggunaKeluar = state.pengguna;
   if (!dariSesi && state.layar === 'F3' && adaPerubahanDraftF3()) {
-    const yakin = window.confirm('Data formulir pendaftaran belum disimpan. Yakin ingin keluar?');
+    const yakin = window.confirm('Isian Catat Pesanan Baru belum disimpan. Yakin ingin keluar?');
     if (!yakin) return;
+  }
+
+  let biayaGagalDisimpan = false;
+  if (adaPerubahanBiayaBelumTersimpan_()) {
+    state.sedangMemproses = true;
+    let hasilSimpan;
+    try {
+      hasilSimpan = await pastikanSemuaBiayaTersimpan_();
+    } catch (err) {
+      hasilSimpan = { ok: false, pesan: err && err.message ? err.message : 'Rincian biaya belum tersimpan.' };
+    }
+    if (!hasilSimpan.ok) {
+      if (sebab !== 'sesiHabis') {
+        state.sedangMemproses = false;
+        /* Tombol "Keluar Sekarang" menutup peringatan sesi lebih dulu.
+           Kalau penyimpanan gagal, pengguna tetap masuk dan perlu waktu
+           untuk memperbaiki draf, bukan langsung ditutup paksa oleh timer. */
+        if (sebab === 'keluarSesi') mulaiSisaWaktuSesi_(true);
+        render();
+        toast(hasilSimpan.pesan || 'Rincian biaya belum tersimpan. Anda tetap masuk agar perubahan tidak hilang.', 'err');
+        return;
+      }
+      biayaGagalDisimpan = true;
+      await buangSemuaPerubahanBiaya_();
+    }
+    state.sedangMemproses = false;
+  }
+  bersihkanSemuaCatatanSimpanBiaya_();
+
+  let caraSimpanDraf = null;
+  if (sebab === 'sesiHabis') {
+    caraSimpanDraf = simpanDrafF3SebelumKeluar_();
+  } else {
+    hapusDrafF3Tersimpan_(penggunaKeluar);
   }
 
   /* Sesi harus ditutup di DATABASE juga, bukan cuma di browser.
@@ -88,16 +136,22 @@ async function keluar(sebab) {
   state.sidebarMobileTerbuka = false;
   kosongkanTiket();
   go('F1');
+  const pesanDraf = caraSimpanDraf === 'lokal'
+    ? ' Draf Catat Pesanan Baru disimpan di browser ini dan dapat dipulihkan setelah masuk kembali.'
+    : caraSimpanDraf === 'memori'
+      ? ' Draf Catat Pesanan Baru disimpan sementara di memori tab ini dan dapat dipulihkan selama halaman tidak dimuat ulang atau ditutup.'
+      : '';
   if (sebab === 'sesiHabis') {
     state.lupaSandi = {
       ...buatLupaSandiAwal_(),
-      pesan: 'Sesi berakhir karena tidak ada aktivitas. Silakan masuk lagi.'
+      pesan: 'Sesi berakhir karena tidak ada aktivitas. Silakan masuk lagi.' + pesanDraf +
+        (biayaGagalDisimpan ? ' Perubahan rincian biaya terakhir tidak dapat disimpan.' : '')
     };
     state.draft = { username: penggunaKeluar || '', password: '', error: {} };
     render();
     toast('Sesi berakhir karena tidak ada aktivitas.', 'info');
   } else if (sebab === 'keluarSesi') {
-    toast('Sesi ditutup. Silakan masuk lagi.', 'info');
+    toast('Sesi ditutup. Silakan masuk lagi.' + pesanDraf, 'info');
   } else {
     toast('Anda sudah keluar. Silakan masuk lagi.', 'info');
   }

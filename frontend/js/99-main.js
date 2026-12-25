@@ -27,7 +27,7 @@ async function mulai() {
   render();
 
   window.addEventListener('beforeunload', (ev) => {
-    if (adaPerubahanDraftF3()) {
+    if (adaPerubahanDraftF3() || adaPerubahanBiayaBelumTersimpan_()) {
       ev.preventDefault();
       ev.returnValue = '';
     }
@@ -96,6 +96,10 @@ async function mulai() {
   } finally {
     state.memuat = false;
     render();
+  }
+
+  if (state.masuk && state.pengguna && !state.galatData) {
+    tawarkanDrafF3Tersimpan_(state.pengguna);
   }
 
   /* Handle debug di Console browser. Berguna saat demo: buka Console,

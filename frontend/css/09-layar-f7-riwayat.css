@@ -158,8 +158,8 @@
   gap: var(--sp-1);
 }
 .page-btn {
-  min-width: 36px;
-  height: 36px;
+  min-width: 44px;
+  height: 44px;
   padding: 0 var(--sp-2);
   display: inline-flex;
   align-items: center;
@@ -205,4 +205,3 @@
 .link-view:hover { background: var(--w-surface-2); border-color: var(--w-brand); }
 .link-view:active { transform: translateY(1px); }
 .alasan-kecil { display: block; font-size: var(--fs-xs); color: var(--w-text-3); margin-top: 2px; }
-

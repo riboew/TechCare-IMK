@@ -60,6 +60,7 @@ function ikatEventLain() {
   }, 300);
 
   document.addEventListener('input', (ev) => {
+    if (state.sedangMemproses) return;
     const el = ev.target;
 
     if (el.id === 'inp-cari' || el.id === 'inp-cari-riwayat') {
@@ -119,26 +120,36 @@ function ikatEventLain() {
     if (el.matches('[data-item-harga]')) {
       const t = tiketAktif_();
       if (!t || !barisBisaDiedit(t.status)) return;
+      const catatan = siapkanAutosaveBiaya_(t);
+      if (!catatan || catatan.dihentikan) return;
       t.items[Number(el.getAttribute('data-item-harga'))].harga = parseHarga(el.value);
       segarkanTotal();
+      catatPerubahanBiaya_(t);
       return;
     }
     if (el.matches('[data-item-nama]')) {
       const t = tiketAktif_();
       if (!t || !barisBisaDiedit(t.status)) return;
+      const catatan = siapkanAutosaveBiaya_(t);
+      if (!catatan || catatan.dihentikan) return;
       t.items[Number(el.getAttribute('data-item-nama'))].nama = el.value;
+      catatPerubahanBiaya_(t);
       return;
     }
   });
 
   document.addEventListener('change', (ev) => {
+    if (state.sedangMemproses) return;
     const el = ev.target;
 
     if (el.matches('[data-item-jenis]')) {
       const t = tiketAktif_();
       if (!t || !barisBisaDiedit(t.status)) return;
+      const catatan = siapkanAutosaveBiaya_(t);
+      if (!catatan || catatan.dihentikan) return;
       t.items[Number(el.getAttribute('data-item-jenis'))].jenis = el.value;
       segarkanTotal();
+      catatPerubahanBiaya_(t);
       return;
     }
 
@@ -233,6 +244,10 @@ function ikatEventLain() {
   }, true);
 
   document.addEventListener('keydown', (ev) => {
+    if (state.sedangMemproses) {
+      if (ev.key === 'Escape') ev.preventDefault();
+      return;
+    }
     if (sesiSedangPeringatan_() && ev.key === 'Escape') {
       ev.preventDefault();
       return;

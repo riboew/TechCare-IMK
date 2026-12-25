@@ -73,7 +73,7 @@ function renderF2() {
                   data-testid="btn-filter-kategori">
             ${ikonFilter("btn-icon")}
             <span class="btn-filter-label">Kategori</span>
-            ${state.filterKategori ? `<span class="badge-filter-count">${esc(state.filterKategori)}</span>` : ''}
+            ${state.filterKategori ? '<span class="badge-filter-count" aria-hidden="true">1</span>' : ''}
           </button>
           ${state.filterKategori ? `
             <button class="btn btn--ghost btn--sm btn--reset-filter" type="button" data-reset-kategori-f2 aria-label="Hapus filter kategori">

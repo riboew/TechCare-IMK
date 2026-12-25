@@ -9,6 +9,7 @@ function renderF5() {
 
   const status = t.status;
   const bisaBaris = barisBisaDiedit(status);
+  if (bisaBaris) siapkanAutosaveBiaya_(t);
   const bisaBatal = bisaDibatalkan(status);
   const total = hitungTotal(t.items);
   const terkunci = dataTerkunci(status);
@@ -57,8 +58,9 @@ function renderF5() {
             <div class="card-head">
               <div>
                 <h2 id="lbl-rincian">Rincian Biaya</h2>
-                <p class="field-hint">${t.items.length} baris · ${esc(TEKS.f5Hint)}</p>
+                <p class="field-hint">${t.items.length} baris · ${bisaBaris ? esc(TEKS.f5Hint) : 'Total dihitung otomatis.'}</p>
               </div>
+              ${bisaBaris ? htmlStatusSimpanBiaya_(t) : ''}
             </div>
             <div class="table-wrap">${tabelRincian(t, bisaBaris)}</div>
             ${bisaBaris ? `

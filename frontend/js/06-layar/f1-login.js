@@ -487,6 +487,7 @@ function aksiLogin(ev) {
       mulaiSisaWaktuSesi_(true);
       go('F2');
       toast(`Selamat datang, ${u}.`);
+      tawarkanDrafF3Tersimpan_(u);
     } catch (err) {
       state.sedangMemproses = false;
       state.draft = { username: u, password: p, error: { form: err.message || 'Nama pengguna atau kata sandi salah.' } };

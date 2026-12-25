@@ -21,6 +21,9 @@
 function ikatEvent() {
   document.addEventListener('click', (ev) => {
     const target = ev.target;
+    /* Saat request berjalan, seluruh klik ditahan di satu pintu. Ini juga
+       mencegah handler mengubah filter/pencarian sebelum router menolak go(). */
+    if (state.sedangMemproses) return;
 
     if (klikKerangka(target, ev)) return;
     if (klikAntrean(target, ev)) return;

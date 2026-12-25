@@ -149,6 +149,7 @@ function formModalD(d, t) {
 }
 
 function simpanEditModal(t) {
+  if (state.sedangMemproses) return;
   const d = state.modalDraft;
   if (!d) return;
 
@@ -197,6 +198,7 @@ function simpanEditModal(t) {
   }
 
   state.sedangMemproses = true;
+  kunciKontrolModal_();
   const btn = $('[data-modal-aksi="simpan-edit"]');
   if (btn) {
     btn.disabled = true;
@@ -206,7 +208,18 @@ function simpanEditModal(t) {
 
   setTimeout(async () => {
     try {
-      gantiTiketLokal(await api.tiket.update(t.id, d));
+      const segar = await api.tiket.update(t.id, d);
+      /* api.tiket.update() mengambil ulang tiket dari database, sedangkan
+         rincian biaya punya antrean simpan sendiri. Jawaban update bisa
+         berisi item lama yang diambil sebelum tulisan antrean selesai.
+         Selama tiket masih bisa diedit, pertahankan rincian lokal yang
+         sudah disinkronkan oleh antrean tersebut. */
+      const lokal = tiketById(t.id);
+      const catatan = _catatanAutosaveBiaya.get(t.id);
+      if (lokal && barisBisaDiedit(lokal.status) && catatan) {
+        segar.items = lokal.items.map(it => ({ ...it }));
+      }
+      gantiTiketLokal(segar);
       state.sedangMemproses = false;
       state.modal = null;
       state.modalDraft = null;
@@ -215,6 +228,7 @@ function simpanEditModal(t) {
       toast('Data tiket diperbarui.', 'ok');
     } catch (err) {
       state.sedangMemproses = false;
+      bukaKunciKontrolModal_();
       if (btn) {
         btn.disabled = false;
         btn.classList.remove('is-loading');

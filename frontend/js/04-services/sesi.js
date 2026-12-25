@@ -4,11 +4,11 @@
    sesi.js - Batas waktu tidak aktif
    =====================================================================
 
-   Timer diperbarui oleh gerakan mouse, scroll, dan sentuhan layar selama
-   peringatan belum tampil. Setelah peringatan tampil, hanya tombol Tetap
-   Masuk yang memperpanjang sesi. Mengetik, mengklik, pindah jendela,
-   atau sekadar melihat layar tidak memperpanjang waktu. Kalau waktu acuan
-   sudah lewat lebih dari BATAS.Waktu, sesi ditutup. Waktu disimpan di
+   Timer diperbarui oleh gerakan mouse, klik, ketikan, scroll, dan sentuhan
+   layar selama peringatan belum tampil. Setelah peringatan tampil, hanya
+   tombol Tetap Masuk yang memperpanjang sesi. Pindah jendela atau sekadar
+   melihat layar tidak memperpanjang waktu. Kalau waktu acuan sudah lewat
+   dari BATAS.Waktu, sesi ditutup. Waktu disimpan di
    localStorage, jadi menutup tab atau menidurkan laptop tidak
    menghentikan hitungannya.
 
@@ -54,6 +54,10 @@ function catatAktivitasSesi_() {
   if (!_sesiWaktu.aktif) return;
   if (_sesiWaktu.menunggu || state.modalSesi) return;
   const sekarang = Date.now();
+  if (sekarang >= _sesiWaktu.terakhir + BATAS.Waktu) {
+    aturTimerSesi_();
+    return;
+  }
   _sesiWaktu.terakhir = sekarang;
   if (sekarang - _sesiWaktu.simpanTerakhir >= 1000) {
     tulisWaktuSesi_(sekarang);
@@ -111,6 +115,17 @@ async function habiskanSesi_() {
 }
 
 function mulaiPantauSesi_() {
+  document.addEventListener('keydown', (ev) => {
+    if (!ev.isTrusted) return;
+    if (ev.key === 'Shift' || ev.key === 'Control' || ev.key === 'Alt' ||
+        ev.key === 'Meta' || ev.key === 'CapsLock' || ev.key === 'NumLock' ||
+        ev.key === 'ScrollLock') return;
+    catatAktivitasSesi_();
+  });
+  document.addEventListener('click', (ev) => {
+    if (!ev.isTrusted) return;
+    catatAktivitasSesi_();
+  });
   document.addEventListener('mousemove', (ev) => {
     const x = ev.clientX;
     const y = ev.clientY;
@@ -222,7 +237,7 @@ function gambarModalSesiHabis_(box, layer) {
   box.innerHTML = `
     <div class="modal-body">
       <h2 id="modal-title">Sesi akan berakhir</h2>
-      <p>Karena tidak ada gerakan mouse atau scroll, sesi akan berakhir dalam
+      <p>Karena tidak ada aktivitas, sesi akan berakhir dalam
         <strong class="sesi-hitung-mundur" data-sesi-hitung-mundur role="timer" aria-live="off">02.00</strong>.</p>
     </div>
     <div class="modal-foot">

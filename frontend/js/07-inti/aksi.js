@@ -50,7 +50,12 @@ function aksiStatus(aksi) {
 
   setTimeout(async () => {
     try {
-      if (a === AKSI.AJUKAN && t.items) await api.tiket.saveItems(t.id, t.items);
+      /* Jangan mengubah status sebelum snapshot terakhir sudah diterima
+         database. Kalau simpan otomatis gagal, biarkan pengguna di F5. */
+      if (a === AKSI.AJUKAN) {
+        const hasilSimpan = await pastikanBiayaTersimpan_(t.id);
+        if (!hasilSimpan.ok) throw new Error(hasilSimpan.pesan || 'Rincian biaya belum tersimpan.');
+      }
       gantiTiketLokal(await api.tiket.updateStatus(t.id, a));
       state.sedangMemproses = false;
       if (a === AKSI.AJUKAN) toast('Biaya diajukan. Status: Menunggu Konfirmasi.', 'ok');
@@ -94,7 +99,7 @@ function layarHilang(kode) {
   return kerangka('F2', 'Tiket tidak ditemukan', '', `
     <div class="empty">
       <strong>Tiket itu sudah tidak ada di antrean.</strong>
-      <p>Mungkin sudah dipindah ke Riwayat Selesai, atau halaman di-refresh sehingga data contoh kembali ke awal.</p>
+      <p>Mungkin sudah dipindah ke Riwayat Selesai.</p>
       <button class="btn btn--primary" data-go="F2">Kembali ke Pesanan Aktif</button>
     </div>`, {});
 }

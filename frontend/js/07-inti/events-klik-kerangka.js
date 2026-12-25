@@ -12,11 +12,20 @@ function klikKerangka(target, ev) {
       ev.preventDefault();
       const tujuan = goBtn.getAttribute('data-go');
       const tId = goBtn.getAttribute('data-tiket');
+      const semula = {
+        sidebarMobileTerbuka: state.sidebarMobileTerbuka,
+        masuk: state.masuk,
+        cariRiwayat: state.cariRiwayat,
+        cari: state.cari,
+        filter: state.filter
+      };
       state.sidebarMobileTerbuka = false;
       if (tujuan !== 'F1') state.masuk = true;
       if (tujuan === 'F7') { state.cariRiwayat = ''; }
       if (tujuan === 'F2') { state.cari = ''; state.filter = null; }
-      go(tujuan, tId ? { tiketId: tId, asal: state.layar } : {});
+      if (!go(tujuan, tId ? { tiketId: tId, asal: state.layar } : {})) {
+        Object.assign(state, semula);
+      }
       return true;
     }
 
@@ -24,11 +33,16 @@ function klikKerangka(target, ev) {
     if (sChip) {
       ev.preventDefault();
       const v = sChip.getAttribute('data-sidebar-chip');
+      const semula = {
+        filter: state.filter,
+        pageF2: state.pageF2,
+        sidebarMobileTerbuka: state.sidebarMobileTerbuka
+      };
       state.filter = v ? Number(v) : null;
       state.pageF2 = 1;
       state.sidebarMobileTerbuka = false;
       if (state.layar !== 'F2') {
-        go('F2');
+        if (!go('F2')) Object.assign(state, semula);
       } else {
         render();
       }
@@ -37,9 +51,13 @@ function klikKerangka(target, ev) {
 
     if (target.closest('[data-sidebar-kategori]')) {
       ev.preventDefault();
+      const sidebarSemula = state.sidebarMobileTerbuka;
       state.sidebarMobileTerbuka = false;
       if (state.layar !== 'F2') {
-        go('F2');
+        if (!go('F2')) {
+          state.sidebarMobileTerbuka = sidebarSemula;
+          return true;
+        }
       }
       bukaFilterKategoriModal();
       return true;

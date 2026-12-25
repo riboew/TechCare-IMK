@@ -9,6 +9,7 @@
    12. MODAL A / B / C / D / KELUAR
    ===================================================================== */
 function bukaModal(jenis) {
+  if (state.sedangMemproses) return;
   bukaModalSesiLain_();
   if (jenis === 'KELUAR' || jenis === 'LOGOUT') {
     bukaModalKeluar();
@@ -43,6 +44,9 @@ function bukaModal(jenis) {
 }
 
 function tutupModal() {
+  /* Request yang sudah dijadwalkan/dikirim tetap berjalan walaupun
+     dialog ditutup. Karena itu dialog harus tetap ada sampai selesai. */
+  if (state.sedangMemproses) return;
   /* Peringatan sesi hanya bisa diselesaikan lewat dua tombolnya. */
   if (sesiSedangPeringatan_()) return;
   state.modal = null;
@@ -53,6 +57,22 @@ function tutupModal() {
   if (asal && document.contains(asal) && typeof asal.focus === 'function') {
     asal.focus({ preventScroll: true });
   }
+}
+
+/* Permintaan yang sedang berjalan mengunci semua tindakan dialog, bukan
+   cuma tombol yang tadi diklik. Tombol metode bayar juga ikut dikunci
+   supaya pilihan yang dikirim tidak berubah di tengah pencatatan. */
+let _kontrolModalTerkunci = [];
+
+function kunciKontrolModal_() {
+  _kontrolModalTerkunci = $$('#modal-box button, #modal-box input, #modal-box select, #modal-box textarea')
+    .map(el => ({ el, semula: el.disabled }));
+  _kontrolModalTerkunci.forEach(({ el }) => { el.disabled = true; });
+}
+
+function bukaKunciKontrolModal_() {
+  _kontrolModalTerkunci.forEach(({ el, semula }) => { el.disabled = semula; });
+  _kontrolModalTerkunci = [];
 }
 
 function bukaModalSesiLain_() {
@@ -66,6 +86,7 @@ function bukaModalSesiLain_() {
 }
 
 function bukaFilterKategoriModal() {
+  if (state.sedangMemproses) return;
   bukaModalSesiLain_();
   state.modalFokusAsal = document.activeElement;
   state.modal = { jenis: 'FILTER_KATEGORI' };
@@ -76,6 +97,7 @@ function bukaFilterKategoriModal() {
 }
 
 function bukaFilterRiwayatModal() {
+  if (state.sedangMemproses) return;
   bukaModalSesiLain_();
   state.modalFokusAsal = document.activeElement;
   state.modal = { jenis: 'FILTER_RIWAYAT' };
@@ -93,6 +115,7 @@ function bukaFilterRiwayatModal() {
 }
 
 function bukaModalKeluar() {
+  if (state.sedangMemproses) return;
   bukaModalSesiLain_();
   state.modalFokusAsal = document.activeElement;
   state.modal = { jenis: 'KELUAR' };

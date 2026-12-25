@@ -5,17 +5,22 @@
    ===================================================================== */
 
 function klikBiaya(target, ev) {
+    if (target.closest('[data-coba-simpan-biaya]')) { cobaSimpanBiaya_(); return true; }
+
     const aksiBtn = target.closest('[data-aksi]');
     if (aksiBtn) { aksiStatus(aksiBtn.getAttribute('data-aksi')); return; }
 
     if (target.closest('[data-tambah-baris]')) {
       const t = tiketAktif_();
       if (!t || !barisBisaDiedit(t.status)) return;
+      const catatan = siapkanAutosaveBiaya_(t);
+      if (!catatan || catatan.dihentikan) return true;
       if (t.items && t.items.length >= BATAS.maxItemBiaya) {
         toast(`Maksimal ${BATAS.maxItemBiaya} baris rincian biaya.`);
         return true;
       }
       t.items.push({ jenis: 'Sparepart', nama: '', harga: 0 });
+      catatPerubahanBiaya_(t);
       render();
       const baru = $$('[data-item-nama]').pop();
       if (baru) baru.focus();
@@ -26,6 +31,8 @@ function klikBiaya(target, ev) {
       const t = tiketAktif_();
       const i = Number(hapusBtn.getAttribute('data-hapus-baris'));
       if (!t || !barisBisaDiedit(t.status)) return;
+      const catatan = siapkanAutosaveBiaya_(t);
+      if (!catatan || catatan.dihentikan) return true;
       const it = t.items[i];
       const adaIsi = it && ((it.nama && it.nama.trim() !== '') || (Number(it.harga) || 0) > 0);
       
@@ -39,6 +46,7 @@ function klikBiaya(target, ev) {
       // Hapus baris (karena baris kosong atau sudah dikonfirmasi)
       state.barisKonfirmasiHapus = null;
       t.items.splice(i, 1);
+      catatPerubahanBiaya_(t);
       render();
       return true;
     }
